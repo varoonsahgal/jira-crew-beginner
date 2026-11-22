@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M6 · Use Rovo Search and Chat · Crew Academy 101</title>
+<meta name="description" content="Module 6 of Getting to Know Jira and Rovo: use Rovo Search to locate evidence, ask Chat a scoped question with purpose, scope, sprint, output and sources, and verify every cited record.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="icon" href="assets/img/favicon.svg">
+<style>
+  .rovo-parts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 12px 0 18px; }
+  @media (max-width: 820px) { .rovo-parts { grid-template-columns: minmax(0,1fr); } }
+  .rovo-parts div { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; border-top: 4px solid #8a5cf6; }
+  .rovo-parts b { display: block; font-family: var(--font-display); font-size: 1.25rem; color: var(--navy-900); }
+  .rovo-parts p { margin: 4px 0 0; font-size: .93rem; color: var(--ink-2); }
+  .five { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; margin: 14px 0 20px; }
+  @media (max-width: 900px) { .five { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 460px) { .five { grid-template-columns: minmax(0,1fr); } }
+  .five div { background: var(--navy-900); color: #dbe6f7; border-radius: 12px; padding: 12px 14px; }
+  .five b { display: block; font-family: var(--font-display); font-size: 1.15rem; color: var(--beacon); text-transform: uppercase; letter-spacing: .05em; }
+  .five p { margin: 4px 0 0; font-size: .88rem; }
+  .tool { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-1); margin: 14px 0 20px; overflow: hidden; }
+  .tool-head { background: linear-gradient(90deg, #3b1f7a, var(--navy-700)); color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tool-head b { font-family: var(--font-display); letter-spacing: .08em; text-transform: uppercase; font-size: .95rem; }
+  .tool-head .score { font-family: var(--font-mono); font-size: .85rem; color: var(--beacon); }
+  .tool-body { padding: 14px 16px; display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 18px; }
+  @media (max-width: 860px) { .tool-body { grid-template-columns: minmax(0,1fr); } }
+  .tool label.f { display: block; font-weight: 600; font-size: .88rem; color: var(--navy-800); margin: 0 0 4px; }
+  .tool textarea, .tool input[type=text] { width: 100%; font: inherit; font-size: .95rem; border: 1.5px solid var(--line); border-radius: 8px; padding: 9px 11px; background: var(--ice-50); color: var(--ink); }
+  .tool textarea { min-height: 190px; resize: vertical; }
+  .tool-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--ice-50); }
+  .tool-actions .btn-sm { color: var(--blue-600); }
+  .dims { list-style: none; padding: 0; margin: 8px 0 0; }
+  .dims li { display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 6px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: .92rem; }
+  .dims li .ic { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .8rem; background: var(--alert-bg); color: var(--alert); }
+  .dims li.ok .ic { background: var(--go-bg); color: var(--go); }
+  .dims li.half .ic { background: var(--warn-bg); color: var(--beacon-ink); }
+  .dims li b { color: var(--navy-900); }
+  .dims li small { display: block; color: var(--ink-3); }
+  .warnbox { margin-top: 10px; font-size: .9rem; background: var(--warn-bg); border: 1px solid #f4d48b; border-radius: 8px; padding: 8px 10px; display: none; }
+  .warnbox.show { display: block; }
+  .verify-list { counter-reset: v; list-style: none; padding: 0; margin: 12px 0 18px; }
+  .verify-list li { counter-increment: v; position: relative; padding: 10px 12px 10px 52px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .verify-list li::before { content: counter(v); position: absolute; left: 12px; top: 10px; width: 28px; height: 28px; border-radius: 50%; background: #3b1f7a; color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; }
+  .kc-out { margin-top: 10px; overflow-x: auto; }
+  .kc-out table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .kc-out td, .kc-out th { padding: 7px 9px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .kc-out th { background: var(--navy-900); color: #fff; font-family: var(--font-display); letter-spacing: .05em; font-weight: 600; }
+  .kc-out .ok { color: var(--go); font-weight: 700; }
+  .kc-out .no { color: var(--alert); font-weight: 700; }
+  .kc-out .mid { color: var(--beacon-ink); font-weight: 700; }
+  .kc-body { padding: 14px 16px; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="hero compact module-hero">
+  <div class="clouds" aria-hidden="true"><div class="cloud" style="top:22%;width:210px;height:46px;animation-duration:82s"></div></div>
+  <div class="wrap">
+    <div class="eyebrow">Module 6 of 8 · Session 2 · Find evidence with Jira and Rovo</div>
+    <h1>Use Rovo Search and Chat</h1>
+    <p class="lede">Use Search to find the evidence and Chat to answer a scoped question about it, then open every source before you trust the answer.</p>
+    <div class="meta-row"><span class="chip">40 min</span><span class="chip">20 min practice</span><span class="chip gold">Lab: Check a Rovo blocker summary</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap layout">
+    <aside class="toc" aria-label="On this page">
+      <h4>On this page</h4>
+      <ol>
+        <li><a href="#objective">Objective</a></li>
+        <li><a href="#l1">What Rovo is</a></li>
+        <li><a href="#l2">Search to locate</a></li>
+        <li><a href="#l3">Chat to investigate</a></li>
+        <li><a href="#l4">Check before you use it</a></li>
+        <li><a href="#demo">Instructor demo</a></li>
+        <li><a href="#m6-lab">Lab: Check a Rovo summary</a></li>
+        <li><a href="#check">Checkpoint</a></li>
+      </ol>
+    </aside>
+
+    <div>
+      <div class="objective-banner" id="objective">
+        <div class="eyebrow">Objective</div>
+        <p>Choose Search to locate evidence and Chat to investigate or summarize a defined question.</p>
+      </div>
+      <ul class="topics" aria-label="Topics"><li>Rovo, Atlassian's AI assistant</li><li>Available sources</li><li>Permission-aware results</li><li>Purpose</li><li>Scope</li><li>Date or sprint</li><li>Desired output</li><li>Supporting links</li><li>Checking cited records</li><li>Missing context and uncertainty</li></ul>
+
+      <article class="lesson" id="l1">
+        <h2><span class="lesson-code">M6.1</span> What Rovo is</h2>
+        <p><b>Rovo</b> is Atlassian's AI assistant. It reads the content in your organization's Atlassian apps (here, Jira) and any connected tools, and it answers using that content. It comes in three main forms:</p>
+        <div class="rovo-parts">
+          <div><b>Search</b><p>One search box across your Atlassian content. Returns records, often with a short <b>AI answer</b> on top. Best for <b>finding</b> things.</p></div>
+          <div><b>Chat</b><p>A conversation grounded in your content. Ask, compare, summarize, draft. Best for <b>investigating</b> a defined question.</p></div>
+          <div><b>Agents</b><p>Chat with a specific job, instructions and knowledge, set up by someone else. Module 7 covers when to use your organization's approved agent.</p></div>
+        </div>
+        <div class="callout tip"><strong>Permission-aware means personal</strong><p>Rovo only uses content <b>you</b> are allowed to open. Two people asking the same question can get different answers, because they can see different records. Neither is “wrong”; they rest on different evidence. That's also why Rovo can never show you something Jira would hide from you.</p></div>
+        <div class="callout replica"><strong>What's live on the training site</strong><p>Rovo Search (with AI answers), Ask AI in Jira search and the Improve actions on work items are live and indexed. Rovo Chat and agents depend on your organization's Rovo rollout. If Chat isn't available to you during class, put the same prompt to the AI answer in Rovo Search, watch the instructor's walkthrough, and record the gap in your learner output (“observed” rather than “practiced”).</p></div>
+      </article>
+
+      <article class="lesson" id="l2">
+        <h2><span class="lesson-code">M6.2</span> Search to locate</h2>
+        <p>Open Rovo Search from the search bar at the top of Jira. Type a few words and press Enter for the full results page. Here is what <em>shift swap</em> returns on the training site:</p>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/search?text=shift%20swap</span></div>
+          <img src="assets/img/rovo-search.jpg" alt="Rovo Search results for shift swap: an AI answer table at the top listing many practice epics named L01 to L20 Shift Swap Practice, with work item results below" loading="lazy"></div>
+          <figcaption>The AI answer is crowded with the 20 practice epics, <code>L01 · Shift Swap Practice</code> to <code>L20 · Shift Swap Practice</code>. They match the words better than the real Epic, <code>CRW-3</code> Shift Swap Self-Service.</figcaption>
+        </figure>
+        <p>Rovo did exactly what it was asked: find things about “shift swap”. The question was too wide. <b>Scope matters</b>, in Search and even more in Chat.</p>
+        <ul>
+          <li>Use the most specific words you have: <em>Shift Swap Self-Service</em> beats <em>shift swap</em>.</li>
+          <li>Use the key when you know it: <code>CRW-3</code> takes you straight there.</li>
+          <li>Use the filters next to the results (for example by app, type or space, where offered) to drop what you don't want.</li>
+          <li>When you need an exact list, Jira search (JQL) is still the most precise tool. Rovo is best for “I don't know what it's called”.</li>
+        </ul>
+      </article>
+
+      <article class="lesson" id="l3">
+        <h2><span class="lesson-code">M6.3</span> Chat to investigate: five parts of a good prompt</h2>
+        <p>A <b>prompt</b> is the question or instruction you give Rovo. Vague prompts get vague answers, or confident answers to a different question. Give it the five things a new colleague would need:</p>
+        <div class="five">
+          <div><b>Purpose</b><p>Why you're asking and for whom. “For tomorrow's stand-up handoff.”</p></div>
+          <div><b>Scope</b><p>Which space, team or records. “Only the CRW space; ignore the practice lab.”</p></div>
+          <div><b>Sprint or date</b><p>Which time window. “Sprints SWP-2026.q4.4 and ALR-2026.q4.4.”</p></div>
+          <div><b>Output</b><p>The shape you want. “A table: key, summary, status, blocked by.”</p></div>
+          <div><b>Sources</b><p>Ask for evidence. “Link every key. Say what you're unsure of.”</p></div>
+        </div>
+        <div class="split">
+          <div class="vs"><h4>✗ Weak</h4><p><em>“What's blocked?”</em></p><p class="muted">Blocked where? Since when? In what form? Rovo will happily mix the reference space, 20 practice seats and last quarter.</p></div>
+          <div class="vs"><h4>✓ Scoped</h4><p><em>“I'm preparing tomorrow's stand-up handoff. In the Jira space CRW only (ignore the Crew Practice Lab), which work items in sprints SWP-2026.q4.4 and ALR-2026.q4.4 can't be tested yet, and what blocks each one? Give a table: key, summary, status, blocked by, blocker status. Link every key and tell me if anything is uncertain or missing.”</em></p></div>
+        </div>
+        <p>Build your own in the lab with the prompt builder; it scores your prompt on all five parts as you type.</p>
+      </article>
+
+      <article class="lesson" id="l4">
+        <h2><span class="lesson-code">M6.4</span> Check before you use it</h2>
+        <p>Rovo's answer is a <b>draft</b>, not a fact. Before you paste it into a handoff, run this check. It takes two minutes and it's the habit this whole course is building.</p>
+        <ol class="verify-list">
+          <li><b>Open every cited record.</b> Does the key exist, and is it the one the answer describes?</li>
+          <li><b>Compare the status.</b> Is the status in the answer the status in Jira <em>now</em>?</li>
+          <li><b>Compare the dependency.</b> Does the link exist, and does it point the right way (<em>blocks</em> vs <em>is blocked by</em>)?</li>
+          <li><b>Check the scope.</b> Did practice-seat items, other teams or old sprints slip in?</li>
+          <li><b>Look for what's missing.</b> Run the matching JQL. Is anything in Jira that the answer left out?</li>
+          <li><b>Note uncertainty.</b> If Rovo hedged, or you couldn't confirm a point, say so in your handoff.</li>
+        </ol>
+        <pre data-jql data-label="The Jira truth: blocked or flagged and not done (5)">project = CRW AND (Flagged is not EMPTY OR issueLinkType = "is blocked by") AND statusCategory != Done</pre>
+        <p class="muted">Returns <code>CRW-4</code>, <code>CRW-25</code>, <code>CRW-46</code>, <code>CRW-58</code>, <code>CRW-73</code>. Only some of them are in the active sprints; the lab asks you to work out which.</p>
+
+        <h3>Search or Chat?</h3>
+        <p>Sort these everyday requests. Rule of thumb: <b>Search</b> when you want to <em>find</em> a record; <b>Chat</b> when you want an <em>answer built from</em> several records.</p>
+        <div class="sort-game" data-id="m6-choose" data-miles="100">
+          <div class="sort-card" data-answer="Search"><p><b>1.</b> Find the Epic about shift-swap self-service so you can open it.</p><div class="choices"><button type="button">Search</button><button type="button">Chat</button></div><div class="why">You want one record. Search for “Shift Swap Self-Service” (or CRW-3) and open it.</div></div>
+          <div class="sort-card" data-answer="Chat"><p><b>2.</b> List which items in SWP-2026.q4.4 are blocked and by what, as a table for stand-up.</p><div class="choices"><button type="button">Search</button><button type="button">Chat</button></div><div class="why">An answer assembled from several records, in a format you choose. Chat, scoped, with links. Then verify.</div></div>
+          <div class="sort-card" data-answer="Search"><p><b>3.</b> Open the service request about crew based at ORD who can't complete a swap.</p><div class="choices"><button type="button">Search</button><button type="button">Chat</button></div><div class="why">Finding a record: search “ORD swap” and open KAN-4.</div></div>
+          <div class="sort-card" data-answer="Chat"><p><b>4.</b> Explain to a business partner, in three sentences, why CRW-25 hasn't moved this week.</p><div class="choices"><button type="button">Search</button><button type="button">Chat</button></div><div class="why">Summarizing and explaining across CRW-25, its link and CRW-46: Chat (or Summarize work item on CRW-25), then check it.</div></div>
+          <div class="sort-card" data-answer="Search"><p><b>5.</b> See every work item that mentions “home base”.</p><div class="choices"><button type="button">Search</button><button type="button">Chat</button></div><div class="why">A list of records containing words: Search (or JQL <code>text ~ "home base"</code> for an exact list).</div></div>
+          <div class="sort-card" data-answer="Chat"><p><b>6.</b> Compare what's blocking the Swap Squad with what's blocking the Alerts Squad, and draft a note for the two Scrum Masters.</p><div class="choices"><button type="button">Search</button><button type="button">Chat</button></div><div class="why">Comparison plus a draft: Chat. Verify each blocker before you send the note.</div></div>
+          <div class="game-score" aria-live="polite"></div>
+          <button class="btn btn-sm reset" type="button" style="color:var(--blue-600);margin-top:6px">Reset</button>
+        </div>
+      </article>
+
+      <div class="callout demo" id="demo"><strong>Instructor demo · 10 min</strong>
+        <ol>
+          <li>Rovo Search for <em>shift swap</em>. Point at the 20 practice epics crowding the AI answer. Ask: “why?”</li>
+          <li>Search again for <em>Shift Swap Self-Service</em>, then <code>CRW-3</code>. Open the Epic; show its child Stories and that it <b>blocks</b> <code>CRW-4</code>.</li>
+          <li>In Rovo Chat (or the Search AI answer if Chat isn't enabled), ask the weak prompt “What's blocked?”. Read the answer aloud.</li>
+          <li>Ask the scoped prompt from M6.3. Open each citation in a new tab. Compare status and link direction with Jira.</li>
+          <li>Run the Jira-truth JQL. Ask the room: which of the five are in the active sprints, and which is a <em>test</em> blocker?</li>
+          <li>Refine the prompt once, out loud, to fix whatever the answer got wrong or left out.</li>
+        </ol>
+      </div>
+
+      <article class="mission" id="m6-lab" data-miles="400">
+        <div class="mission-head">
+          <div><span class="mcode">LAB M6 · 20 MIN · READ-ONLY IN CRW</span><h3>Check a Rovo blocker summary</h3></div>
+          <span class="turb" title="Difficulty"><i class="on"></i><i class="on"></i><i></i><i></i> Turbulence</span>
+        </div>
+        <div class="mission-body">
+          <div class="brief"><b>Brief</b> The Swap Squad's Scrum Master wants a quick, sourced list of what is stopping testing in the current sprints. Find the Epic, ask Rovo, then check every claim against Jira before it goes anywhere. <b>CRW is read-only.</b> Rovo may offer to change things; don't accept any change in CRW. Nothing in this lab is written to your seat either.</div>
+          <ol class="steps">
+            <li><b>Find the Epic and its linked work with Rovo Search.</b> Search <em>shift swap</em> and notice the practice epics. Then search <em>Shift Swap Self-Service</em> and open <code>CRW-3</code>. From the Epic, note its child Stories in the active sprint and its link to <code>CRW-4</code>.</li>
+            <li><b>Ask Chat for the current test blockers.</b> Build your prompt below until every part scores, copy it, and ask Rovo Chat (or the AI answer in Rovo Search if Chat isn't available to you). Save the prompt and the answer to the learner output.
+              <div class="tool" id="pb">
+                <div class="tool-head"><b>Rovo prompt builder</b><span class="score" id="pb-score" aria-live="polite">0 / 5</span></div>
+                <div class="tool-body">
+                  <div><label class="f" for="pb-text">Your prompt</label><textarea id="pb-text" spellcheck="true"></textarea></div>
+                  <div><div class="meter" aria-hidden="true"><i id="pb-meter" style="width:0"></i></div><ul class="dims" id="pb-dims" aria-live="polite"></ul><div class="warnbox" id="pb-warn" aria-live="polite"></div></div>
+                </div>
+                <div class="tool-actions">
+                  <button class="btn btn-sm" type="button" id="pb-weak">Load a weak prompt</button>
+                  <button class="btn btn-sm" type="button" id="pb-strong">Load a strong example</button>
+                  <button class="btn btn-sm btn-blue" type="button" id="pb-copy">Copy prompt</button>
+                  <button class="btn btn-sm" type="button" id="pb-save">Save prompt to my learner output</button>
+                </div>
+              </div></li>
+            <li><b>Open the cited items and compare.</b> Type every key Rovo cited into the checker. It tells you which ones Jira confirms as test blockers in the current sprints, which are out of scope, and what Rovo missed. Open each in Jira to confirm status and link direction. If the scope was wrong or something was missing, refine your prompt once and ask again.
+              <div class="tool" id="kc">
+                <div class="tool-head"><b>Citation checker</b><span class="score" id="kc-score" aria-live="polite"></span></div>
+                <div class="kc-body">
+                  <label class="f" for="kc-in">Keys Rovo cited (separate with spaces or commas)</label>
+                  <input type="text" id="kc-in" autocomplete="off" spellcheck="false" placeholder="e.g. CRW-58, CRW-22, CRW-25">
+                  <div class="kc-out" id="kc-out" aria-live="polite"></div>
+                </div>
+              </div></li>
+          </ol>
+
+          <pre data-jql data-label="Check your work: what blocks the notification test?">issue in linkedIssues(CRW-22, "blocks")</pre>
+
+          <details class="reveal"><summary>Debrief: what a strong answer looks like</summary><div>
+            <p><b>Current test blockers (sprints SWP-2026.q4.4 and ALR-2026.q4.4):</b></p>
+            <ul>
+              <li><code>CRW-58</code> “Test swap-approved notifications end to end” (Alerts Squad, Ready) <b>is blocked by</b> <code>CRW-22</code> “Swap eligibility engine: rest and qualification checks”, which is still in <b>eQE Testing</b> on the Swap Squad's board. The notification test needs the eligibility logic first.</li>
+              <li><code>CRW-25</code> “Submit a swap request from the trip board” (Development, flagged) <b>is blocked by</b> Impediment <code>CRW-46</code>: the rules vendor hasn't issued sandbox credentials, so the submit flow can't be tested against the vendor sandbox. Escalated to Vendor Management on 18 Nov, needed by 25 Nov.</li>
+            </ul>
+            <p><b>Blocked, but not in the current sprints:</b> <code>CRW-73</code> is blocked by <code>CRW-31</code> (both planned for q4.5), and Epic <code>CRW-4</code> is blocked by Epic <code>CRW-3</code>. Worth a mention, not part of “current test blockers”.</p>
+            <p><b>Typical prompt improvements:</b> add “CRW only, ignore the Crew Practice Lab” when practice items appear; name both sprints when the Alerts Squad's <code>CRW-58</code> is missing; ask for link direction when Rovo says <code>CRW-25</code> blocks <code>CRW-46</code>; ask for the blocker's <em>current</em> status when it claims <code>CRW-46</code> is resolved.</p>
+          </div></details>
+
+          <div class="evidence" data-evidence="m6">
+            <h4>Learner output · Module 6</h4>
+            <p class="hint">The prompt, answer and verified Jira keys, with one improvement to the question or answer.</p>
+            <label for="m6-prompt">Your prompt</label><textarea id="m6-prompt" data-field="prompt"></textarea>
+            <label for="m6-answer">Rovo's answer (short summary or paste)</label><textarea id="m6-answer" data-field="answer"></textarea>
+            <label for="m6-keys">Keys you opened and verified in Jira, with what you found</label><textarea id="m6-keys" data-field="verified" placeholder="CRW-58: Ready, is blocked by CRW-22 (eQE Testing) ✓ …"></textarea>
+            <label for="m6-imp">One improvement to the question or the answer</label><textarea id="m6-imp" data-field="improvement"></textarea>
+            <label for="m6-mode">How did you do this lab?</label><select id="m6-mode" data-field="mode" style="width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--ice-50)"><option value="">Choose…</option><option>Practiced with Rovo Chat</option><option>Practiced with the Rovo Search AI answer (no Chat access)</option><option>Observed in an instructor walkthrough (access gap)</option></select>
+          </div>
+        </div>
+        <div class="mission-foot"><span class="miles-tag">+400 mi</span><button class="complete-btn" type="button">Mark lab complete</button></div>
+      </article>
+
+      <section class="quiz" id="check" data-id="m6" data-pass="75" data-miles="200" style="padding:24px">
+        <h2 style="margin-top:0">Checkpoint</h2>
+        <div class="q"><p class="prompt">1. You need to open the Epic for shift-swap self-service. Which tool fits best?</p><div class="opts">
+          <button class="opt" type="button" data-right>Rovo Search (or the key, CRW-3), because you're locating one record.</button>
+          <button class="opt" type="button">Rovo Chat, asking for a summary of all swap work.</button>
+          <button class="opt" type="button">An approved agent.</button>
+          <button class="opt" type="button">The Velocity report.</button></div>
+          <div class="why">Search locates; Chat investigates. A summary of everything is the wrong answer to “where is it?”.</div></div>
+        <div class="q"><p class="prompt">2. Rovo Search for “shift swap” is crowded with “L01 · Shift Swap Practice” to “L20 · Shift Swap Practice”. Why?</p><div class="opts">
+          <button class="opt" type="button" data-right>The 20 practice epics match the words; the search wasn't scoped to the real Epic or space.</button>
+          <button class="opt" type="button">Rovo is broken on the training site.</button>
+          <button class="opt" type="button">The real Epic CRW-3 was deleted.</button>
+          <button class="opt" type="button">Rovo ranks newer items first, always.</button></div>
+          <div class="why">Rovo answered the question asked. More specific words, the key, or a space filter fix it.</div></div>
+        <div class="q"><p class="prompt">3. You and a colleague ask Rovo the same question and get different answers. What's the most likely reason?</p><div class="opts">
+          <button class="opt" type="button" data-right>Rovo is permission-aware: each of you can open different records.</button>
+          <button class="opt" type="button">One of you has an older version of Rovo.</button>
+          <button class="opt" type="button">Rovo randomly picks sources.</button>
+          <button class="opt" type="button">Your colleague used Search instead of Jira.</button></div>
+          <div class="why">Rovo only uses content the person asking can access. Different evidence, different answer.</div></div>
+        <div class="q"><p class="prompt">4. Which single addition improves “Summarize the blockers” the most?</p><div class="opts">
+          <button class="opt" type="button" data-right>The scope and window: “in the CRW space, sprints SWP-2026.q4.4 and ALR-2026.q4.4”.</button>
+          <button class="opt" type="button">“Please”.</button>
+          <button class="opt" type="button">“Be as detailed as possible.”</button>
+          <button class="opt" type="button">“Use AI.”</button></div>
+          <div class="why">Without scope, Rovo mixes the reference space, 20 practice seats and older sprints. Then add output and sources.</div></div>
+        <div class="q"><p class="prompt">5. Chat says “CRW-46 was resolved on 18 Nov, so CRW-25 is unblocked.” What do you do?</p><div class="opts">
+          <button class="opt" type="button" data-right>Open CRW-46: it's still in Development and flagged; 18 Nov is when it was escalated. Correct the claim.</button>
+          <button class="opt" type="button">Tell the team CRW-25 can move on.</button>
+          <button class="opt" type="button">Ask Rovo the same question again until it agrees.</button>
+          <button class="opt" type="button">Remove the flag from CRW-25.</button></div>
+          <div class="why">A real date attached to the wrong event is a classic AI slip. The record is the evidence.</div></div>
+        <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
+      </section>
+
+      <nav class="module-nav" aria-label="Module navigation">
+        <a class="prev" href="m5.html"><small>Previous</small><b>M5 · Find work and read team progress</b></a>
+        <a class="next" href="m7.html"><small>Next</small><b>M7 · Use approved Rovo agents with judgment</b></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js?v=1"></script>
+<script src="assets/js/site.js?v=1"></script>
+<script src="assets/js/widgets.js?v=1"></script>
+<script>
+(function () {
+  "use strict";
+  var CA = window.CA, CAW = window.CAW, esc = CA.esc;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- Prompt builder ---------- */
+  var WEAK = "What's blocked?";
+  var STRONG = "I'm preparing tomorrow's stand-up handoff for the Swap Squad's Scrum Master.\n" +
+    "Scope: the Jira space CRW (Crew Scheduling (Training)) only. Ignore the Crew Practice Lab (CRP).\n" +
+    "Window: sprints SWP-2026.q4.4 and ALR-2026.q4.4.\n" +
+    "Question: which work items can't be tested yet, and what blocks each one?\n" +
+    "Output: a table with key, summary, status, blocked by, and the blocker's current status.\n" +
+    "Sources: link every key, and tell me if anything is uncertain or missing.";
+  var ta = $("pb-text");
+  ta.value = CA.store.get("m6-prompt", "") || "";
+  function dims(t) {
+    var specificWindow = /(SWP|ALR)-20\d\d\.q\d\.\d|\b\d{1,2}\s?(nov|dec|jan)\b|\b(nov|dec|jan)[a-z]*\s\d{1,2}\b|since|last \d+ (days|weeks)|this week|today/i.test(t);
+    var vagueWindow = /(current|active|this|last|next) sprint|open sprints?/i.test(t);
+    var scope = /\bCRW\b|crew scheduling \(training\)/i.test(t);
+    var scopeVague = /\bspace\b|\bproject\b|swap squad|alerts squad|team/i.test(t);
+    return [
+      { k: "Purpose", s: /\b(i'?m|i am|we're|we are|i need|we need|preparing|prepare|for (my|the|our|a)|so that|so i|purpose|brief|handoff|hand-off|stand-?up|update)\b/i.test(t) ? 2 : 0, tip: "Say why you're asking and for whom, for example “for tomorrow's stand-up handoff”." },
+      { k: "Scope", s: scope ? 2 : (scopeVague ? 1 : 0), tip: scope ? "" : (scopeVague ? "Name the space exactly: CRW, Crew Scheduling (Training)." : "Which space or team? Otherwise 20 practice seats join in.") },
+      { k: "Sprint or date", s: specificWindow ? 2 : (vagueWindow ? 1 : 0), tip: specificWindow ? "" : (vagueWindow ? "Name the sprint (SWP-2026.q4.4) instead of “current sprint”: Rovo may guess a different one." : "Which time window? Name the sprints or a date range.") },
+      { k: "Output", s: /\b(table|bullets?|list|columns?|\d+\s?(bullets|lines|sentences|words|points)|format|one paragraph|short summary)\b/i.test(t) ? 2 : 0, tip: "Say the shape you want: a table with named columns, or three bullets." },
+      { k: "Sources", s: /\b(link|links|cite|citations?|sources?|keys?|evidence|references?)\b/i.test(t) ? 2 : 0, tip: "Ask for keys and links so you can check every claim." }
+    ];
+  }
+  function update() {
+    var t = ta.value; CA.store.set("m6-prompt", t);
+    var d = dims(t), full = d.filter(function (x) { return x.s === 2; }).length;
+    var pts = d.reduce(function (a, x) { return a + x.s; }, 0);
+    $("pb-score").textContent = full + " / 5";
+    $("pb-meter").style.width = (pts / 10 * 100) + "%";
+    $("pb-dims").innerHTML = d.map(function (x) {
+      return '<li class="' + (x.s === 2 ? "ok" : x.s === 1 ? "half" : "") + '"><span class="ic">' + (x.s === 2 ? "✓" : x.s === 1 ? "½" : "✗") + "</span><span><b>" + x.k + "</b>" + (x.s === 2 ? "" : "<small>" + esc(x.tip) + "</small>") + "</span></li>";
+    }).join("");
+    var w = [];
+    if (/\bCRP\b|practice lab/i.test(t) && !/(ignore|exclude|not|without|except)[^.]{0,40}(CRP|practice lab)/i.test(t)) w.push("You mention the practice lab. Make sure you're excluding it, not including 20 seats of practice data.");
+    if (/\b(fix|update|change|move|set|close|transition)\b[^.]{0,30}\b(status|story points|it|them|items?)\b/i.test(t)) w.push("Your prompt asks Rovo to change something. In this lab you only read: CRW is read-only.");
+    if (t && !/(unsure|uncertain|not sure|missing|don't know|do not know|assum|confiden|gaps?)/i.test(t)) w.push("Bonus: ask Rovo to say what it's unsure of or what's missing. It makes checking faster.");
+    $("pb-warn").className = "warnbox" + (w.length ? " show" : ""); $("pb-warn").innerHTML = w.map(esc).join("<br>");
+    if (full === 5) CA.awardOnce("game:m6-prompt", 100, "Scoped Rovo prompt");
+  }
+  ta.addEventListener("input", update);
+  $("pb-weak").addEventListener("click", function () { ta.value = WEAK; update(); });
+  $("pb-strong").addEventListener("click", function () { ta.value = STRONG; update(); CA.toast("A strong example. Rewrite it in your own words before you use it."); });
+  $("pb-copy").addEventListener("click", function (e) { CAW.copy(ta.value.trim(), e.target); });
+  $("pb-save").addEventListener("click", function () { CAW.setEvidence("m6", "prompt", ta.value.trim()); CA.toast("Prompt saved to your learner output ✓"); });
+  update();
+
+  /* ---------- Citation checker ---------- */
+  var KEY = {
+    "CRW-58": ["ok", "Test blocker, in scope", "Ready in ALR-2026.q4.4 and is blocked by CRW-22. The end-to-end notification test can't run yet."],
+    "CRW-22": ["ok", "The blocker, in scope", "eQE Testing in SWP-2026.q4.4. It blocks CRW-58. Check the link direction: CRW-22 blocks, CRW-58 is blocked."],
+    "CRW-25": ["ok", "Blocked, in scope", "Development, flagged, in SWP-2026.q4.4. Is blocked by CRW-46: no vendor sandbox, so the submit flow can't be tested."],
+    "CRW-46": ["ok", "The blocker, in scope", "Impediment, Development, flagged, Highest. Escalated to Vendor Management 18 Nov, needed by 25 Nov. Not resolved."],
+    "CRW-73": ["mid", "Blocked, but out of scope", "Planned for ALR-2026.q4.5, a future sprint. Is blocked by CRW-31. Mention it at most as “coming up”."],
+    "CRW-31": ["mid", "Out of scope", "Ready, planned for SWP-2026.q4.5. It blocks CRW-73, but neither is in the current sprints."],
+    "CRW-4": ["mid", "Out of scope", "An Epic, blocked by Epic CRW-3. Not a sprint-level test blocker."],
+    "CRW-3": ["mid", "Out of scope", "The Epic. It blocks Epic CRW-4, which is portfolio-level, not a current test blocker."],
+    "CRW-29": ["no", "Not a blocker", "In SWP-2026.q4.4 with no Team, but nothing blocks it. If Rovo listed it, ask why."],
+    "CRW-34": ["no", "Not a blocker", "A Bug planned for SWP-2026.q4.5. Not blocked, not in the current sprints."]
+  };
+  var MUST = ["CRW-58", "CRW-22", "CRW-25", "CRW-46"];
+  var kin = $("kc-in");
+  kin.value = CA.store.get("m6-keys", "") || "";
+  function check() {
+    var raw = kin.value; CA.store.set("m6-keys", raw);
+    var keys = (raw.toUpperCase().match(/[A-Z][A-Z0-9]+-\d+/g) || []).filter(function (k, i, a) { return a.indexOf(k) === i; });
+    if (!keys.length) { $("kc-out").innerHTML = '<p class="muted" style="margin:0">Type the keys Rovo cited to check them against the answer key.</p>'; $("kc-score").textContent = ""; return; }
+    var rows = keys.map(function (k) {
+      var r = KEY[k];
+      if (!r && /^CRP-/.test(k)) r = ["no", "Practice lab item", "A seat in the Crew Practice Lab. Your prompt's scope let practice data in: add “CRW only, ignore the Crew Practice Lab”."];
+      if (!r && /^KAN-/.test(k)) r = ["mid", "Service request", "Context, not a delivery blocker. Fine to mention; not part of the test-blocker list."];
+      if (!r) r = ["no", "Not confirmed", "Jira doesn't show this as blocked or flagged. Open it and check before you keep it."];
+      return "<tr><td><code>" + esc(k) + '</code></td><td class="' + r[0] + '">' + r[1] + "</td><td>" + r[2] + "</td></tr>";
+    });
+    var missed = MUST.filter(function (k) { return keys.indexOf(k) < 0; });
+    var html = "<table><thead><tr><th scope=\"col\">Key</th><th scope=\"col\">Verdict</th><th scope=\"col\">What Jira shows</th></tr></thead><tbody>" + rows.join("") + "</tbody></table>";
+    if (missed.length) html += '<p style="margin:10px 0 0"><b>Missing from the answer:</b> ' + missed.map(function (k) { return "<code>" + k + "</code>"; }).join(", ") + ". Refine the prompt (both sprints? link direction?) and ask again.</p>";
+    else html += '<p style="margin:10px 0 0" class="ok"><b>All four current test-blocker records are covered.</b> Now confirm each one in Jira.</p>';
+    $("kc-out").innerHTML = html;
+    $("kc-score").textContent = (MUST.length - missed.length) + " / 4 in-scope keys found";
+    if (!missed.length) CA.awardOnce("game:m6-citations", 100, "Citations checked");
+  }
+  kin.addEventListener("input", check); check();
+})();
+</script>
+</body>
+</html>

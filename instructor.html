@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructor kit · Crew Academy 101</title>
+<meta name="description" content="Instructor kit for Getting to Know Jira and Rovo: environment map, seat table, demo checklists, rehearsal, room-watching JQL, permissions, reset between cohorts, access fallbacks and what's live versus replica.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="icon" href="assets/img/favicon.svg">
+<style>
+  .seat-table td, .seat-table th { white-space: nowrap; font-size: .88rem; }
+  .seat-table code { font-size: .85rem; }
+  .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  @media (max-width: 860px) { .demo-grid { grid-template-columns: minmax(0,1fr); } }
+  .demo-grid .card h3 { font-size: 1.2rem; }
+  .demo-grid .checklist li { font-size: .93rem; }
+  .live { color: var(--go); font-weight: 700; }
+  .rep { color: var(--beacon-ink); font-weight: 700; }
+  .dep { color: var(--blue-600); font-weight: 700; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="hero compact">
+  <div class="clouds" aria-hidden="true"><div class="cloud" style="top:22%;width:210px;height:46px;animation-duration:82s"></div></div>
+  <div class="wrap">
+    <div class="eyebrow">For instructors and the sandbox owner</div>
+    <h1>Instructor kit</h1>
+    <p class="lede">Everything you need to rehearse, run and reset the Beginner course for up to 20 learners on the training site.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap layout">
+    <aside class="toc" aria-label="On this page">
+      <h4>On this page</h4>
+      <ol>
+        <li><a href="#env">Environment map</a></li>
+        <li><a href="#seats">Seat table</a></li>
+        <li><a href="#demos">Demo checklists</a></li>
+        <li><a href="#rehearsal">Rehearsal</a></li>
+        <li><a href="#watch">Room-watching JQL</a></li>
+        <li><a href="#perms">Permissions</a></li>
+        <li><a href="#reset">Reset between cohorts</a></li>
+        <li><a href="#fallback">Access fallbacks</a></li>
+        <li><a href="#live">Live vs replica</a></li>
+      </ol>
+    </aside>
+
+    <div>
+      <article class="lesson" id="env">
+        <h2>Environment map</h2>
+        <p>Training site: <a data-jira="/jira/software/c/projects/CRW/boards/60">the configured Jira site ↗</a> (change it in the footer if you run a copy). All Crew courses share these spaces.</p>
+        <h3>Spaces</h3>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th scope="col">Key</th><th scope="col">Name</th><th scope="col">Role in this course</th><th scope="col">Learners</th></tr></thead>
+          <tbody>
+            <tr><td><b>CRW</b></td><td>Crew Scheduling (Training)</td><td>Reference “aircraft”: Initiatives, Epics, two teams' sprint history, seeded traps</td><td>Read only</td></tr>
+            <tr><td><b>CRP</b></td><td>Crew Practice Lab</td><td>20 lab seats: label <code>lab-NN</code>, prefix <code>LNN · </code>, epic CRP-N, own Scrum board</td><td>Own seat only</td></tr>
+            <tr><td><b>KAN</b></td><td>My IT Team</td><td>Service request <a data-jira="/browse/KAN-4">KAN-4</a>, handed off to CRW-29</td><td>Read only</td></tr>
+            <tr><td><b>DTP</b></td><td>Digital Portfolio (Training)</td><td>Not used by the Crew courses</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Boards</h3>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th scope="col">Id</th><th scope="col">Board</th><th scope="col">Type</th><th scope="col">Notes</th></tr></thead>
+          <tbody>
+            <tr><td>60</td><td><a data-jira="/jira/software/c/projects/CRW/boards/60">SWP - Sprint Execution</a></td><td>Scrum</td><td>Team = Swap Squad id; columns Ready → Done; Blocked swimlane; quick filters Only my work, Blocked, Bugs, Missing estimate, Updated today. <a data-jira="/jira/software/c/projects/CRW/boards/60/backlog">Backlog</a> · <a data-jira="/jira/software/c/projects/CRW/boards/60/reports/sprint-retrospective?sprint=49">Sprint Report q4.2</a> · <a data-jira="/jira/software/c/projects/CRW/boards/60/reports/velocity">Velocity</a></td></tr>
+            <tr><td>61</td><td><a data-jira="/jira/software/c/projects/CRW/boards/61">SWP - Backlog Readiness</a></td><td>Kanban</td><td>New Idea | Product Refinement (WIP 10) | Team Refinement (WIP 15) | Ready; excludes open sprints</td></tr>
+            <tr><td>62</td><td><a data-jira="/jira/software/c/projects/CRW/boards/62">ALR - Sprint Execution</a></td><td>Scrum</td><td>Alerts Squad; maps Ready for Release into Done</td></tr>
+            <tr><td>63</td><td><a data-jira="/jira/software/c/projects/CRW/boards/63">ALR - Backlog Readiness</a></td><td>Kanban</td><td>Alerts Squad readiness</td></tr>
+            <tr><td>64</td><td><a data-jira="/jira/software/c/projects/CRW/boards/64">Crew Portfolio</a></td><td>Kanban</td><td>Initiatives and Epics</td></tr>
+            <tr><td>65–84</td><td>Lab NN - Practice Board</td><td>Scrum</td><td><code>project = CRP AND labels = lab-NN</code>; board id = 64 + seat</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Teams, sprints, plan, releases, automation</h3>
+        <div class="table-wrap"><table class="data">
+          <tbody>
+            <tr><td><b>Teams</b></td><td>Swap Squad (SWP) <code>7ab46d0b-f5d5-4c27-9d3b-648ed1c6c67e</code> · Alerts Squad (ALR) <code>b5cf2b12-d7a8-49e4-bf33-0da3acadf620</code></td></tr>
+            <tr><td><b>SWP sprints</b></td><td>q4.1 (46, closed) · q4.2 (49, closed) · q4.3 (51, closed) · <b>q4.4 (53, active 22 Nov – 4 Dec)</b> · q4.5 (56) · q4.6 (57) · SWP-2027.q1.1 (58)</td></tr>
+            <tr><td><b>ALR sprints</b></td><td>q4.1 (47) · q4.2 (48) · q4.3 (50) closed · <b>q4.4 (52, active)</b> · q4.5 (54) · q4.6 (55)</td></tr>
+            <tr><td><b>Velocity</b></td><td>SWP 21/21, 18/18, 21/16, average 18.33. Closed sprints were replayed in minutes, so their burndowns look squashed; Sprint Reports and Velocity are valid.</td></tr>
+            <tr><td><b>Plan</b></td><td><a data-jira="/jira/plans/1/scenarios/1/timeline">Crew Self-Service 2027</a> (Premium). Not used in Beginner labs. Scenarios Baseline and DEMO capacity cut (SWP 15).</td></tr>
+            <tr><td><b>Releases</b></td><td>Crew App 4.1 (released 30 Oct) · Crew App 4.2 (18 Dec) · Notify 2.0 (22 Jan) · Crew App 4.3 (26 Feb)</td></tr>
+            <tr><td><b>Automation</b></td><td>“DoR guard: Ready needs an estimate” (HGR + CRP): on transition to Ready, if <code>issuetype in (Story, Task, Bug) AND "Story Points" is EMPTY</code>, Automation for Jira comments within about 20 s. Used in Module 4. Rovo agents inside automation are not activated on the site.</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+
+      <article class="lesson" id="seats">
+        <h2>Seat table</h2>
+        <p>Generated from the seeding pattern: epic <code>CRP-N</code>; items <code>CRP-(21 + (N−1)×16 + offset)</code>. Offsets used in this course: 0 Task “swap thing broken again??” (M3), 1 Bug “Swap button does nothing” (M3), 2 Ready candidate, 3 needs refinement, 4 missing dependency (M4), 9 “Swap deadline countdown” (M8), 14 mislabeled <code>lab-NN-swaps</code> (M5).</p>
+        <div class="table-wrap"><table class="data seat-table" id="seat-table">
+          <thead><tr><th scope="col">Seat</th><th scope="col">Board</th><th scope="col">Epic</th><th scope="col">First item · Task (0)</th><th scope="col">Bug (1)</th><th scope="col">M4 trio (2–4)</th><th scope="col">Countdown (9)</th><th scope="col">Mislabeled (14)</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <div class="callout warn"><strong>Seat 01 has a leftover from testing</strong><p>When the DoR guard was verified, seat 01's <code>CRP-24</code> (“Let crew cancel a pending swap”) was moved to Ready and received an automation comment, which can't be deleted with current permissions. Before each cohort, check its status is <b>Product Refinement</b>, and tell the seat 01 learner the comment is expected.</p></div>
+      </article>
+
+      <article class="lesson" id="demos">
+        <h2>Demo checklists</h2>
+        <p>Tick as you rehearse; ticks save in this browser. Full scripts are in each module's <b>Instructor demo</b> callout.</p>
+        <div class="demo-grid">
+          <div class="card"><h3>M1 · Navigate Jira</h3><ul class="checklist" data-id="demo-m1">
+            <li><input type="checkbox" id="d11"><label for="d11">Sidebar → Spaces → CRW; point at <code>/c/</code></label></li>
+            <li><input type="checkbox" id="d12"><label for="d12">Board 60 columns and Blocked lane (CRW-25)</label></li>
+            <li><input type="checkbox" id="d13"><label for="d13">Backlog: q4.4, 5 items, 18 points</label></li>
+            <li><input type="checkbox" id="d14"><label for="d14">CRW-25 → CRW-3 → CRW-1 via breadcrumb</label></li>
+            <li><input type="checkbox" id="d15"><label for="d15">CRW-25 linked: is blocked by CRW-46; History tab</label></li>
+            <li><input type="checkbox" id="d16"><label for="d16">KAN-4 → CRW-29; ask “which team owns it?”</label></li></ul></div>
+          <div class="card"><h3>M2 · Work types and ownership</h3><ul class="checklist" data-id="demo-m2">
+            <li><input type="checkbox" id="d21"><label for="d21">CRW-1 children and portfolio fields</label></li>
+            <li><input type="checkbox" id="d22"><label for="d22">CRW-3 → CRW-25 (flagged)</label></li>
+            <li><input type="checkbox" id="d23"><label for="d23">CRW-46: Impediment, Highest, <code>escalated</code>, 18 Nov / 25 Nov</label></li>
+            <li><input type="checkbox" id="d24"><label for="d24">Contrast Risk CRW-69 (Owned) and Spike CRW-44</label></li>
+            <li><input type="checkbox" id="d25"><label for="d25">Improvement CRW-45 (<code>retro-swp-q4.3</code>)</label></li>
+            <li><input type="checkbox" id="d26"><label for="d26">Create dialog work-type list in CRP; cancel</label></li></ul></div>
+          <div class="card"><h3>M3 · Create and update</h3><ul class="checklist" data-id="demo-m3">
+            <li><input type="checkbox" id="d31"><label for="d31">Create Story in a spare seat: asterisks, More fields, label, parent, Team</label></li>
+            <li><input type="checkbox" id="d32"><label for="d32">Link: is blocked by the seat Bug</label></li>
+            <li><input type="checkbox" id="d33"><label for="d33">Compare “Doesn't work.” with the seven-part Bug card</label></li>
+            <li><input type="checkbox" id="d34"><label for="d34">Improve description on the vague Task; read the AC; Discard</label></li>
+            <li><input type="checkbox" id="d35"><label for="d35">Signal comment; New Idea → Product Refinement with criteria</label></li></ul></div>
+          <div class="card"><h3>M4 · Team boards</h3><ul class="checklist" data-id="demo-m4">
+            <li><input type="checkbox" id="d41"><label for="d41">Board 61: columns, WIP, Ready 10</label></li>
+            <li><input type="checkbox" id="d42"><label for="d42">CRW-41: dependency question, no link</label></li>
+            <li><input type="checkbox" id="d43"><label for="d43">Board 60: CRW-26 in Ready; CRW-22 eQE Testing blocks CRW-58; CRW-27 PO Review</label></li>
+            <li><input type="checkbox" id="d44"><label for="d44">Bounce query → CRW-23</label></li>
+            <li><input type="checkbox" id="d45"><label for="d45">DoR guard: unestimated Story to Ready in a spare seat; wait ~20 s; move back</label></li>
+            <li><input type="checkbox" id="d46"><label for="d46">CRW-45 as a retro Improvement</label></li></ul></div>
+          <div class="card"><h3>M5 · Find work and read progress</h3><ul class="checklist" data-id="demo-m5">
+            <li><input type="checkbox" id="d51"><label for="d51">Basic → JQL “my open work”; save and star</label></li>
+            <li><input type="checkbox" id="d52"><label for="d52">Team is EMPTY → CRW-29</label></li>
+            <li><input type="checkbox" id="d53"><label for="d53"><code>Team = "Swap Squad"</code> → 0; rebuild with id (38)</label></li>
+            <li><input type="checkbox" id="d54"><label for="d54">Personal dashboard with a Filter results gadget</label></li>
+            <li><input type="checkbox" id="d55"><label for="d55">Sprint Report q4.2 (CRW-21 *, CRW-19); Velocity 18.33</label></li></ul></div>
+          <div class="card"><h3>M6 · Rovo Search and Chat</h3><ul class="checklist" data-id="demo-m6">
+            <li><input type="checkbox" id="d61"><label for="d61">Rovo Search “shift swap”: practice epics crowd results</label></li>
+            <li><input type="checkbox" id="d62"><label for="d62">Search “Shift Swap Self-Service” → CRW-3</label></li>
+            <li><input type="checkbox" id="d63"><label for="d63">Weak prompt vs scoped prompt in Chat (or Search AI answer)</label></li>
+            <li><input type="checkbox" id="d64"><label for="d64">Open citations; compare with the blocked JQL (5)</label></li>
+            <li><input type="checkbox" id="d65"><label for="d65">Refine the prompt once, out loud</label></li></ul></div>
+          <div class="card"><h3>M7 · Approved agents</h3><ul class="checklist" data-id="demo-m7">
+            <li><input type="checkbox" id="d71"><label for="d71">Open the approved agent's profile (or the replica)</label></li>
+            <li><input type="checkbox" id="d72"><label for="d72">Same handoff task in Chat and agent</label></li>
+            <li><input type="checkbox" id="d73"><label for="d73">Correct the replica's claims 3 and 4 with CRW-25 / CRW-46</label></li>
+            <li><input type="checkbox" id="d74"><label for="d74">Review and decline a proposed edit</label></li>
+            <li><input type="checkbox" id="d75"><label for="d75">Show the agent request route and designated owner</label></li></ul></div>
+          <div class="card"><h3>M8 · Handoff capstone</h3><ul class="checklist" data-id="demo-m8">
+            <li><input type="checkbox" id="d81"><label for="d81">KAN-4 → CRW-29 worked example</label></li>
+            <li><input type="checkbox" id="d82"><label for="d82">Confirm the link in Jira, not the AI answer</label></li>
+            <li><input type="checkbox" id="d83"><label for="d83">CRW-62 similarity as an open question</label></li>
+            <li><input type="checkbox" id="d84"><label for="d84">Walk the six-part rubric</label></li></ul></div>
+        </div>
+      </article>
+
+      <article class="lesson" id="rehearsal">
+        <h2>Rehearsal</h2>
+        <ul class="checklist" data-id="rehearsal">
+          <li><input type="checkbox" id="r1"><label for="r1"><b>Five business days before:</b> confirm every pilot learner can sign in, open CRW and their seat board, and see KAN-4 (or plan to show it in the demo).</label></li>
+          <li><input type="checkbox" id="r2"><label for="r2"><b>After seeding:</b> test Rovo indexing. Rovo Search for <em>Shift Swap Practice</em> should list seat epics; <em>Shift Swap Self-Service</em> should find CRW-3.</label></li>
+          <li><input type="checkbox" id="r3"><label for="r3"><b>With an ordinary learner account:</b> create a Story in a seat; confirm Team, Parent and Labels are on the create screen (Team may be under More fields); Improvement is in the work-type list; link, flag, comment and transition all work.</label></li>
+          <li><input type="checkbox" id="r4"><label for="r4">Move an unestimated Story to Ready in a spare seat and see the DoR guard comment arrive; move it back.</label></li>
+          <li><input type="checkbox" id="r5"><label for="r5">Confirm Rovo Chat availability for learners, and which approved agent the organization selected. Note it in the Module 7 demo.</label></li>
+          <li><input type="checkbox" id="r6"><label for="r6"><b>One business day before:</b> reset each seat's items (below), check seat 01's CRP-24 status, and check the approved agent still answers.</label></li>
+          <li><input type="checkbox" id="r7"><label for="r7">Prepare the backup walkthrough: this site's screenshots, the in-page replicas and the same learner-output cards.</label></li>
+          <li><input type="checkbox" id="r8"><label for="r8">Agree the completion-report recipient and how learners send their record (print, PDF or Markdown).</label></li>
+        </ul>
+      </article>
+
+      <article class="lesson" id="watch">
+        <h2>Room-watching JQL</h2>
+        <p>Keep these open in tabs while learners work. The second one should always be empty.</p>
+        <pre data-jql data-label="Live activity in the practice lab">project = CRP AND updated >= -15m ORDER BY updated DESC</pre>
+        <pre data-jql data-label="Should stay EMPTY: anyone writing to CRW">project = CRW AND updated >= -1h</pre>
+        <pre data-jql data-label="M3: Stories created today">project = CRP AND issuetype = Story AND created >= -1d ORDER BY created DESC</pre>
+        <pre data-jql data-label="M3: seat items with a blocker link">project = CRP AND issueLinkType = "is blocked by" ORDER BY updated DESC</pre>
+        <pre data-jql data-label="M4: moved to Ready today">project = CRP AND status CHANGED TO Ready AFTER -1d ORDER BY updated DESC</pre>
+        <pre data-jql data-label="M4: flags and Improvements">project = CRP AND (Flagged is not EMPTY OR issuetype = Improvement) ORDER BY updated DESC</pre>
+        <pre data-jql data-label="M5: seats that haven't fixed the label yet">project = CRP AND labels in (lab-01-swaps, lab-02-swaps, lab-03-swaps, lab-04-swaps, lab-05-swaps, lab-06-swaps, lab-07-swaps, lab-08-swaps, lab-09-swaps, lab-10-swaps, lab-11-swaps, lab-12-swaps, lab-13-swaps, lab-14-swaps, lab-15-swaps, lab-16-swaps, lab-17-swaps, lab-18-swaps, lab-19-swaps, lab-20-swaps)</pre>
+        <pre data-jql data-label="Anything created outside a seat label">project = CRP AND created >= -1d AND labels is EMPTY</pre>
+      </article>
+
+      <article class="lesson" id="perms">
+        <h2>Permissions to set</h2>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th scope="col">Where</th><th scope="col">Learners get</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><td><b>CRW</b></td><td>Browse only. No create, edit, transition, link, comment, flag or schedule.</td><td>20 people share one reference space; Rovo and JQL only need browse.</td></tr>
+            <tr><td><b>CRP</b></td><td>Browse, Create, Edit, Transition, Link, Schedule, Add comments, Assign and be assignable, Manage watchers.</td><td>Everything the labs do, in their own seat. Edit covers labels and flags.</td></tr>
+            <tr><td><b>KAN</b></td><td>Browse KAN-4, if your service-desk licensing allows it.</td><td>Module 1's handoff. If not, show it in the demo and use the screenshot.</td></tr>
+            <tr><td><b>Plans</b></td><td>Not needed for Beginner. If granted for other courses: learners create their own scenario <code>Lab NN</code> and never press Save.</td><td>Shared plan.</td></tr>
+            <tr><td><b>Rovo</b></td><td>Search, Chat and the approved agent for pilot learners.</td><td>Modules 6–8.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="muted">Seat discipline is by convention (prefix and label), not permission: every learner can technically edit every CRP item. Say so on day one and watch the activity query.</p>
+      </article>
+
+      <article class="lesson" id="reset">
+        <h2>Reset between cohorts (non-destructive)</h2>
+        <p>Nothing is deleted. The aim is that every seat looks seeded again, with the <b>same keys</b>, because the course pages compute seat keys from the seeding pattern.</p>
+        <ol>
+          <li><b>Archive learner-created work.</b> Items created by learners have keys above the seeded range (seat 20's last seeded item is CRP-340). Bulk edit them: replace label <code>lab-NN</code> with <code>archived-lab-NN</code>. They drop off every seat board.
+            <pre data-jql data-label="Learner-created items to archive">project = CRP AND key > CRP-340 AND labels in (lab-01, lab-02, lab-03, lab-04, lab-05, lab-06, lab-07, lab-08, lab-09, lab-10, lab-11, lab-12, lab-13, lab-14, lab-15, lab-16, lab-17, lab-18, lab-19, lab-20)</pre></li>
+          <li><b>Restore seeded items in place</b> (keeps keys valid):
+            <ul>
+              <li>Offset 0 Task: status New Idea; description “scheduler says the swap didnt work for one of the FAs. pls fix asap thx”.</li>
+              <li>Offset 1 Bug: summary <code>LNN · Swap button does nothing</code>; description “Doesn't work.”; status New Idea; remove links.</li>
+              <li>Offset 2 back to Team Refinement; offset 3 to Product Refinement; offset 4 to Team Refinement with the flag removed.</li>
+              <li>Offset 14: label back to <code>lab-NN-swaps</code>.</li>
+            </ul>
+            <pre data-jql data-label="Flags to clear">project = CRP AND Flagged is not EMPTY</pre></li>
+          <li><b>Only if an item was damaged beyond repair</b>, recreate it from the manifest pattern and update this kit: the site's computed key for that seat and offset will no longer match, though summaries and labels still find it.</li>
+          <li>Comments and automation comments stay; that's expected history.</li>
+          <li>If the same seats were used by Intermediate or Advanced, delete their <code>Lab NN</code> scenarios in the plan.</li>
+        </ol>
+      </article>
+
+      <article class="lesson" id="fallback">
+        <h2>Fallbacks for access gaps</h2>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th scope="col">Gap</th><th scope="col">Fallback</th><th scope="col">Record as</th></tr></thead>
+          <tbody>
+            <tr><td>Learner can't sign in or open their seat</td><td>Pair with a neighbour (one seat per pair); learner fills in their own output cards.</td><td>Practiced (pair)</td></tr>
+            <tr><td>No KAN access</td><td>Instructor shows KAN-4; screenshot on Module 1.</td><td>Observed</td></tr>
+            <tr><td>No Rovo Chat</td><td>Same prompt in the Rovo Search AI answer; instructor demonstrates Chat.</td><td>Practiced with Search AI answer</td></tr>
+            <tr><td>No approved agent</td><td>Improve / Summarize actions on the learner's Story; replica profile and response on Module 7; instructor walkthrough.</td><td>Practiced with Improve, or Observed</td></tr>
+            <tr><td>No Rovo at all</td><td>Instructor walkthrough with the same evidence worksheet; Jira parts still practiced.</td><td>Jira practiced, Rovo observed</td></tr>
+          </tbody>
+        </table></div>
+        <p>Every learner-output card has a “How did you do this lab?” field. The completion record shows it per module, so observed and practiced skills are recorded separately, as the outline requires.</p>
+      </article>
+
+      <article class="lesson" id="live">
+        <h2>What's live and what's a replica</h2>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th scope="col">Element</th><th scope="col">Status</th><th scope="col">Where</th></tr></thead>
+          <tbody>
+            <tr><td>Spaces, boards, sprints, Sprint Report, Velocity, JQL</td><td class="live">Live</td><td>All modules</td></tr>
+            <tr><td>DoR guard automation in CRP</td><td class="live">Live</td><td>M4</td></tr>
+            <tr><td>Service request KAN-4 → CRW-29</td><td class="live">Live</td><td>M1, M5, M8</td></tr>
+            <tr><td>Rovo Search with AI answers</td><td class="live">Live</td><td>M6, M8</td></tr>
+            <tr><td>Ask AI (natural language to JQL)</td><td class="live">Live</td><td>M5</td></tr>
+            <tr><td>Improve actions (Improve description, Summarize work item…)</td><td class="live">Live</td><td>M3, M7</td></tr>
+            <tr><td>Rovo Chat</td><td class="dep">Depends on rollout</td><td>M6–M8; confirm in rehearsal</td></tr>
+            <tr><td>Your organization's approved agent</td><td class="dep">Depends on rollout</td><td>M7–M8; not hosted on the training site</td></tr>
+            <tr><td>Agent profile and forwarded agent response</td><td class="rep">Practice replica</td><td>M7, clearly labelled</td></tr>
+            <tr><td>Rovo agents inside automation</td><td class="rep">Not activated</td><td>Mentioned in M7 only</td></tr>
+            <tr><td>Story builder, Bug checker, prompt builder, citation checker, request and handoff builders, games</td><td>In-page practice tools</td><td>M1–M8 (not product replicas)</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js?v=1"></script>
+<script src="assets/js/site.js?v=1"></script>
+<script>
+(function () {
+  "use strict";
+  var CA = window.CA, site = CA.siteUrl();
+  var link = function (k) { return '<a href="' + site + "/browse/" + k + '" target="_blank" rel="noopener"><code>' + k + "</code></a>"; };
+  var rows = [];
+  for (var n = 1; n <= 20; n++) {
+    var nn = String(n).padStart(2, "0"), base = 21 + (n - 1) * 16;
+    var k = function (off) { return "CRP-" + (base + off); };
+    rows.push("<tr><td><b>" + nn + "</b></td>" +
+      '<td><a href="' + CA.seatBoardUrl(nn) + '" target="_blank" rel="noopener">Board ' + (64 + n) + "</a> · " + '<a href="' + CA.seatBoardUrl(nn, "/backlog") + '" target="_blank" rel="noopener">backlog</a></td>' +
+      "<td>" + link("CRP-" + n) + "</td><td>" + link(k(0)) + "</td><td>" + link(k(1)) + "</td>" +
+      "<td>" + link(k(2)) + " " + link(k(3)) + " " + link(k(4)) + "</td><td>" + link(k(9)) + "</td><td>" + link(k(14)) + "</td></tr>");
+  }
+  document.querySelector("#seat-table tbody").innerHTML = rows.join("");
+})();
+</script>
+</body>
+</html>

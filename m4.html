@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M4 · Follow work through the team boards · Crew Academy 101</title>
+<meta name="description" content="Module 4 of Getting to Know Jira and Rovo: how work becomes Ready on the readiness board, moves through delivery and quality review on the sprint board, and how the team's ceremonies use both.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="icon" href="assets/img/favicon.svg">
+<style>
+  .tool { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-1); margin: 14px 0 20px; overflow: hidden; }
+  .tool-head { background: linear-gradient(90deg, var(--navy-900), var(--navy-700)); color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tool-head b { font-family: var(--font-display); letter-spacing: .08em; text-transform: uppercase; font-size: .95rem; }
+  .tool-body { padding: 14px 16px; }
+  .tool label.f { display: block; font-weight: 600; font-size: .88rem; color: var(--navy-800); margin: 0 0 3px; }
+  .tool select, .tool input[type=number] { width: 100%; font: inherit; font-size: .95rem; border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--ice-50); color: var(--ink); }
+  .finder-in { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+  @media (max-width: 700px) { .finder-in { grid-template-columns: minmax(0,1fr); } }
+  .finder-out { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 14px; }
+  @media (max-width: 700px) { .finder-out { grid-template-columns: minmax(0,1fr); } }
+  .bview { border: 2px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--ice-50); }
+  .bview h4 { font-size: .78rem; margin-bottom: 4px; }
+  .bview .res { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--ink-3); }
+  .bview.on { border-color: var(--go); background: var(--go-bg); }
+  .bview.on .res { color: var(--go); }
+  .finder-why { margin-top: 12px; font-size: .94rem; background: var(--white); border-left: 4px solid var(--blue-500); padding: 8px 12px; border-radius: 0 8px 8px 0; }
+  .gauge-in { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  @media (max-width: 560px) { .gauge-in { grid-template-columns: minmax(0,1fr); } }
+  .gauge-scale { position: relative; height: 22px; border-radius: 999px; background: linear-gradient(90deg, #fde8eb 0 40%, #e3f6ee 40% 60%, #fff4dc 60% 100%); margin: 16px 0 4px; border: 1px solid var(--line); }
+  .gauge-scale i { position: absolute; top: -6px; width: 4px; height: 32px; background: var(--navy-900); border-radius: 2px; transition: left .4s ease; }
+  .gauge-ticks { display: flex; justify-content: space-between; font-size: .75rem; color: var(--ink-3); font-family: var(--font-mono); }
+  .gauge-msg { font-weight: 600; margin-top: 10px; }
+  .dor { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px 14px; margin: 12px 0 18px; padding: 0; list-style: none; }
+  @media (max-width: 640px) { .dor { grid-template-columns: minmax(0,1fr); } }
+  .dor li { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 10px 40px; position: relative; font-size: .94rem; }
+  .dor li::before { content: "✓"; position: absolute; left: 12px; top: 9px; width: 20px; height: 20px; border-radius: 50%; background: var(--go-bg); color: var(--go); font-weight: 700; display: grid; place-items: center; font-size: .8rem; }
+  .insp { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 12px 0; background: var(--ice-50); }
+  .insp h4 { text-transform: none; letter-spacing: 0; font-size: 1.1rem; color: var(--navy-900); margin-bottom: 2px; }
+  .insp .meta { font-size: .85rem; color: var(--ink-3); margin-bottom: 8px; }
+  .insp .ticks { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px 14px; margin: 6px 0 10px; }
+  @media (max-width: 600px) { .insp .ticks { grid-template-columns: minmax(0,1fr); } }
+  .insp .ticks label { display: flex; gap: 8px; align-items: flex-start; font-size: .92rem; cursor: pointer; }
+  .insp .ticks input { width: 18px; height: 18px; accent-color: var(--go); margin-top: 3px; flex: none; }
+  .insp .row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; align-items: end; }
+  @media (max-width: 600px) { .insp .row { grid-template-columns: minmax(0,1fr); } }
+  .insp .sugg { font-size: .88rem; color: var(--ink-2); }
+  .insp .fbk { display: none; margin-top: 10px; font-size: .93rem; border-radius: 8px; padding: 10px 12px; }
+  .insp .fbk.show { display: block; }
+  .insp .fbk.ok { background: var(--go-bg); border: 1px solid #b5e6cd; }
+  .insp .fbk.no { background: var(--warn-bg); border: 1px solid #f4d48b; }
+  .cer { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; margin: 12px 0 18px; }
+  @media (max-width: 980px) { .cer { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 480px) { .cer { grid-template-columns: minmax(0,1fr); } }
+  .cer div { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; border-top: 4px solid var(--blue-500); }
+  .cer b { display: block; font-family: var(--font-display); font-size: 1.15rem; color: var(--navy-900); }
+  .cer small { display: block; color: var(--blue-600); font-weight: 600; margin-bottom: 4px; }
+  .cer p { font-size: .9rem; margin: 0; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="hero compact module-hero">
+  <div class="clouds" aria-hidden="true"><div class="cloud" style="top:22%;width:210px;height:46px;animation-duration:82s"></div></div>
+  <div class="wrap">
+    <div class="eyebrow">Module 4 of 8 · Session 1 · Create work the team can use</div>
+    <h1>Follow work through the team boards</h1>
+    <p class="lede">See how a request becomes Ready on one board and Done on another, and decide for yourself what is ready to build.</p>
+    <div class="meta-row"><span class="chip">50 min</span><span class="chip">25 min practice</span><span class="chip gold">Lab: Decide what is ready</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap layout">
+    <aside class="toc" aria-label="On this page">
+      <h4>On this page</h4>
+      <ol>
+        <li><a href="#objective">Objective</a></li>
+        <li><a href="#l1">Two boards, one flow</a></li>
+        <li><a href="#l2">What Ready really means</a></li>
+        <li><a href="#l3">Delivery and quality review</a></li>
+        <li><a href="#l4">Ceremonies and Improvements</a></li>
+        <li><a href="#demo">Instructor demo</a></li>
+        <li><a href="#m4-lab">Lab: Decide what is ready</a></li>
+        <li><a href="#check">Checkpoint</a></li>
+      </ol>
+    </aside>
+
+    <div>
+      <div class="objective-banner" id="objective">
+        <div class="eyebrow">Objective</div>
+        <p>Explain how work becomes ready and moves through delivery and review.</p>
+      </div>
+      <ul class="topics" aria-label="Topics"><li>Backlog Readiness Kanban</li><li>Sprint Execution Scrum</li><li>Priority</li><li>2–3 sprints of Ready work</li><li>New Idea to Ready</li><li>Development, quality review, acceptance</li><li>Stand-up, refinement, planning, review, retrospective</li><li>Recording an Improvement</li></ul>
+
+      <article class="lesson" id="l1">
+        <h2><span class="lesson-code">M4.1</span> Two boards, one flow</h2>
+        <p>In the Crew example template every team has <b>two boards</b>. They split one long workflow into two jobs: getting work <b>ready</b>, and getting ready work <b>done</b>.</p>
+        <div class="split">
+          <div class="vs"><h4>Backlog Readiness · Kanban (board 61)</h4><p>Columns <b>New Idea → Product Refinement → Team Refinement → Ready</b>. A <b>Kanban</b> board is a continuous flow with no sprints. Product Owner and team pull ideas right until they are ready to build. Draft work-in-progress (WIP) limits: Product Refinement 10, Team Refinement 15.</p></div>
+          <div class="vs"><h4>Sprint Execution · Scrum (board 60)</h4><p>Columns <b>Ready → Development → Ready for eQE → eQE Testing → PO Review → Ready for Release → Done</b>. A <b>Scrum</b> board shows one two-week sprint at a time. Refinement statuses aren't on it at all.</p></div>
+        </div>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/jira/software/c/projects/CRW/boards/61</span></div>
+          <img src="assets/img/crw-readiness-board.jpg" alt="SWP - Backlog Readiness Kanban board with columns New Idea (1 item), Product Refinement (2), Team Refinement (3) and Ready (10)" loading="lazy"></div>
+          <figcaption>Board 61: New Idea 1, Product Refinement 2, Team Refinement 3, <b>Ready 10</b>. The Ready column is the team's buffer of work it could pull into the next sprints.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/jira/software/c/projects/CRW/boards/60</span></div>
+          <img src="assets/img/crw-sprint-board.jpg" alt="SWP - Sprint Execution Scrum board: Blocked swimlane on top with CRW-25, then Ready, Development, eQE Testing and PO Review columns" loading="lazy"></div>
+          <figcaption>Board 60, sprint <code>SWP-2026.q4.4</code>. The <b>Blocked</b> swimlane on top collects every flagged item (here <code>CRW-25</code>); <code>CRW-22</code> waits in eQE Testing and <code>CRW-27</code> in PO Review.</figcaption>
+        </figure>
+        <p>So where does one Story show up? It depends on three fields: <b>Team</b>, <b>Status</b> and <b>Sprint</b>. Try it.</p>
+
+        <div class="tool" id="finder">
+          <div class="tool-head"><b>Board finder · where will this Story appear?</b><span style="font-size:.82rem;color:#c9d8f2">Swap Squad boards</span></div>
+          <div class="tool-body">
+            <div class="finder-in">
+              <div><label class="f" for="bf-team">Team</label><select id="bf-team"><option value="swp">Swap Squad</option><option value="none">(empty)</option></select></div>
+              <div><label class="f" for="bf-status">Status</label><select id="bf-status"><option>New Idea</option><option>Product Refinement</option><option selected>Team Refinement</option><option>Ready</option><option>Development</option><option>Ready for eQE</option><option>eQE Testing</option><option>PO Review</option><option>Ready for Release</option><option>Done</option></select></div>
+              <div><label class="f" for="bf-sprint">Sprint</label><select id="bf-sprint"><option value="none">None</option><option value="active">SWP-2026.q4.4 (active)</option><option value="future">SWP-2026.q4.5 (future)</option></select></div>
+            </div>
+            <div class="finder-out" aria-live="polite">
+              <div class="bview" id="bf-61"><h4>Board 61 · Readiness</h4><div class="res"></div></div>
+              <div class="bview" id="bf-60"><h4>Board 60 · Sprint view</h4><div class="res"></div></div>
+              <div class="bview" id="bf-60b"><h4>Board 60 · Backlog view</h4><div class="res"></div></div>
+            </div>
+            <div class="finder-why" id="bf-why"></div>
+            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-sm" style="color:var(--blue-600)" data-preset="CRW-41">Try CRW-41</button>
+              <button type="button" class="btn btn-sm" style="color:var(--blue-600)" data-preset="CRW-30">Try CRW-30</button>
+              <button type="button" class="btn btn-sm" style="color:var(--blue-600)" data-preset="CRW-26">Try CRW-26</button>
+              <button type="button" class="btn btn-sm" style="color:var(--blue-600)" data-preset="CRW-25">Try CRW-25</button>
+              <button type="button" class="btn btn-sm" style="color:var(--blue-600)" data-preset="CRW-29">Try CRW-29</button>
+            </div>
+          </div>
+        </div>
+        <div class="callout tip"><strong>The journey of one Story</strong><p>A Story is born on board 61 in <b>New Idea</b>, moves right through refinement to <b>Ready</b>, and waits in the Ready column. At <b>sprint planning</b> the team adds it to the next sprint; when that sprint starts, the Story leaves board 61 and appears in board 60's <b>Ready</b> column. From there the team moves it to Done. Same work item the whole way; two boards showing different parts of its life.</p></div>
+      </article>
+
+      <article class="lesson" id="l2">
+        <h2><span class="lesson-code">M4.2</span> What Ready really means</h2>
+        <p><b>Ready</b> means “the team could start this tomorrow without asking anyone anything”. The checklist that defines it is the team's <b>Definition of Ready</b> (DoR). In the Crew example template a Story, Task or Bug is Ready when:</p>
+        <ul class="dor">
+          <li>The user need and business outcome are clear.</li>
+          <li>At least two acceptance criteria, each testable.</li>
+          <li>Parent and Team are set.</li>
+          <li>The team has estimated it in Story Points.</li>
+          <li>Dependencies are identified <b>and linked</b>.</li>
+          <li>No open questions; it fits in one sprint.</li>
+        </ul>
+        <h3>The training site checks one rule for you</h3>
+        <p>In the Crew Practice Lab an <b>automation rule</b> called <em>DoR guard: Ready needs an estimate</em> watches every move to Ready. If a Story, Task or Bug arrives in Ready with no Story Points, within about 20 seconds <b>Automation for Jira</b> adds a comment asking the team to estimate it or move it back to Team Refinement. It doesn't block the move. It just makes sure nobody misses it.</p>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/browse/CRP-24 · Activity</span></div>
+          <img src="assets/img/automation-dor-guard.jpg" alt="Work item CRP-24 L01 · Let crew cancel a pending swap in status Ready, with a comment from Automation for Jira: Definition of Ready check, moved to Ready without Story Points, please estimate it in refinement or move it back to Team Refinement" loading="lazy"></div>
+          <figcaption>Seat 01's “Let crew cancel a pending swap” after a test move to Ready: the DoR guard's comment appeared under Activity seconds later. Notice Story Points hides under <b>More fields</b>, which is one reason people forget it.</figcaption>
+        </figure>
+
+        <h3>Priority and the Ready buffer</h3>
+        <p>The order of the Ready column (and of the backlog) is the team's <b>priority</b>: top means next. The <b>Priority</b> field (Highest to Lowest) signals urgency; the position in the list is the actual plan.</p>
+        <p>The template asks each team to keep <b>2–3 sprints of Ready work</b>. Fewer, and sprint planning turns into a scramble; more, and the team refines work that may never be built. To check it, add up the estimates of Ready work outside the active sprint and divide by the team's <b>velocity</b> (the points it usually completes per sprint).</p>
+        <pre data-jql data-label="Swap Squad Ready buffer outside the active sprint (10 items)">project = CRW AND status = Ready AND issuetype not in (Initiative, Epic, Risk) AND (sprint is EMPTY OR sprint not in openSprints()) AND Team = 7ab46d0b-f5d5-4c27-9d3b-648ed1c6c67e</pre>
+        <p>That returns 10 items: <code>CRW-30</code>, <code>31</code>, <code>32</code>, <code>33</code>, <code>34</code>, <code>35</code>, <code>36</code>, <code>42</code>, <code>43</code>, <code>45</code>. Only six carry an estimate, totalling <b>29 points</b>. The Swap Squad's average velocity is <b>18.33</b>. Use the gauge.</p>
+
+        <div class="tool" id="gauge">
+          <div class="tool-head"><b>Ready buffer gauge</b><span style="font-size:.82rem;color:#c9d8f2">Target: 2–3 sprints</span></div>
+          <div class="tool-body">
+            <div class="gauge-in">
+              <div><label class="f" for="g-pts">Estimated points in Ready (outside the active sprint)</label><input type="number" id="g-pts" min="0" step="1" value="29"></div>
+              <div><label class="f" for="g-vel">Average velocity (points per sprint)</label><input type="number" id="g-vel" min="1" step="0.01" value="18.33"></div>
+            </div>
+            <div class="gauge-scale" aria-hidden="true"><i id="g-pin" style="left:0"></i></div>
+            <div class="gauge-ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5 sprints</span></div>
+            <div class="gauge-msg" id="g-msg" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="callout warn"><strong>Three “Ready” items aren't really Ready</strong><p><code>CRW-33</code> (Story), <code>CRW-34</code> (Bug) and <code>CRW-35</code> (Story) sit in the Ready column with no estimate. By the Definition of Ready they belong back in Team Refinement. The reference space isn't covered by the DoR guard; your practice seat is.</p></div>
+      </article>
+
+      <article class="lesson" id="l3">
+        <h2><span class="lesson-code">M4.3</span> Delivery and quality review</h2>
+        <p>Once a sprint starts, work moves right across board 60. Each status has a job and a person who usually moves it on.</p>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th scope="col">Status</th><th scope="col">Means</th><th scope="col">Exit criteria to move right</th><th scope="col">In CRW now</th></tr></thead>
+          <tbody>
+            <tr><td><b>Ready</b></td><td>In the sprint, not started</td><td>Someone picks it up as Assignee</td><td>CRW-26, CRW-28</td></tr>
+            <tr><td><b>Development</b></td><td>Being built</td><td>AC self-checked, code reviewed, notes for the tester added</td><td>CRW-25 (flagged)</td></tr>
+            <tr><td><b>Ready for eQE</b></td><td>Waiting for quality review</td><td>A quality engineer picks it up</td><td>none in SWP</td></tr>
+            <tr><td><b>eQE Testing</b></td><td>Quality engineering is testing it</td><td>Tests pass; any Bugs found are logged and linked</td><td>CRW-22</td></tr>
+            <tr><td><b>PO Review</b></td><td>Product Owner checks it against the AC</td><td>PO accepts it</td><td>CRW-27</td></tr>
+            <tr><td><b>Ready for Release</b></td><td>Accepted, waiting for the release</td><td>Released in its fix version</td><td>none in SWP</td></tr>
+            <tr><td><b>Done</b></td><td>Released and finished</td><td>None</td><td>Earlier sprints</td></tr>
+          </tbody>
+        </table></div>
+        <p><b>eQE</b> means embedded quality engineering: testers who work inside the team. The move into <b>Ready for eQE</b> is a <b>handoff</b> from developer to tester, so it needs evidence: what changed, how to test it, which AC are covered.</p>
+        <p>Sometimes testing fails and the work goes back. <code>CRW-23</code> bounced from eQE Testing back to Development once before it passed. Jira remembers every move, so you can find bounces with a filter:</p>
+        <pre data-jql data-label="Work that failed quality review and went back (1: CRW-23)">project = CRW AND status CHANGED FROM "eQE Testing" TO Development</pre>
+        <h3>Reporting a blocker on the board</h3>
+        <p>When work can't move, <b>flag it</b> (on the card or the work item: <b>••• → Add flag</b>) and add a comment with the evidence: what's blocking, the link to the blocking item, who is acting and what is needed for the next transition. The flag puts the card in the <b>Blocked</b> swimlane, which every stand-up checks first. Remove the flag when the blocker is gone.</p>
+        <pre data-jql data-label="Everything blocked or flagged in CRW (5)">project = CRW AND (Flagged is not EMPTY OR issueLinkType = "is blocked by") AND statusCategory != Done</pre>
+        <p class="muted">That returns <code>CRW-4</code>, <code>CRW-25</code>, <code>CRW-46</code>, <code>CRW-58</code> and <code>CRW-73</code>. <code>CRW-58</code> is the Alerts Squad's test of swap-approved notifications: it is blocked by <code>CRW-22</code>, which is still in eQE Testing on the Swap Squad's board. A quality-review queue on one team is a blocker for another.</p>
+      </article>
+
+      <article class="lesson" id="l4">
+        <h2><span class="lesson-code">M4.4</span> Ceremonies and Improvements</h2>
+        <p><b>Ceremonies</b> are the team's regular meetings. Each one uses the boards for a different question.</p>
+        <div class="cer">
+          <div><small>Daily · 15 min</small><b>Stand-up</b><p>Board 60, right to left, Blocked lane first. “What stops us finishing?”</p></div>
+          <div><small>Weekly</small><b>Refinement</b><p>Board 61. Clarify, split and estimate until items meet the Definition of Ready.</p></div>
+          <div><small>Sprint start</small><b>Sprint planning</b><p>Pull the top Ready items into the sprint, up to what velocity says fits.</p></div>
+          <div><small>Sprint end</small><b>Sprint review</b><p>Show finished work to stakeholders. The PO accepts or returns it.</p></div>
+          <div><small>Sprint end</small><b>Retrospective</b><p>How did we work? Agree one or two changes and record each as an Improvement.</p></div>
+        </div>
+        <h3>From a retro conversation to an Improvement</h3>
+        <p>Retro ideas evaporate unless they are written down with an owner. The template records each one as an <b>Improvement</b> work item. Look at <a data-jira="/browse/CRW-45">CRW-45 ↗</a> “Add an eQE pairing slot to sprint planning”: it came from the q4.3 retrospective (label <code>retro-swp-q4.3</code>), it is owned by the Scrum Master, and it sits in <b>Ready</b> so it's <b>considered at the next sprint planning</b> like any other work. The team checks whether it helped at the <b>q4.5 retrospective</b>.</p>
+      </article>
+
+      <div class="callout demo" id="demo"><strong>Instructor demo · 10 min</strong>
+        <ol>
+          <li>Open <a data-jira="/jira/software/c/projects/CRW/boards/61">board 61 ↗</a>: four columns, the WIP limits, Ready holding 10. Say: “this is our buffer”.</li>
+          <li>Open <a data-jira="/browse/CRW-41">CRW-41 ↗</a> (Team Refinement, 8 points). Read the open dependency question in its description and show the empty Linked work items. Missing readiness evidence: not Ready.</li>
+          <li>Open <a data-jira="/jira/software/c/projects/CRW/boards/60">board 60 ↗</a>. Find <code>CRW-26</code> in Ready: ask “where was this card before sprint planning?” (board 61's Ready column).</li>
+          <li>Open <code>CRW-22</code> in eQE Testing: the quality-review handoff. Show it <b>blocks</b> <code>CRW-58</code> on the Alerts Squad's <a data-jira="/jira/software/c/projects/CRW/boards/62">board 62 ↗</a>.</li>
+          <li>Show <code>CRW-27</code> in PO Review, then run the bounce filter to find <code>CRW-23</code>.</li>
+          <li>Point at the Blocked lane: <code>CRW-25</code>, flagged, linked to <code>CRW-46</code>.</li>
+          <li>In a spare seat, move the “Let crew cancel a pending swap” Story to Ready, wait about 20 seconds, and show the DoR guard comment. Move it back to Product Refinement.</li>
+          <li>Open <code>CRW-45</code>: an Improvement from a retrospective, with an owner and a review date.</li>
+        </ol>
+      </div>
+
+      <article class="mission" id="m4-lab" data-miles="450">
+        <div class="mission-head">
+          <div><span class="mcode">LAB M4 · 25 MIN · IN YOUR SEAT {SEAT}</span><h3>Decide what is ready</h3></div>
+          <span class="turb" title="Difficulty"><i class="on"></i><i class="on"></i><i class="on"></i><i></i> Turbulence</span>
+        </div>
+        <div class="mission-body">
+          <div class="brief"><b>Brief</b> Sprint planning is tomorrow. Three Stories in your seat claim to be nearly ready. Inspect each one against the Definition of Ready, move only the one that qualifies, report the blocker on another, and record one retrospective Improvement. <b>All changes happen in your seat only. CRW is read-only.</b></div>
+          <ol class="steps">
+            <li><b>Read three work items and decide.</b> Open each one, tick what you actually see in Jira, then choose a verdict. The inspector suggests a verdict from your ticks; when all three are set, check them against the answer key.
+              <div id="inspector"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px"><button type="button" class="btn btn-sm btn-blue" id="insp-check">Check my decisions</button><span id="insp-msg" style="font-weight:600;align-self:center" aria-live="polite"></span></div></li>
+            <li><b>Move the Ready one, and report the blocker.</b>
+              <ul>
+                <li>Move <a data-seat-key="2"></a> from Team Refinement to <b>Ready</b>. Add a comment naming the exit criteria it meets (testable AC, estimated, no dependencies, fits a sprint). No automation comment should appear, because it has an estimate.</li>
+                <li>On <a data-seat-key="4"></a> “Notify both crew members when a swap is approved”: <b>••• → Add flag</b>, and in the flag comment write what is blocking, who owns it, and the evidence needed for the next transition. For example: “Blocked for Ready: needs the Alerts Squad's notification service (Epic CRW-4 Swap Notifications in the reference space). Needed before Ready: a <em>is blocked by</em> link to the notification work and its planned sprint.” Leave it in Team Refinement. Check your backlog: the item now shows a flag.</li>
+                <li><b>Optional experiment (1 minute):</b> move <a data-seat-key="3"></a> “Let crew cancel a pending swap” to Ready, wait about 20 seconds, and refresh. Read what <b>Automation for Jira</b> wrote. Then move it back to <b>Product Refinement</b>, where it belongs.</li>
+              </ul></li>
+            <li><b>Record one retrospective Improvement.</b> In today's imaginary retro, the team noticed that a Story reached Team Refinement with an unlinked dependency. <b>+ Create</b> in your seat:
+              <ul>
+                <li><b>Work type</b> Improvement · <b>Summary</b> <code>L{SEAT} · </code> plus the change you propose, for example “Link dependencies before a Story enters Team Refinement”.</li>
+                <li><b>Labels</b> <code>lab-{SEAT}</code> · <b>Team</b> Swap Squad · <b>Parent</b> <span data-seat-epic></span>.</li>
+                <li><b>Description</b>: what we noticed, what we'll try, the owner (for example the Scrum Master), when we'll review it (next retrospective), and where it will be considered (next sprint planning).</li>
+              </ul></li>
+          </ol>
+
+          <pre data-jql data-label="Check your work: what moved to Ready today">project = CRP AND labels = lab-{SEAT} AND status CHANGED TO Ready AFTER -1d</pre>
+          <pre data-jql data-label="Check your work: flags and your Improvement">project = CRP AND labels = lab-{SEAT} AND (Flagged is not EMPTY OR issuetype = Improvement)</pre>
+
+          <details class="reveal"><summary>Debrief: what a strong answer looks like</summary><div>
+            <p><b>“Show swap eligibility before submitting” → Ready.</b> Team Refinement, 3 points, three testable acceptance criteria, no dependency. It meets every exit criterion for Ready, so the move is allowed.</p>
+            <p><b>“Let crew cancel a pending swap” → needs more refinement.</b> Product Refinement, no acceptance criteria, no estimate. It goes back to the Product Owner for AC, then to the team for an estimate. If you tried the experiment, the DoR guard told you the same thing.</p>
+            <p><b>“Notify both crew members when a swap is approved” → not Ready: missing dependency.</b> It has AC and 5 points, but it depends on the notification service and nothing is linked. It stays in Team Refinement, flagged, until the dependency is linked and planned. This is the seat version of <code>CRW-41</code>.</p>
+            <p><b>Improvement:</b> an Improvement in your seat with the label, Team Swap Squad and the seat epic as parent. It will be <b>considered at the next sprint planning</b> (like <code>CRW-45</code>, it needs a slot in the sprint) and <b>reviewed at the next retrospective</b>.</p>
+          </div></details>
+
+          <div class="evidence" data-evidence="m4">
+            <h4>Learner output · Module 4</h4>
+            <p class="hint">A justified readiness decision, a blocker update and one Improvement linked to the practice team.</p>
+            <label for="m4-dec">Readiness decision for each of the three items, with the reason</label><textarea id="m4-dec" data-field="decisions" placeholder="Filled in by the inspector, or type it"></textarea>
+            <label for="m4-tr">Transition made and the exit criteria that support it</label><input type="text" id="m4-tr" data-field="transition" placeholder="CRP-… Team Refinement → Ready because…">
+            <label for="m4-block">Blocker update you wrote (and on which item)</label><textarea id="m4-block" data-field="blocker"></textarea>
+            <label for="m4-imp">Improvement key, and where it will be considered</label><input type="text" id="m4-imp" data-field="improvement" placeholder="CRP-… · next sprint planning, reviewed at the next retro">
+            <label for="m4-mode">How did you do this lab?</label><select id="m4-mode" data-field="mode" style="width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--ice-50)"><option value="">Choose…</option><option>Practiced in Jira</option><option>Observed in an instructor walkthrough (access gap)</option></select>
+          </div>
+        </div>
+        <div class="mission-foot"><span class="miles-tag">+450 mi</span><button class="complete-btn" type="button">Mark lab complete</button></div>
+      </article>
+
+      <section class="quiz" id="check" data-id="m4" data-pass="75" data-miles="200" style="padding:24px">
+        <h2 style="margin-top:0">Checkpoint</h2>
+        <div class="q"><p class="prompt">1. A Story is in Team Refinement with no sprint. Which Swap Squad board shows it?</p><div class="opts">
+          <button class="opt" type="button" data-right>Board 61, Backlog Readiness, in the Team Refinement column.</button>
+          <button class="opt" type="button">Board 60, Sprint Execution, in the Ready column.</button>
+          <button class="opt" type="button">Both boards.</button>
+          <button class="opt" type="button">Neither, until it's estimated.</button></div>
+          <div class="why">Refinement statuses aren't mapped on the sprint board. The readiness board shows readiness statuses for work not in the active sprint.</div></div>
+        <div class="q"><p class="prompt">2. A Story has AC and an estimate, but its description says “depends on the notification service” and nothing is linked. Is it Ready?</p><div class="opts">
+          <button class="opt" type="button" data-right>No. Dependencies must be identified and linked before Ready.</button>
+          <button class="opt" type="button">Yes, because it has AC and an estimate.</button>
+          <button class="opt" type="button">Yes, the team can link it during the sprint.</button>
+          <button class="opt" type="button">It depends on its priority.</button></div>
+          <div class="why">An unlinked dependency is invisible on the boards and in Plans. That's CRW-41 in the reference space and your seat's “Notify both crew members” Story.</div></div>
+        <div class="q"><p class="prompt">3. The Swap Squad has 29 estimated points of Ready work and an average velocity of 18.33. Against a 2–3 sprint target, the buffer is…</p><div class="opts">
+          <button class="opt" type="button" data-right>About 1.6 sprints: below target, so refinement needs attention.</button>
+          <button class="opt" type="button">About 2.5 sprints: on target.</button>
+          <button class="opt" type="button">About 4 sprints: too much refined work.</button>
+          <button class="opt" type="button">It can't be calculated without Plans.</button></div>
+          <div class="why">29 ÷ 18.33 ≈ 1.6. And three items in Ready (CRW-33, CRW-34, CRW-35) have no estimate at all.</div></div>
+        <div class="q"><p class="prompt">4. You move an unestimated Story to Ready in your seat. What happens?</p><div class="opts">
+          <button class="opt" type="button" data-right>The move goes through, and within about 20 seconds Automation for Jira comments that Ready needs an estimate.</button>
+          <button class="opt" type="button">Jira blocks the transition with an error.</button>
+          <button class="opt" type="button">Rovo estimates the Story automatically.</button>
+          <button class="opt" type="button">Nothing; Jira doesn't check readiness.</button></div>
+          <div class="why">The DoR guard automation reminds rather than blocks. The decision, and the fix, stay with the team.</div></div>
+        <div class="q"><p class="prompt">5. In the retrospective the team agrees to add an eQE pairing slot to sprint planning. What makes it actually happen?</p><div class="opts">
+          <button class="opt" type="button" data-right>An Improvement work item with an owner, considered at the next sprint planning and reviewed at the next retro.</button>
+          <button class="opt" type="button">A note in the retro slides.</button>
+          <button class="opt" type="button">A comment on the active sprint's Stories.</button>
+          <button class="opt" type="button">A Risk item with ROAM status Accepted.</button></div>
+          <div class="why">Like CRW-45: visible on the board, owned by the Scrum Master, planned like any other work and checked later.</div></div>
+        <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
+      </section>
+
+      <nav class="module-nav" aria-label="Module navigation">
+        <a class="prev" href="m3.html"><small>Previous</small><b>M3 · Create and update everyday work</b></a>
+        <a class="next" href="m5.html"><small>Next</small><b>M5 · Find work and read team progress</b></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js?v=1"></script>
+<script src="assets/js/site.js?v=1"></script>
+<script src="assets/js/widgets.js?v=1"></script>
+<script>
+(function () {
+  "use strict";
+  var CA = window.CA, CAW = window.CAW, esc = CA.esc;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- Board finder ---------- */
+  var READINESS = ["New Idea", "Product Refinement", "Team Refinement", "Ready"];
+  var MAPPED60 = ["Ready", "Development", "Ready for eQE", "eQE Testing", "PO Review", "Ready for Release", "Done"];
+  var PRESETS = {
+    "CRW-41": ["swp", "Team Refinement", "none", "CRW-41: Team Refinement, no sprint. It lives on the readiness board while the team refines it."],
+    "CRW-30": ["swp", "Ready", "future", "CRW-30: Ready, planned for SWP-2026.q4.5. It waits in board 61's Ready column and in board 60's backlog under the future sprint."],
+    "CRW-26": ["swp", "Ready", "active", "CRW-26: Ready inside the active sprint. It has left the readiness board and waits in board 60's Ready column."],
+    "CRW-25": ["swp", "Development", "active", "CRW-25: Development in the active sprint, and flagged, so it shows in the Blocked lane."],
+    "CRW-29": ["none", "Development", "active", "CRW-29: Development in the active sprint, but no Team. Module 5 investigates."]
+  };
+  var note = "";
+  function find() {
+    var team = $("bf-team").value, st = $("bf-status").value, sp = $("bf-sprint").value;
+    var r61 = "", r60 = "", r60b = "", why = [];
+    if (team === "none") {
+      r61 = r60 = r60b = "";
+      why.push("<b>No Team, no Swap Squad board.</b> Every Swap Squad board filters on the Team field, so this item appears on none of them, and the team's reports leave it out too.");
+    } else {
+      if (READINESS.indexOf(st) > -1 && sp !== "active") { r61 = st + " column"; }
+      if (sp === "active" && MAPPED60.indexOf(st) > -1) { r60 = st + " column"; }
+      if (MAPPED60.indexOf(st) > -1) {
+        if (sp === "active") r60b = "Active sprint box";
+        else if (st === "Done") r60b = "";
+        else r60b = sp === "future" ? "SWP-2026.q4.5 box" : "Backlog section";
+      }
+      if (READINESS.indexOf(st) > -1 && READINESS.indexOf(st) < 3) why.push("<b>" + st + "</b> is a refinement status. Board 60 has no column for it, so it never appears there, in either view.");
+      if (st === "Ready" && sp !== "active") why.push("Ready but not in the active sprint: part of the <b>Ready buffer</b> on board 61, and plannable from board 60's backlog.");
+      if (st === "Ready" && sp === "active") why.push("Ready inside the active sprint: it has moved from the readiness board to the sprint board, waiting for someone to start it.");
+      if (READINESS.indexOf(st) < 0 && sp !== "active") why.push("Delivery statuses only appear on the sprint <b>board</b> for the active sprint. " + (st === "Done" ? "Finished work outside the active sprint leaves the backlog." : "Outside the active sprint, it only shows in the backlog view."));
+      if (READINESS.indexOf(st) < 0 && sp === "active") why.push("A delivery status in the active sprint: on the sprint board in the <b>" + st + "</b> column. If it were flagged it would sit in the Blocked lane.");
+      if (READINESS.indexOf(st) > -1 && READINESS.indexOf(st) < 3 && sp === "active") why.push("Careful: an unrefined item inside the active sprint is invisible on both boards. That usually means it was added to the sprint too early.");
+    }
+    [["bf-61", r61], ["bf-60", r60], ["bf-60b", r60b]].forEach(function (p) {
+      var el = $(p[0]); el.classList.toggle("on", !!p[1]); el.querySelector(".res").textContent = p[1] || "Not shown";
+    });
+    $("bf-why").innerHTML = (note ? note + "<br>" : "") + why.join(" ");
+    note = "";
+  }
+  ["bf-team", "bf-status", "bf-sprint"].forEach(function (id) { $(id).addEventListener("change", find); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function (b) {
+    b.addEventListener("click", function () { var p = PRESETS[b.dataset.preset]; $("bf-team").value = p[0]; $("bf-status").value = p[1]; $("bf-sprint").value = p[2]; note = "<i>" + p[3] + "</i>"; find(); });
+  });
+  find();
+
+  /* ---------- Ready buffer gauge ---------- */
+  function gauge() {
+    var p = parseFloat($("g-pts").value) || 0, v = parseFloat($("g-vel").value) || 0;
+    if (v <= 0) { $("g-msg").textContent = "Enter a velocity above zero."; return; }
+    var s = p / v, pos = Math.min(s, 5) / 5 * 100;
+    $("g-pin").style.left = "calc(" + pos + "% - 2px)";
+    var verdict = s < 2 ? "Below the 2–3 sprint target: sprint planning will run short of Ready work. Refine more." : (s <= 3 ? "On target: 2–3 sprints of Ready work." : "Above target: the team may be refining work that won't be built soon.");
+    $("g-msg").textContent = p + " ÷ " + v + " = " + s.toFixed(1) + " sprints of Ready work. " + verdict;
+  }
+  $("g-pts").addEventListener("input", gauge); $("g-vel").addEventListener("input", gauge); gauge();
+
+  /* ---------- Readiness inspector ---------- */
+  var CRIT = [["need", "User need and outcome are clear"], ["ac", "Two or more testable AC"], ["est", "Estimated in Story Points"], ["dep", "Dependencies none, or linked"], ["oq", "No open questions"], ["fit", "Fits in one sprint"]];
+  var ITEMS = [
+    { off: 2, title: "Show swap eligibility before submitting", meta: "Story · seeded in Team Refinement", verdict: "Ready", key: { ac: true, est: true, dep: true }, why: "Three testable AC, 3 points, no dependency. It meets the Definition of Ready: move it." },
+    { off: 3, title: "Let crew cancel a pending swap", meta: "Story · seeded in Product Refinement", verdict: "Needs more refinement", key: { ac: false, est: false }, why: "No acceptance criteria and no estimate. Back to the Product Owner for AC, then the team estimates." },
+    { off: 4, title: "Notify both crew members when a swap is approved", meta: "Story · seeded in Team Refinement", verdict: "Not Ready: missing dependency", key: { ac: true, est: true, dep: false }, why: "AC and 5 points are there, but it needs the notification service and nothing is linked. Flag it and link the dependency first." }
+  ];
+  var VERDICTS = ["Ready", "Needs more refinement", "Not Ready: missing dependency"];
+  var saved = CA.store.get("m4-insp", {});
+  var host = $("inspector");
+  host.innerHTML = ITEMS.map(function (it, i) {
+    return '<div class="insp" data-i="' + i + '"><h4>L' + (CA.seat() || "NN") + " · " + esc(it.title) + '</h4><div class="meta">' + it.meta + ' · <a data-seat-key="' + it.off + '"></a></div>' +
+      '<div class="ticks">' + CRIT.map(function (c) { var id = "ins-" + i + "-" + c[0]; return '<label for="' + id + '"><input type="checkbox" id="' + id + '" data-c="' + c[0] + '">' + c[1] + "</label>"; }).join("") + "</div>" +
+      '<div class="row"><div><label class="f" for="ins-v-' + i + '">Your verdict</label><select id="ins-v-' + i + '"><option value="">Choose…</option>' + VERDICTS.map(function (v) { return "<option>" + v + "</option>"; }).join("") + '</select></div><div class="sugg" aria-live="polite"></div></div>' +
+      '<div class="fbk" aria-live="polite"></div></div>';
+  }).join("");
+  CAW.fillSeat(host);
+  var cards = Array.prototype.slice.call(host.querySelectorAll(".insp"));
+  function ticks(card) { var o = {}; Array.prototype.forEach.call(card.querySelectorAll("input[data-c]"), function (cb) { o[cb.dataset.c] = cb.checked; }); return o; }
+  function suggest(card) {
+    var t = ticks(card), all = CRIT.every(function (c) { return t[c[0]]; });
+    var s = all ? "Ready" : (t.need && t.ac && t.est && !t.dep ? "Not Ready: missing dependency" : "Needs more refinement");
+    card.querySelector(".sugg").textContent = "Your ticks suggest: " + s;
+    return s;
+  }
+  function persist() {
+    var s = {}; cards.forEach(function (card, i) { s[i] = { t: ticks(card), v: card.querySelector("select").value }; }); CA.store.set("m4-insp", s);
+  }
+  cards.forEach(function (card, i) {
+    var sv = saved[i];
+    if (sv) { Array.prototype.forEach.call(card.querySelectorAll("input[data-c]"), function (cb) { cb.checked = !!(sv.t && sv.t[cb.dataset.c]); }); card.querySelector("select").value = sv.v || ""; }
+    card.addEventListener("change", function () { suggest(card); persist(); });
+    suggest(card);
+  });
+  $("insp-check").addEventListener("click", function () {
+    var right = 0, missing = 0, lines = [];
+    cards.forEach(function (card, i) {
+      var it = ITEMS[i], v = card.querySelector("select").value, t = ticks(card), fb = card.querySelector(".fbk");
+      if (!v) { missing++; fb.className = "fbk"; return; }
+      var ok = v === it.verdict, off = [];
+      Object.keys(it.key).forEach(function (k) { if (!!t[k] !== it.key[k]) off.push(CRIT.filter(function (c) { return c[0] === k; })[0][1].toLowerCase()); });
+      if (ok) right++;
+      fb.className = "fbk show " + (ok ? "ok" : "no");
+      fb.innerHTML = (ok ? "<b>✓ " + it.verdict + ".</b> " : "<b>The answer key says: " + it.verdict + ".</b> ") + it.why +
+        (off.length ? "<br><small>Look again in Jira at: " + off.join(", ") + ".</small>" : "");
+      lines.push((CAW.seatKey(it.off) || "Seat item " + it.off) + " " + it.title + ": " + v + ". " + (ok ? it.why : ""));
+    });
+    if (missing) { $("insp-msg").textContent = "Choose a verdict for all three items first."; return; }
+    $("insp-msg").textContent = right + " of 3 decisions match the answer key." + (right === 3 ? " Ready to plan! ✈" : "");
+    CAW.setEvidence("m4", "decisions", lines.join("\n"));
+    if (right === 3) CA.awardOnce("game:m4-ready", 150, "Readiness decisions");
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My completion record · Crew Academy 101</title>
+<meta name="description" content="Your completion record for Getting to Know Jira and Rovo: every module's learner output, lab and checkpoint status, practiced or observed, ready to print, save as PDF, download or copy.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="icon" href="assets/img/favicon.svg">
+<style>
+  .who { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+  @media (max-width: 760px) { .who { grid-template-columns: minmax(0,1fr); } }
+  .who label { display: block; font-weight: 600; font-size: .9rem; color: var(--navy-800); margin-bottom: 4px; }
+  .who input { width: 100%; font: inherit; border: 1.5px solid var(--line); border-radius: 8px; padding: 9px 11px; background: var(--white); color: var(--ink); }
+  .ev-mod { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin: 0 0 16px; box-shadow: var(--shadow-1); break-inside: avoid; }
+  .ev-mod header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .ev-mod h3 { margin: 0; }
+  .ev-mod .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ev-mod dl { display: grid; grid-template-columns: 230px minmax(0,1fr); gap: 6px 16px; margin: 8px 0 0; font-size: .95rem; }
+  @media (max-width: 700px) { .ev-mod dl { grid-template-columns: minmax(0,1fr); } .ev-mod dd { margin-bottom: 8px !important; } }
+  .ev-mod dt { font-weight: 700; color: var(--navy-800); }
+  .ev-mod dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); }
+  .ev-mod dd.empty { color: var(--alert); font-style: italic; }
+  .ev-mod .hint { font-size: .9rem; color: var(--ink-3); margin: 0 0 6px; }
+  .ev-mod .edit { font-size: .9rem; }
+  .sumgrid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin: 10px 0 20px; }
+  @media (max-width: 760px) { .sumgrid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  .sumgrid div { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .sumgrid b { display: block; font-family: var(--font-display); font-size: 1.8rem; color: var(--blue-600); line-height: 1; }
+  .sumgrid span { font-size: .85rem; color: var(--ink-3); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; }
+  .actions .btn { font-size: .95rem; }
+  .instr textarea, .instr input { width: 100%; font: inherit; border: 1.5px solid var(--line); border-radius: 8px; padding: 9px 11px; background: var(--white); }
+  .instr label { display: block; font-weight: 600; font-size: .9rem; color: var(--navy-800); margin: 10px 0 4px; }
+  @media print {
+    .ev-mod .edit, .actions { display: none !important; }
+    .ev-mod { border: 1px solid #ccc; }
+    .layout { display: block; }
+  }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="hero compact">
+  <div class="clouds" aria-hidden="true"><div class="cloud" style="top:22%;width:210px;height:46px;animation-duration:82s"></div></div>
+  <div class="wrap">
+    <div class="eyebrow">Crew Academy 101 · Getting to Know Jira and Rovo</div>
+    <h1>My completion record</h1>
+    <p class="lede">Everything you wrote in the learner-output cards, collected in one place, with each lab and checkpoint's status. Print it, save it as PDF, download it or copy it for your instructor.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="callout warn no-print"><strong>This record lives in this browser only</strong><p>Nothing on this page is sent anywhere. It is saved in this browser's local storage on this device. Clearing browser data, using a private window or switching computers loses it, so download or print it before the end of Session 2.</p></div>
+
+    <h2>Learner</h2>
+    <div class="who">
+      <div><label for="lr-name">Your name</label><input id="lr-name" type="text" autocomplete="name"></div>
+      <div><label for="lr-seat">Lab seat</label><input id="lr-seat" type="text" inputmode="numeric" placeholder="01–20"></div>
+      <div><label for="lr-date">Course dates</label><input id="lr-date" type="text" placeholder="e.g. 22–23 Nov 2026"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-blue" type="button" id="btn-print">🖨 Print / Save as PDF</button>
+      <button class="btn btn-blue" type="button" id="btn-md">⬇ Download as Markdown</button>
+      <button class="btn btn-blue" type="button" id="btn-copy">⧉ Copy</button>
+    </div>
+
+    <h2 style="margin-top:34px">Summary</h2>
+    <div class="sumgrid">
+      <div><b id="s-labs">0</b><span>of 8 labs marked complete</span></div>
+      <div><b id="s-quiz">0</b><span>of 8 checkpoints passed</span></div>
+      <div><b id="s-ev">0</b><span>of 8 learner outputs filled in</span></div>
+      <div><b><span data-miles-total>0</span></b><span>training miles · <span data-miles-tier>Trainee</span></span></div>
+    </div>
+
+    <h2>Completion criteria</h2>
+    <p>Tick each criterion when your evidence below supports it. Your instructor confirms them.</p>
+    <ul class="checklist" data-id="criteria">
+      <li><input type="checkbox" id="cr1"><label for="cr1"><b>Work item:</b> a created Story or Task with its parent or related-work link and the required fields. <span class="muted">(Modules 3 and 8)</span></label></li>
+      <li><input type="checkbox" id="cr2"><label for="cr2"><b>Transition:</b> an allowed status transition supported by the next stage's exit criteria. <span class="muted">(Modules 3, 4 and 8)</span></label></li>
+      <li><input type="checkbox" id="cr3"><label for="cr3"><b>Rovo:</b> a short Rovo answer with opened source records and a corrected unsupported claim. <span class="muted">(Modules 6 and 7)</span></label></li>
+      <li><input type="checkbox" id="cr4"><label for="cr4"><b>Practiced or observed:</b> an instructor record showing which skills were practiced and which were observed during an access fallback. <span class="muted">(every module, table below)</span></label></li>
+    </ul>
+
+    <h2 style="margin-top:30px">Practiced or observed</h2>
+    <div class="table-wrap"><table class="data" id="mode-table">
+      <thead><tr><th scope="col">Module</th><th scope="col">Lab</th><th scope="col">Checkpoint</th><th scope="col">How the skill was done</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+
+    <h2 style="margin-top:30px">Learner outputs by module</h2>
+    <div id="mods"></div>
+
+    <h2 style="margin-top:30px">Instructor check</h2>
+    <div class="card instr">
+      <p class="muted" style="margin:0">For the instructor to fill in during or after the capstone review. Saved in this browser with the rest of the record.</p>
+      <label for="in-by">Checked by (instructor) and date</label><input id="in-by" type="text">
+      <label for="in-notes">Criteria met, access limitations and follow-ups</label><textarea id="in-notes" rows="4"></textarea>
+      <label for="in-next">Recommended next step</label><input id="in-next" type="text" placeholder="e.g. Ready for Intermediate · Rovo access to be provisioned">
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js?v=1"></script>
+<script src="assets/js/site.js?v=1"></script>
+<script>
+(function () {
+  "use strict";
+  var CA = window.CA, esc = CA.esc, C = CA.config;
+  var $ = function (id) { return document.getElementById(id); };
+  var FIELDS = {
+    m1: { out: "The correct item and parent links, plus a one-sentence explanation of the current handoff.", f: [["item", "Story link"], ["parent", "Parent link"], ["handoff", "Handoff explanation"]] },
+    m2: { out: "A completed work-type sort and a correctly identified parent, team and escalation path.", f: [["sort", "Work-type sort"], ["parent", "Parent and team"], ["escalation", "Spike, Impediment and escalation path"], ["seat", "Seat work types"]] },
+    m3: { out: "One usable Story and an improved Bug record, with field completeness and links checked by a partner.", f: [["story", "Story"], ["ac", "Acceptance criteria"], ["bug", "Improved Bug"], ["transition", "Transition and exit criteria"], ["check", "Partner check"]] },
+    m4: { out: "A justified readiness decision, a blocker update and one Improvement linked to the practice team.", f: [["decisions", "Readiness decisions"], ["transition", "Transition and exit criteria"], ["blocker", "Blocker update"], ["improvement", "Improvement"]] },
+    m5: { out: "A reusable search link and a source-backed explanation of the item's visibility and the team's progress.", f: [["link", "Saved filter link"], ["visibility", "Why the items were hidden"], ["progress", "Team progress (SWP-2026.q4.2)"]] },
+    m6: { out: "The prompt, answer and verified Jira keys, with one improvement to the question or answer.", f: [["prompt", "Prompt"], ["answer", "Rovo's answer"], ["verified", "Verified keys"], ["improvement", "Improvement"]] },
+    m7: { out: "A checked response, a reasoned tool choice and an agent request describing the task, sources and expected outcome.", f: [["choice", "Tool choices"], ["agent", "Agent review of my Story"], ["correction", "Corrected claim"], ["request", "Agent request"]] },
+    m8: { out: "A reusable work item and verified handoff. The instructor checks each criterion and records any access limitation.", f: [["item", "Work item link"], ["handoff", "Factual handoff"], ["ai", "Checked AI response"], ["question", "Unresolved question"], ["access", "Access limitations"]] }
+  };
+
+  /* ---------- Learner and instructor fields ---------- */
+  var L = CA.store.get("learner", {});
+  if (!L.seat && CA.seat()) L.seat = CA.seat();
+  [["lr-name", "name"], ["lr-seat", "seat"], ["lr-date", "date"], ["in-by", "by"], ["in-notes", "notes"], ["in-next", "next"]].forEach(function (p) {
+    var el = $(p[0]); el.value = L[p[1]] || "";
+    el.addEventListener("input", function () { L[p[1]] = el.value; CA.store.set("learner", L); });
+  });
+
+  /* ---------- Modules ---------- */
+  var done = CA.store.get("done", {});
+  var labs = 0, quizzes = 0, filled = 0;
+  var modsHtml = "", modeRows = "";
+  C.modules.forEach(function (m, i) {
+    var ev = CA.evidence(m.id), spec = FIELDS[m.id];
+    var lab = !!done[m.id + "-lab"], quiz = !!done["quiz:" + m.id];
+    if (lab) labs++; if (quiz) quizzes++;
+    var any = spec.f.some(function (f) { return ev[f[0]] && String(ev[f[0]]).trim(); });
+    if (any) filled++;
+    var chips = '<span class="chip ' + (lab ? "green" : "") + '">' + (lab ? "✓ Lab complete" : "Lab not marked") + "</span>" +
+      '<span class="chip ' + (quiz ? "green" : "") + '">' + (quiz ? "✓ Checkpoint passed" : "Checkpoint not passed") + "</span>";
+    modsHtml += '<article class="ev-mod" id="ev-' + m.id + '"><header><h3>Module ' + (i + 1) + " · " + esc(m.title) + '</h3><div class="chips">' + chips + "</div></header>" +
+      '<p class="hint">Learner output: ' + esc(spec.out) + "</p><dl>" +
+      spec.f.map(function (f) { var val = ev[f[0]] && String(ev[f[0]]).trim(); return "<dt>" + esc(f[1]) + "</dt><dd" + (val ? "" : ' class="empty"') + ">" + (val ? esc(val) : "Not filled in yet") + "</dd>"; }).join("") +
+      "<dt>Practiced or observed</dt><dd" + (ev.mode ? "" : ' class="empty"') + ">" + (ev.mode ? esc(ev.mode) : "Not recorded") + "</dd>" +
+      (ev._at ? "<dt>Last saved</dt><dd>" + esc(new Date(ev._at).toLocaleString()) + "</dd>" : "") +
+      '</dl><p class="edit" style="margin:10px 0 0"><a href="' + m.href + "#" + m.id + '-lab">Fill in or edit in Module ' + (i + 1) + " →</a></p></article>";
+    modeRows += "<tr><td>M" + (i + 1) + " · " + esc(m.title) + "</td><td>" + (lab ? "✓" : "–") + "</td><td>" + (quiz ? "✓" : "–") + "</td><td>" + (ev.mode ? esc(ev.mode) : '<span class="muted">Not recorded</span>') + "</td></tr>";
+  });
+  $("mods").innerHTML = modsHtml;
+  document.querySelector("#mode-table tbody").innerHTML = modeRows;
+  $("s-labs").textContent = labs; $("s-quiz").textContent = quizzes; $("s-ev").textContent = filled;
+
+  /* ---------- Export ---------- */
+  function markdown() {
+    var crit = CA.store.get("chk:criteria", {});
+    var critText = ["Work item: a created Story or Task with its parent or related-work link and the required fields.", "Transition: an allowed status transition supported by the next stage's exit criteria.", "Rovo: a short Rovo answer with opened source records and a corrected unsupported claim.", "Practiced or observed: an instructor record of practiced and observed skills."];
+    var out = ["# Completion record · Getting to Know Jira and Rovo (Crew Academy 101)", "",
+      "- **Learner:** " + (L.name || "") , "- **Lab seat:** " + (L.seat || ""), "- **Course dates:** " + (L.date || ""), "- **Exported:** " + new Date().toLocaleString(), "",
+      "## Summary", "", "- Labs complete: " + labs + " / 8", "- Checkpoints passed: " + quizzes + " / 8", "- Learner outputs filled in: " + filled + " / 8", "",
+      "## Completion criteria", ""];
+    critText.forEach(function (t, i) { out.push("- [" + (crit[i] ? "x" : " ") + "] " + t); });
+    out.push("", "## Modules", "");
+    C.modules.forEach(function (m, i) {
+      var ev = CA.evidence(m.id), spec = FIELDS[m.id];
+      out.push("### Module " + (i + 1) + " · " + m.title, "",
+        "- Lab: " + (done[m.id + "-lab"] ? "complete" : "not marked") + " · Checkpoint: " + (done["quiz:" + m.id] ? "passed" : "not passed"),
+        "- Practiced or observed: " + (ev.mode || "not recorded"), "");
+      spec.f.forEach(function (f) {
+        var val = ev[f[0]] && String(ev[f[0]]).trim();
+        out.push("**" + f[1] + ":**" + (val && val.indexOf("\n") > -1 ? "\n\n" + val.split("\n").map(function (l) { return "> " + l; }).join("\n") + "\n" : " " + (val || "_not filled in_") + "\n"));
+      });
+    });
+    out.push("## Instructor check", "", "- Checked by: " + (L.by || ""), "- Notes: " + (L.notes || ""), "- Recommended next step: " + (L.next || ""), "",
+      "_Generated in the browser from this course site. Nothing was sent anywhere._");
+    return out.join("\n");
+  }
+  $("btn-print").addEventListener("click", function () { window.print(); });
+  $("btn-md").addEventListener("click", function () {
+    var blob = new Blob([markdown()], { type: "text/markdown;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "crew101-completion-record" + (L.seat ? "-seat-" + L.seat : "") + ".md";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    CA.toast("Markdown file downloaded ✓");
+  });
+  $("btn-copy").addEventListener("click", function (e) {
+    var t = markdown(), btn = e.target;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { btn.textContent = "✓ Copied"; setTimeout(function () { btn.textContent = "⧉ Copy"; }, 1500); }).catch(function () { CA.toast("Copy failed: use Download instead"); });
+    else CA.toast("Copy isn't available here: use Download instead");
+  });
+})();
+</script>
+</body>
+</html>

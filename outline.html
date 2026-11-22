@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course outline · Crew Academy 101</title>
+<meta name="description" content="Full outline of Getting to Know Jira and Rovo for sponsors and instructors: modules, timings, live format, preparation, completion evidence, environment mapping and decisions before the pilot.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="icon" href="assets/img/favicon.svg">
+<style>
+  .agenda li b { font-family: var(--font-mono); font-size: .85rem; color: var(--blue-600); margin-right: 6px; }
+  .agenda li.brk { color: var(--ink-3); font-style: italic; }
+  .mod-detail { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--white); margin: 10px 0; }
+  .mod-detail > summary { cursor: pointer; padding: 12px 16px; font-weight: 700; color: var(--navy-900); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; list-style: none; }
+  .mod-detail > summary::-webkit-details-marker { display: none; }
+  .mod-detail > summary span { font-weight: 500; color: var(--ink-3); font-size: .9rem; }
+  .mod-detail > div { padding: 4px 18px 14px; border-top: 1px dashed var(--line); }
+  .mod-detail dl { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 6px 16px; margin: 10px 0 0; }
+  .mod-detail dt { font-weight: 700; color: var(--navy-800); }
+  .mod-detail dd { margin: 0; color: var(--ink-2); }
+  @media (max-width: 560px) { .mod-detail dl { grid-template-columns: minmax(0,1fr); } .mod-detail dd { margin-bottom: 8px; } }
+  .totals td { font-weight: 700; background: var(--sky-100) !important; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="hero compact">
+  <div class="clouds" aria-hidden="true"><div class="cloud" style="top:24%;width:220px;height:46px;animation-duration:85s"></div></div>
+  <div class="wrap">
+    <div class="eyebrow">For sponsors and instructors</div>
+    <h1>Course outline</h1>
+    <p class="lede">Getting to Know Jira and Rovo: turn an unclear request into Jira work a colleague can act on, learn the team's conventions, follow the work through the team boards and use Rovo to produce answers supported by the records.</p>
+    <div class="meta-row"><span class="chip">8 modules</span><span class="chip">6 instructional hours</span><span class="chip">190 min practice</span><span class="chip gold">Up to 20 learners</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap layout">
+    <aside class="toc" aria-label="On this page">
+      <h4>On this page</h4>
+      <ol>
+        <li><a href="#summary">Course summary</a></li>
+        <li><a href="#modules">Modules</a></li>
+        <li><a href="#format">Recommended live format</a></li>
+        <li><a href="#details">Module details</a></li>
+        <li><a href="#prep">On-demand preparation</a></li>
+        <li><a href="#evidence">Completion evidence</a></li>
+        <li><a href="#progression">Learner progression</a></li>
+        <li><a href="#golden">Golden Template placement</a></li>
+        <li><a href="#mapping">Course to training site</a></li>
+        <li><a href="#decisions">Decisions before the pilot</a></li>
+      </ol>
+    </aside>
+
+    <div>
+      <article class="lesson" id="summary">
+        <h2>Course summary</h2>
+        <div class="facts">
+          <div class="fact"><b>Audience</b><span>Digital Technology contributors, business partners and new Jira users</span></div>
+          <div class="fact"><b>6 hours</b><span>Instruction and practice. One full day or two half-days, with breaks added</span></div>
+          <div class="fact"><b>Blended</b><span>Live virtual teaching, demos and sandbox exercises, plus 20 minutes on demand</span></div>
+          <div class="fact"><b>No experience</b><span>Needs a Jira account, a browser and access to the training space. Rovo learner access arranged for the pilot</span></div>
+        </div>
+        <h3>Learning objectives</h3>
+        <ul>
+          <li>Find a space, board, backlog and work item, then explain how the records relate.</li>
+          <li>Choose a work type and create a usable Story, Task or Bug with the expected fields.</li>
+          <li>Update work through an allowed transition and communicate blockers with source links.</li>
+          <li>Use basic search, a saved view and a simple report to answer an everyday team question.</li>
+          <li>Choose Rovo Search, Chat or an approved agent and check the supporting Jira evidence.</li>
+          <li>Prepare a verified Jira and Rovo handoff that meets the course completion criteria.</li>
+        </ul>
+        <h3>Classroom scenario</h3>
+        <p>A fictional Crew Scheduling scenario. A scheduler reports a failed shift swap, but the request lacks detail and the related work is hard to find. Learners locate the right records, repair the request and check a Rovo summary before handing the work over. Every key the course uses (for example <code>CRW-25</code>, <code>CRW-29</code>, <code>CRW-46</code>, <code>KAN-4</code>) exists on the training site.</p>
+      </article>
+
+      <article class="lesson" id="modules">
+        <h2>Modules</h2>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th scope="col">#</th><th scope="col">Module</th><th scope="col">What learners will do</th><th scope="col">Time</th><th scope="col">Practice</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><a href="m1.html">Navigate Jira</a></td><td>Find the right space, board and parent record.</td><td>35 min</td><td>15 min</td></tr>
+            <tr><td>2</td><td><a href="m2.html">Choose work types and understand ownership</a></td><td>Select a work type and explain team ownership.</td><td>40 min</td><td>20 min</td></tr>
+            <tr><td>3</td><td><a href="m3.html">Create and update everyday work</a></td><td>Create and update a complete work item.</td><td>55 min</td><td>30 min</td></tr>
+            <tr><td>4</td><td><a href="m4.html">Follow work through the team boards</a></td><td>Use the readiness and sprint boards in a team handoff.</td><td>50 min</td><td>25 min</td></tr>
+            <tr><td>5</td><td><a href="m5.html">Find work and read team progress</a></td><td>Find work and interpret a simple report.</td><td>40 min</td><td>20 min</td></tr>
+            <tr><td>6</td><td><a href="m6.html">Use Rovo Search and Chat</a></td><td>Locate sources and ask a scoped Rovo question.</td><td>40 min</td><td>20 min</td></tr>
+            <tr><td>7</td><td><a href="m7.html">Use approved Rovo agents with judgment</a></td><td>Use an approved agent and verify its output.</td><td>55 min</td><td>25 min</td></tr>
+            <tr><td>8</td><td><a href="m8.html">Complete the Jira and Rovo handoff</a></td><td>Complete an independent Jira and Rovo task.</td><td>45 min</td><td>35 min</td></tr>
+            <tr class="totals"><td></td><td>Total</td><td>Four blocks of two modules</td><td>360 min</td><td>190 min</td></tr>
+          </tbody>
+        </table></div>
+        <p class="muted">Blocks: <b>Find and structure the work</b> (Modules 1–2, 75 min) · <b>Create work the team can use</b> (Modules 3–4, 105 min) · <b>Find evidence with Jira and Rovo</b> (Modules 5–6, 80 min) · <b>Verify the answer and hand over</b> (Modules 7–8, 100 min).</p>
+      </article>
+
+      <article class="lesson" id="format">
+        <h2>Recommended live format</h2>
+        <p>Modules 1–4 and 5–8 each provide three instructional hours. Add two 15-minute breaks to each block for two 3½-hour sessions. Times below assume a 09:00 start; shift them to suit the cohort's time zones.</p>
+        <div class="agenda">
+          <div class="card">
+            <h3>Session 1 <span class="chip">09:00–12:30</span></h3>
+            <ol>
+              <li><b>09:00</b>M1 · Navigate Jira <small>(35 min)</small></li>
+              <li><b>09:35</b>M2 · Choose work types and understand ownership <small>(40 min)</small></li>
+              <li class="brk"><b>10:15</b>Break <small>(15 min)</small></li>
+              <li><b>10:30</b>M3 · Create and update everyday work <small>(55 min)</small></li>
+              <li class="brk"><b>11:25</b>Break <small>(15 min)</small></li>
+              <li><b>11:40</b>M4 · Follow work through the team boards <small>(50 min)</small></li>
+              <li><b>12:30</b>End of Session 1</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Session 2 <span class="chip">09:00–12:30</span></h3>
+            <ol>
+              <li><b>09:00</b>M5 · Find work and read team progress <small>(40 min)</small></li>
+              <li><b>09:40</b>M6 · Use Rovo Search and Chat <small>(40 min)</small></li>
+              <li class="brk"><b>10:20</b>Break <small>(15 min)</small></li>
+              <li><b>10:35</b>M7 · Use approved Rovo agents with judgment <small>(55 min)</small></li>
+              <li class="brk"><b>11:30</b>Break <small>(15 min)</small></li>
+              <li><b>11:45</b>M8 · Complete the Jira and Rovo handoff <small>(45 min)</small></li>
+              <li><b>12:30</b>End of course</li>
+            </ol>
+          </div>
+        </div>
+        <h3 style="margin-top:28px">Alternative: one eight-hour day</h3>
+        <div class="card">
+          <ol style="padding-left:20px;margin:0;columns:2 260px;column-gap:28px">
+            <li><b style="font-family:var(--font-mono);font-size:.85rem;color:var(--blue-600)">09:00</b> M1 · Navigate Jira</li>
+            <li><b style="font-family:var(--font-mono);font-size:.85rem;color:var(--blue-600)">09:35</b> M2 · Work types and ownership</li>
+            <li><b style="font-family:var(--font-mono);font-size:.85rem;color:var(--blue-600)">10:15</b> <i>Break</i></li>
+            <li><b style="font-family:var(--font-mono);font-size:.85rem;color:var(--blue-600)">10:30</b> M3 · Create and update work</li>
+            <li><b style="font-family:var(--font-mono);font-size:.85rem;color:var(--blue-600)">11:25</b> <i>Break</i></li>
+            <li><b style="font-family:var(--font-mono);font-size:.85rem;color:var(--blue-600)">11:40</b> M4 · Follow the team boards</li>
+            <li><b style="font-family:var(--font-mono);font-size:.85rem;color:var(--blue-600)">12:30</b> <i>Lunch (60 min)</i></li>
+            <li><b style="font-family:var(--font-mono);font-size:.85rem;color:var(--blue-600)">13:30</b> M5 · Find work and read progress</li>
+            <li><b style="font-family:var(--font-mono);font-size:.85rem;color:var(--blue-600)">14:10</b> M6 · Rovo Search and Chat</li>
+            <li><b style="font-family:var(--font-mono);font-size:.85rem;color:var(--blue-600)">14:50</b> <i>Break</i></li>
+            <li><b style="font-family:var(--font-mono);font-size:.85rem;color:var(--blue-600)">15:05</b> M7 · Approved Rovo agents</li>
+            <li><b style="font-family:var(--font-mono);font-size:.85rem;color:var(--blue-600)">16:00</b> <i>Break</i></li>
+            <li><b style="font-family:var(--font-mono);font-size:.85rem;color:var(--blue-600)">16:15</b> M8 · The handoff capstone</li>
+            <li><b style="font-family:var(--font-mono);font-size:.85rem;color:var(--blue-600)">17:00</b> End of day</li>
+          </ol>
+        </div>
+        <div class="callout captain"><strong>Cohort size</strong><p>Up to <b>20 learners</b> per cohort, each with an independent lab seat (one seat per learner, or per pair if the cohort works in pairs). The training site has 20 seats, <code>lab-01</code> to <code>lab-20</code>. Confirm cohort size, geography and scheduling with the training owner before booking.</p></div>
+      </article>
+
+      <article class="lesson" id="details">
+        <h2>Module details</h2>
+        <p>Objective, topics, instructor demo, practice and learner output for every module, as delivered on this site.</p>
+
+        <details class="mod-detail"><summary>Module 1 · Navigate Jira <span>35 min · 15 min practice</span></summary><div><dl>
+          <dt>Objective</dt><dd>Locate the team's work and explain the difference between a space, board, backlog and work item.</dd>
+          <dt>Topics</dt><dd>Work item keys, activity, filters, workflow status and linked records. Spaces, teams and boards. Company-managed and team-managed spaces. A brief service-request handoff (KAN-4 → CRW-29).</dd>
+          <dt>Instructor demo</dt><dd>Open CRW, switch between backlog and board, follow CRW-25 to its Epic CRW-3, and show KAN-4 handed to CRW-29.</dd>
+          <dt>Practice</dt><dd>Find the missing Story: locate CRW-25 from a handoff note, find its parent, owner, status and blocker, share the link and name who acts next.</dd>
+          <dt>Learner output</dt><dd>The correct item and parent links, plus a one-sentence explanation of the current handoff.</dd>
+        </dl></div></details>
+
+        <details class="mod-detail"><summary>Module 2 · Choose work types and understand ownership <span>40 min · 20 min practice</span></summary><div><dl>
+          <dt>Objective</dt><dd>Classify work consistently and identify where a contribution sits in the organization's hierarchy.</dd>
+          <dt>Topics</dt><dd>Initiative, Epic, Story and Sub-task hierarchy. Task, Bug, Spike, Risk, Impediment and Improvement. Team and Assignee, work item links, role-based creation of Initiatives. Golden Template orientation through a standard work item and its required fields.</dd>
+          <dt>Instructor demo</dt><dd>Trace CRW-1 → CRW-3 → CRW-25. Show blocked CRW-25, escalated Impediment CRW-46 and retrospective Improvement CRW-45.</dd>
+          <dt>Practice</dt><dd>Sort eight scenario cards, choose parent and team for a shift-swap Story, and explain Spike (CRW-44) versus Impediment (CRW-46).</dd>
+          <dt>Learner output</dt><dd>A completed work-type sort and a correctly identified parent, team and escalation path.</dd>
+        </dl></div></details>
+
+        <details class="mod-detail"><summary>Module 3 · Create and update everyday work <span>55 min · 30 min practice</span></summary><div><dl>
+          <dt>Objective</dt><dd>Create work that another team member can understand and update it with useful evidence.</dd>
+          <dt>Topics</dt><dd>Summary, description, acceptance criteria, priority, Assignee, Reporter, Team and estimate. Versions, components, labels, due dates and dependency links. Bug reproduction steps and environment, comments, activity and allowed transitions.</dd>
+          <dt>Instructor demo</dt><dd>Create a Story under the seat epic, show required-field cues, add a dependency, and compare a clear Bug report with an incomplete one. Show why Rovo's Improve description can't invent missing facts.</dd>
+          <dt>Practice</dt><dd>Repair the seat's “swap thing broken again??” request as a Story with two testable acceptance criteria, link parent and dependency, comment, transition, and repair the “Swap button does nothing” Bug.</dd>
+          <dt>Learner output</dt><dd>One usable Story and an improved Bug record, with field completeness and links checked by a partner.</dd>
+        </dl></div></details>
+
+        <details class="mod-detail"><summary>Module 4 · Follow work through the team boards <span>50 min · 25 min practice</span></summary><div><dl>
+          <dt>Objective</dt><dd>Explain how work becomes ready and moves through delivery and review.</dd>
+          <dt>Topics</dt><dd>Backlog Readiness (Kanban) and Sprint Execution (Scrum) boards, priority and the 2–3 sprint Ready target. New Idea, Product Refinement, Team Refinement and Ready, then Development, eQE (quality review) and PO Review. Stand-up, refinement, planning, review and retrospective. Recording an Improvement.</dd>
+          <dt>Instructor demo</dt><dd>Boards 61 and 60 side by side: the readiness board's Ready column, CRW-41's missing dependency, CRW-22 in eQE Testing and CRW-27 in PO Review.</dd>
+          <dt>Practice</dt><dd>Decide which of three seat Stories is Ready, move it, flag a blocker with evidence, and record a retrospective Improvement.</dd>
+          <dt>Learner output</dt><dd>A justified readiness decision, a blocker update and one Improvement linked to the practice team.</dd>
+        </dl></div></details>
+
+        <details class="mod-detail"><summary>Module 5 · Find work and read team progress <span>40 min · 20 min practice</span></summary><div><dl>
+          <dt>Objective</dt><dd>Use search and basic reporting to answer a team question with the right scope.</dd>
+          <dt>Topics</dt><dd>Quick search, basic filters, saved filters, personal views and dashboard gadgets. Board filters, sprint membership and why an item is absent from a view. Sprint Report, burndown and velocity, and the Story Points estimate unit.</dd>
+          <dt>Instructor demo</dt><dd>Find “my open work”, inspect CRW-29 (in the sprint, no Team), open the Sprint Report for SWP-2026.q4.2.</dd>
+          <dt>Practice</dt><dd>Save a filter of your open work, explain why your seat's mislabeled item is missing from your board, and read the SWP-2026.q4.2 Sprint Report without guessing causes.</dd>
+          <dt>Learner output</dt><dd>A reusable search link and a source-backed explanation of the item's visibility and the team's progress.</dd>
+        </dl></div></details>
+
+        <details class="mod-detail"><summary>Module 6 · Use Rovo Search and Chat <span>40 min · 20 min practice</span></summary><div><dl>
+          <dt>Objective</dt><dd>Choose Search to locate evidence and Chat to investigate or summarize a defined question.</dd>
+          <dt>Topics</dt><dd>Rovo as Atlassian's AI assistant, sources and permission-aware results. A prompt's purpose, scope, date or sprint, output and supporting links. Checking citations, missing context and uncertainty.</dd>
+          <dt>Instructor demo</dt><dd>Find CRW-3 with Rovo Search, show how 20 practice epics crowd the results, ask Chat for a scoped blocker summary and open the citations.</dd>
+          <dt>Practice</dt><dd>Find the Epic and linked work, ask for current test blockers with keys and links, verify against Jira and refine the prompt.</dd>
+          <dt>Learner output</dt><dd>The prompt, answer and verified Jira keys, with one improvement to the question or answer.</dd>
+        </dl></div></details>
+
+        <details class="mod-detail"><summary>Module 7 · Use approved Rovo agents with judgment <span>55 min · 25 min practice</span></summary><div><dl>
+          <dt>Objective</dt><dd>Choose an existing approved agent for a defined task and verify its result before acting on it.</dd>
+          <dt>Topics</dt><dd>General Chat and specialized agents, agent profiles, intended knowledge and permitted actions. Restricted creator access and the agent request route to the designated owner. Stale or incomplete context, and reviewing proposed edits before execution.</dd>
+          <dt>Instructor demo</dt><dd>Compare Chat with the organization-selected agent on the same handoff task, inspect the agent profile, and correct a supplied unsupported statement about CRW-25.</dd>
+          <dt>Practice</dt><dd>Choose Chat or the agent for three requests, review your seat Story with the agent, check each claim, correct one and draft a new agent request.</dd>
+          <dt>Learner output</dt><dd>A checked response, a reasoned tool choice and an agent request describing the task, sources and expected outcome.</dd>
+        </dl></div></details>
+
+        <details class="mod-detail"><summary>Module 8 · Complete the Jira and Rovo handoff <span>45 min · 35 min practice</span></summary><div><dl>
+          <dt>Objective</dt><dd>Apply the course skills to a fresh request and provide evidence suitable for a completion record.</dd>
+          <dt>Topics</dt><dd>Independent creation, collaboration and workflow readiness. A sourced Rovo response and the choice of Search, Chat or agent. A completion record for the organization's Rovo enablement decision.</dd>
+          <dt>Instructor demo</dt><dd>The expected handoff format, using the KAN-4 → CRW-29 request as the worked example.</dd>
+          <dt>Practice</dt><dd>Create and link a new item from a fresh request, find the related blocker (CRW-31 blocks CRW-73) with Rovo and verify it, then submit the handoff.</dd>
+          <dt>Learner output</dt><dd>A reusable work item and verified handoff. The instructor checks each criterion and records any access limitation.</dd>
+        </dl></div></details>
+      </article>
+
+      <article class="lesson" id="prep">
+        <h2>On-demand preparation (20 minutes)</h2>
+        <ul>
+          <li>Sign in, open the training space and confirm the assigned lab seat (<code>lab-01</code> to <code>lab-20</code>).</li>
+          <li>Review a short approved Jira 101 excerpt, or the existing preparation module selected for the cohort from your organization's Jira 101 material.</li>
+          <li>Open Rovo Search and Chat and confirm the selected approved agent is visible. Flag access gaps before class.</li>
+        </ul>
+        <p>Learners tick these off in the <a href="index.html">home page checklist</a>.</p>
+      </article>
+
+      <article class="lesson" id="evidence">
+        <h2>Completion evidence</h2>
+        <ul>
+          <li>A created Story or Task with its parent or related-work link and the required fields. <span class="muted">(Modules 3 and 8)</span></li>
+          <li>An allowed status transition supported by the next stage's exit criteria. <span class="muted">(Modules 3, 4 and 8)</span></li>
+          <li>A short Rovo answer with opened source records and a corrected unsupported claim. <span class="muted">(Modules 6 and 7)</span></li>
+          <li>An instructor record showing which skills were practiced and which were observed during an access fallback. <span class="muted">(every module)</span></li>
+        </ul>
+        <p>Every lab ends with a learner-output card. Learners collect them on <a href="evidence.html">My completion record</a>, which prints, saves as PDF, downloads as Markdown or copies to the clipboard. Each card asks whether the skill was practiced in Jira or observed in an instructor walkthrough, so the fourth criterion is captured as you go.</p>
+      </article>
+
+      <article class="lesson" id="progression">
+        <h2>Learner progression</h2>
+        <p>Learners move to Intermediate when they can <b>find, create, link and transition</b> a work item. Experienced users can demonstrate these tasks (the Module 8 capstone is a good check) for direct entry to Intermediate. The Rovo training and its completion evidence remain relevant to the organization's proposed Rovo enablement process.</p>
+      </article>
+
+      <article class="lesson" id="golden">
+        <h2>Golden Template placement</h2>
+        <p>The course introduces the organization's conventions in Modules 2–4: work types and required fields (M2), the fields on a usable Story and Bug (M3) and the readiness stages, exit criteria and two-board model (M4). Intermediate contains the main Golden Template workshop. The training site is built on <b>the Crew example template</b>; the template owner confirms the approved template and whether the Crew example represents it.</p>
+      </article>
+
+      <article class="lesson" id="mapping">
+        <h2>How this course maps to the training site</h2>
+        <p>The outline's provisioning table, matched to what exists on the training site today. Links open the configured site.</p>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th scope="col">Area</th><th scope="col">Outline asks for</th><th scope="col">What exists</th><th scope="col">Acceptance check</th></tr></thead>
+          <tbody>
+            <tr><td><b>Jira training space</b></td><td>Synthetic Epic and Initiative, one learner prefix per pair, all taught work types, approved fields and transitions, an example service-request handoff.</td><td><a data-jira="/jira/software/c/projects/CRW/boards/60">CRW Crew Scheduling (Training)</a>: Initiatives CRW-1 and CRW-2, Epics CRW-3 to CRW-11, Story, Task, Bug, Spike, Risk, Impediment and Improvement. <a data-jira="/jira/software/c/projects/CRP/boards">CRP Crew Practice Lab</a>: 20 seats, each with label <code>lab-NN</code>, prefix <code>LNN · </code>, an epic and 16 items. Service request <a data-jira="/browse/KAN-4">KAN-4</a> handed to <a data-jira="/browse/CRW-29">CRW-29</a>.</td><td>A learner can create, edit, link and transition a Story or Task in their seat (Module 3 lab).</td></tr>
+            <tr><td><b>Boards and history</b></td><td>Readiness Kanban and sprint Scrum boards, one active sprint, a closed sprint, seeded visible and excluded items.</td><td>Boards <a data-jira="/jira/software/c/projects/CRW/boards/61">61 SWP - Backlog Readiness</a> and <a data-jira="/jira/software/c/projects/CRW/boards/60">60 SWP - Sprint Execution</a> (plus 62/63 for ALR and 64 Crew Portfolio). Active sprint SWP-2026.q4.4; closed q4.1–q4.3. Excluded items: CRW-29 (no Team) and each seat's mislabeled item.</td><td>CRW-25 appears on board 60 in the Blocked lane and in the q4.4 sprint (Modules 1 and 4).</td></tr>
+            <tr><td><b>Rovo access</b></td><td>Training Search and Chat, indexed sample work, one approved existing agent with a known task.</td><td>Rovo Search with AI answers, Ask AI in Jira search and the Improve actions on work items are live and indexed. Chat and the approved agent depend on the organization's Rovo rollout; confirm in rehearsal.</td><td>A learner can retrieve CRW-3 with Rovo Search and open the sources (Module 6).</td></tr>
+            <tr><td><b>Learning materials</b></td><td>Jira 101 excerpt, work-type cards, required-field checklist, Rovo prompt sheet, completion rubric.</td><td><a href="reference.html">Quick reference sheets</a> (work-type cards, required fields, status and exit criteria, Rovo prompt sheet, JQL starter, handoff template) and the <a href="evidence.html">completion record</a>. The Jira 101 excerpt comes from your organization's Jira 101 material.</td><td>Materials use current terms and the expected keys.</td></tr>
+            <tr><td><b>Delivery support</b></td><td>Virtual classroom, screen sharing, a sandbox owner, the completion-report recipient.</td><td><a href="instructor.html">Instructor kit</a>: environment map, seat table, demo checklists, rehearsal, room-watching JQL, permissions, reset and fallbacks.</td><td>A learner-role rehearsal and a backup walkthrough are ready.</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+
+      <article class="lesson" id="decisions">
+        <h2>Decisions before the pilot</h2>
+        <p>Confirm the template, operating conventions and learner access before the final labs are locked.</p>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th scope="col">Owner</th><th scope="col">Decision or material needed</th></tr></thead>
+          <tbody>
+            <tr><td><b>Template owner</b></td><td>Confirm the approved Golden Template and whether the Crew example template represents it. Validate the taught work types, required fields, status names and exit criteria. Confirm the authoritative status, board-column and Bug/rework rules where draft standards material and the Crew example differ, and settle the open work-type questions (for example Support and CDR).</td></tr>
+            <tr><td><b>Rovo / AI owner</b></td><td>Confirm pilot access, the existing approved agent used in Modules 7–8, the agent creator-request route, the Rovo completion criteria and who provisions access after training.</td></tr>
+            <tr><td><b>App owners</b></td><td>Confirm Jira Service Management coverage for the service-request handoff, and the Jira permissions learners receive in the training space.</td></tr>
+            <tr><td><b>Training owner</b></td><td>Provide accessible Jira 101 segments and approve reuse. Approve the duration, cohort size and completion record, its recipient, and the geography and time zones for scheduling.</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+
+      <nav class="module-nav" aria-label="Page navigation">
+        <a class="prev" href="index.html"><small>Previous</small><b>Course home</b></a>
+        <a class="next" href="m1.html"><small>Next</small><b>M1 · Navigate Jira</b></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js?v=1"></script>
+<script src="assets/js/site.js?v=1"></script>
+</body>
+</html>

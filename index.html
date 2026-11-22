@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting to Know Jira and Rovo · Crew Academy 101</title>
+<meta name="description" content="Crew Academy 101 · Beginner. Turn an unclear request into Jira work a colleague can act on, follow it through the team boards and use Rovo to produce answers supported by the records.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="icon" href="assets/img/favicon.svg">
+<style>
+  .hero-pass { max-width: 440px; justify-self: end; width: 100%; }
+  @media (max-width: 880px) { .hero-pass { justify-self: start; } }
+  .hero-pass .pass { transform: rotate(2deg); }
+  .hero-pass .pass:hover { transform: rotate(0deg) translateY(-4px); }
+  .logbook { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); gap: 28px; align-items: center; }
+  @media (max-width: 820px) { .logbook { grid-template-columns: minmax(0,1fr); } }
+  .tier-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 12px; font-family: var(--font-display); letter-spacing: .06em; text-transform: uppercase; font-size: .85rem; color: #9fb2d3; }
+  .sandbox-grid { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 34px; align-items: start; }
+  @media (max-width: 900px) { .sandbox-grid { grid-template-columns: minmax(0,1fr); } }
+  .kv { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px 16px; font-size: .95rem; margin: 0 0 18px; }
+  .kv dt { font-weight: 700; color: var(--navy-800); }
+  .kv dd { margin: 0; color: var(--ink-2); }
+  @media (max-width: 420px) { .kv { grid-template-columns: minmax(0,1fr); } .kv dd { margin-bottom: 6px; } }
+  .story { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow-1); }
+  .story p { margin-bottom: .8em; }
+  .story .time { font-family: var(--font-mono); font-size: .8rem; color: var(--blue-500); letter-spacing: .06em; display: block; margin-bottom: 2px; }
+  .story-step { border-left: 3px solid var(--sky-300); padding: 2px 0 2px 16px; margin: 0 0 14px; }
+  .story-step.alert { border-color: var(--alert); }
+  .story-step.gold { border-color: var(--beacon); }
+  .obj-list { counter-reset: o; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  @media (max-width: 760px) { .obj-list { grid-template-columns: minmax(0,1fr); } }
+  .obj-list li { counter-increment: o; background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 14px 58px; position: relative; }
+  .obj-list li::before { content: counter(o); position: absolute; left: 14px; top: 12px; width: 32px; height: 32px; border-radius: 50%; background: var(--navy-900); color: var(--beacon); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; }
+  .words { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
+  @media (max-width: 980px) { .words { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 480px) { .words { grid-template-columns: minmax(0,1fr); } }
+  .words div { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .words b { font-family: var(--font-display); font-size: 1.2rem; color: var(--navy-900); display: block; }
+  .words span { font-size: .92rem; color: var(--ink-2); }
+  .session-card h3 small { font-family: var(--font-body); font-size: .85rem; color: var(--ink-3); font-weight: 500; }
+  .session-card ol { padding-left: 20px; margin: 8px 0 0; }
+  .session-card li { margin: 6px 0; }
+  .next-flight { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; background: linear-gradient(90deg, var(--navy-900), var(--navy-700)); color: #dbe6f7; border-radius: var(--radius); padding: 24px 26px; margin-top: 24px; }
+  .next-flight h3 { color: var(--white); margin: 0 0 4px; }
+  .next-flight p { margin: 0; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="hero">
+  <div class="clouds" aria-hidden="true">
+    <div class="cloud" style="top:14%;width:180px;height:44px;animation-duration:70s;animation-delay:-10s"></div>
+    <div class="cloud" style="top:58%;width:260px;height:60px;animation-duration:95s;animation-delay:-40s"></div>
+    <div class="cloud" style="top:78%;width:140px;height:36px;animation-duration:60s;animation-delay:-25s"></div>
+  </div>
+  <svg class="flightpath" viewBox="0 0 1900 520" preserveAspectRatio="none" aria-hidden="true"><path d="M -60 380 C 300 120, 700 520, 1100 160 S 1700 220, 1900 60"/></svg>
+  <svg class="plane-fly" viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffb81c" d="M58 30 40 27 29 8h-5l5 19-13-1-5-6H7l3 12-3 12h4l5-6 13-1-5 19h5l11-19 18-3c2.6-.5 2.6-3.5 0-4z"/></svg>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Crew Academy 101 · Beginner</div>
+      <h1>Getting to Know Jira and Rovo</h1>
+      <p class="lede">Turn an unclear request into Jira work a colleague can act on. Learn the team's conventions, follow the work through the team boards and use Rovo to produce answers supported by the records.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="m1.html">✈ Start Module 1</a>
+        <a class="btn btn-ghost" href="outline.html">View the course outline</a>
+      </div>
+    </div>
+    <div class="hero-pass">
+      <a class="pass" href="#logbook" aria-label="Your boarding pass and training miles">
+        <div class="pass-main">
+          <div class="pass-head"><span>Boarding pass</span><span class="lvl" data-miles-tier>Trainee</span></div>
+          <div class="pass-route">
+            <div>REQ<small>Unclear request</small></div>
+            <div class="arrow"></div>
+            <div>ACT<small>Work people can act on</small></div>
+          </div>
+          <div class="pass-meta">
+            <div><span>Miles</span><b data-miles-total>0</b></div>
+            <div><span>Flight</span><b>CRW101</b></div>
+            <div><span>Gate</span><b>CRP</b></div>
+          </div>
+          <div class="light" style="margin-top:14px"><div class="progress-bar"><i data-miles-bar></i></div><div class="muted" style="font-size:.8rem;margin-top:6px" data-miles-next></div></div>
+        </div>
+        <div class="pass-stub">
+          <div class="center"><div class="seat-l">Seat</div><div class="seat" id="pass-seat">--</div></div>
+          <div class="barcode" aria-hidden="true"></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="tight band-white">
+  <div class="wrap">
+    <div class="board" role="region" aria-label="Course departures board: the eight modules">
+      <div class="board-title"><span>Departures · CRW101 modules</span><span class="board-clock"></span></div>
+      <table>
+        <thead><tr><th scope="col">Flight</th><th scope="col">Destination</th><th scope="col">Gate</th><th scope="col">Duration</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td><a href="m1.html"><span class="flap">CRW101-1</span></a></td><td><a href="m1.html" title="Module 1 · Navigate Jira"><span class="flap">NAVIGATE JIRA</span></a></td><td><span class="flap">S1</span></td><td><span class="flap">35 MIN</span></td><td><span data-module-status="m1"></span></td></tr>
+          <tr><td><a href="m2.html"><span class="flap">CRW101-2</span></a></td><td><a href="m2.html" title="Module 2 · Choose work types and understand ownership"><span class="flap">WORK TYPES + OWNERSHIP</span></a></td><td><span class="flap">S1</span></td><td><span class="flap">40 MIN</span></td><td><span data-module-status="m2"></span></td></tr>
+          <tr><td><a href="m3.html"><span class="flap">CRW101-3</span></a></td><td><a href="m3.html" title="Module 3 · Create and update everyday work"><span class="flap">CREATE + UPDATE WORK</span></a></td><td><span class="flap">S1</span></td><td><span class="flap">55 MIN</span></td><td><span data-module-status="m3"></span></td></tr>
+          <tr><td><a href="m4.html"><span class="flap">CRW101-4</span></a></td><td><a href="m4.html" title="Module 4 · Follow work through the team boards"><span class="flap">FOLLOW THE TEAM BOARDS</span></a></td><td><span class="flap">S1</span></td><td><span class="flap">50 MIN</span></td><td><span data-module-status="m4"></span></td></tr>
+          <tr><td><a href="m5.html"><span class="flap">CRW101-5</span></a></td><td><a href="m5.html" title="Module 5 · Find work and read team progress"><span class="flap">FIND WORK + READ PROGRESS</span></a></td><td><span class="flap">S2</span></td><td><span class="flap">40 MIN</span></td><td><span data-module-status="m5"></span></td></tr>
+          <tr><td><a href="m6.html"><span class="flap">CRW101-6</span></a></td><td><a href="m6.html" title="Module 6 · Use Rovo Search and Chat"><span class="flap">ROVO SEARCH + CHAT</span></a></td><td><span class="flap">S2</span></td><td><span class="flap">40 MIN</span></td><td><span data-module-status="m6"></span></td></tr>
+          <tr><td><a href="m7.html"><span class="flap">CRW101-7</span></a></td><td><a href="m7.html" title="Module 7 · Use approved Rovo agents with judgment"><span class="flap">APPROVED ROVO AGENTS</span></a></td><td><span class="flap">S2</span></td><td><span class="flap">55 MIN</span></td><td><span data-module-status="m7"></span></td></tr>
+          <tr><td><a href="m8.html"><span class="flap">CRW101-8</span></a></td><td><a href="m8.html" title="Module 8 · Complete the Jira and Rovo handoff"><span class="flap">THE JIRA + ROVO HANDOFF</span></a></td><td><span class="flap">S2</span></td><td><span class="flap">45 MIN</span></td><td><span data-module-status="m8"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:.88rem;margin:10px 0 0">Gate S1 = live Session 1 (Modules 1–4). Gate S2 = live Session 2 (Modules 5–8). A module shows <b>Done</b> when you have marked its lab complete and passed its checkpoint.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Course at a glance</div>
+      <h2>Six hours, one realistic team, your own lab seat</h2>
+      <p class="lede">No prior Jira or AI experience is needed. Every new word is explained the first time it appears, and every lab runs on a real Jira site.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>New users</b><span>Digital Technology contributors, business partners and anyone new to Jira</span></div>
+      <div class="fact"><b>6 hours</b><span>of instruction and practice, including 190 minutes hands-on</span></div>
+      <div class="fact"><b>Blended</b><span>Live virtual teaching, demos and labs, plus 20 minutes of on-demand preparation</span></div>
+      <div class="fact"><b>A Jira login</b><span>Your organization's Jira account, a browser and access to the training space</span></div>
+    </div>
+
+    <h3 style="margin-top:34px">Five words you will hear all day</h3>
+    <div class="words">
+      <div><b>Space</b><span>A container for a team's or product's work, with a short key such as <code>CRW</code>. Older screens call it a <em>project</em>.</span></div>
+      <div><b>Work item</b><span>One piece of work, numbered with the space key: <code>CRW-25</code>. Older screens call it an <em>issue</em>.</span></div>
+      <div><b>Board</b><span>Cards in columns, one column per stage. A board shows the work items its filter selects.</span></div>
+      <div><b>Backlog</b><span>The ordered list of work the team hasn't started yet, plus the sprints it is planned into.</span></div>
+      <div><b>Sprint</b><span>A two-week box of planned work, named like <code>SWP-2026.q4.4</code>: team, year, quarter, sprint.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band-white">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Learning objectives</div>
+      <h2>By the end of the course you can</h2>
+    </div>
+    <ol class="obj-list">
+      <li>Find a space, board, backlog and work item, then explain how the records relate.</li>
+      <li>Choose a work type and create a usable Story, Task or Bug with the expected fields.</li>
+      <li>Update work through an allowed transition and communicate blockers with source links.</li>
+      <li>Use basic search, a saved view and a simple report to answer an everyday team question.</li>
+      <li>Choose Rovo Search, Chat or an approved agent and check the supporting Jira evidence.</li>
+      <li>Prepare a verified Jira and Rovo handoff that meets the course completion criteria.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid g2" style="align-items:start">
+    <div>
+      <div class="eyebrow">Classroom scenario</div>
+      <h2>A shift swap that went missing</h2>
+      <p>The course follows a fictional Crew Scheduling department. Two delivery teams share one Jira space: the <b>Swap Squad</b> (code SWP) builds shift-swap self-service for crew members, and the <b>Alerts Squad</b> (code ALR) builds the notifications. A <b>shift swap</b> is when two crew members trade trips; a <b>scheduler</b> is the person who approves and fixes crew schedules.</p>
+      <p>Everything you read below is a real record on the training site. You will open each one during the course.</p>
+      <div class="btn-row"><a class="btn btn-blue" href="m1.html">Open the case in Module 1</a></div>
+    </div>
+    <div class="story">
+      <div class="story-step"><span class="time">MON 22 NOV · 08:10</span><p>A scheduler at the ORD crew base calls the service desk: a crew member <em>cannot complete a shift swap</em>. The desk logs service request <code>KAN-4</code> and hands it to the delivery team as <code>CRW-29</code> “Swap request shows the wrong home base”.</p></div>
+      <div class="story-step alert"><span class="time">08:40</span><p><code>CRW-29</code> is in the active sprint, but nobody set its <b>Team</b>. The Swap Squad's board never shows it. The handoff has quietly fallen through a gap.</p></div>
+      <div class="story-step"><span class="time">09:05</span><p>A note lands in your lab seat: <code>swap thing broken again??</code> with the description “scheduler says the swap didnt work for one of the FAs. pls fix asap thx”. Nobody can act on that yet.</p></div>
+      <div class="story-step alert"><span class="time">09:20</span><p>Everyone asks about <code>CRW-25</code> “Submit a swap request from the trip board”. It is flagged and <b>blocked by</b> Impediment <code>CRW-46</code>: the rules vendor has not issued sandbox credentials.</p></div>
+      <div class="story-step gold"><span class="time">Your job</span><p>Locate the right records, repair the request, follow it across the boards, check what Rovo says against Jira, and hand the work over so a colleague can act without asking you a single question.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band-white">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How the live sessions flow</div>
+      <h2>Two sessions of 3½ hours</h2>
+      <p class="lede">Each session has three instructional hours and two 15-minute breaks. Every module follows the same rhythm: a short explanation, an instructor demo on the reference space, a lab in your own seat, then a five-question checkpoint.</p>
+    </div>
+    <div class="agenda">
+      <div class="card session-card">
+        <h3>Session 1 <small>Modules 1–4 · 3½ h</small></h3>
+        <p class="muted" style="margin:0">Find and structure the work · Create work the team can use</p>
+        <ol>
+          <li><a href="m1.html">Navigate Jira</a> <small>35 min · find the missing Story</small></li>
+          <li><a href="m2.html">Choose work types and understand ownership</a> <small>40 min · sort eight requests</small></li>
+          <li><a href="m3.html">Create and update everyday work</a> <small>55 min · repair an unusable request</small></li>
+          <li><a href="m4.html">Follow work through the team boards</a> <small>50 min · decide what is Ready</small></li>
+        </ol>
+      </div>
+      <div class="card session-card">
+        <h3>Session 2 <small>Modules 5–8 · 3½ h</small></h3>
+        <p class="muted" style="margin:0">Find evidence with Jira and Rovo · Verify the answer and hand over</p>
+        <ol start="5">
+          <li><a href="m5.html">Find work and read team progress</a> <small>40 min · why is the board hiding it?</small></li>
+          <li><a href="m6.html">Use Rovo Search and Chat</a> <small>40 min · check a Rovo blocker summary</small></li>
+          <li><a href="m7.html">Use approved Rovo agents with judgment</a> <small>55 min · challenge an unsupported claim</small></li>
+          <li><a href="m8.html">Complete the Jira and Rovo handoff</a> <small>45 min · the capstone</small></li>
+        </ol>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:16px">Prefer one day? The same modules run as one eight-hour day with a 60-minute lunch. See the <a href="outline.html#format">recommended live format</a>.</p>
+
+    <div class="callout standard" style="margin-top:30px"><strong>Where the Golden Template fits</strong><p>The <b>Golden Template</b> is the standard team setup: the work types, fields, statuses and two-board model a team starts from. This course introduces its conventions in <a href="m2.html">Module 2</a> (work types and required fields), <a href="m3.html">Module 3</a> (fields on a usable Story or Bug) and <a href="m4.html">Module 4</a> (readiness stages and the two boards). The full Golden Template workshop belongs to the Intermediate course. The training site uses <b>the Crew example template</b>; your organization confirms whether it represents the approved Golden Template.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap sandbox-grid">
+    <div>
+      <div class="eyebrow">Your training aircraft</div>
+      <h2>One reference space, one seat of your own</h2>
+      <p>Up to 20 people take this course at the same time, so the training site has two spaces with very different rules.</p>
+      <dl class="kv">
+        <dt>Reference</dt><dd><b>CRW · Crew Scheduling (Training)</b>. Two teams, four team boards and a portfolio board, sprint history and a few deliberate traps. <b>Read-only for you.</b> <a data-jira="/jira/software/c/projects/CRW/boards/60">Open the Swap Squad sprint board ↗</a></dd>
+        <dt>Your seat</dt><dd><b>CRP · Crew Practice Lab</b>, seat <b><span data-seat-label></span></b>. Your own Scrum board, epic and 16 practice items. <a data-seat-board>Open my seat board ↗</a> · <a data-seat-board="/backlog">my backlog ↗</a></dd>
+        <dt>Seat rules</dt><dd>Everything you create starts with <code>L{SEAT} · </code> and carries the label <code>lab-{SEAT}</code>. Your seat epic is <span data-seat-epic></span> “L{SEAT} · Shift Swap Practice”.</dd>
+        <dt>Service desk</dt><dd><b>KAN · My IT Team</b> holds service request <code>KAN-4</code>, the one handed to the delivery team. You only read it.</dd>
+        <dt>Rovo</dt><dd>Rovo Search, Ask AI in search and the Improve actions on work items are live on the site.</dd>
+      </dl>
+      <div class="callout danger"><strong>The one rule that keeps 20 people safe</strong><p><b>CRW is read-only.</b> Search it, open it, report on it, ask Rovo about it, but never create, edit, move, flag, link or comment there. Every Jira change you make happens in <b>your own CRP seat</b>. Never touch another seat.</p></div>
+      <p class="muted" style="font-size:.9rem">Pick your seat in the top bar (💺). Every <code>{SEAT}</code> on this site then shows your number, and every “my seat board” link opens your board. The instructor gives you your seat number.</p>
+    </div>
+    <div>
+      <figure class="shot">
+        <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/jira/software/c/projects/CRP/boards/65/backlog</span></div>
+        <img src="assets/img/crp-lab-backlog.jpg" alt="The Lab 01 practice backlog in the Crew Practice Lab space, listing items such as L01 · swap thing broken again?? and L01 · Swap button does nothing" loading="lazy"></div>
+        <figcaption>Seat 01's backlog. Yours looks the same with your own number. The first two items are the vague requests you will repair in Module 3. Count the items: one of your 16 is missing, and Module 5 explains why.</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/jira/software/c/projects/CRW/boards/60</span></div>
+        <img src="assets/img/crw-sprint-board.jpg" alt="SWP - Sprint Execution board in the CRW space with a Blocked swimlane holding the flagged CRW-25, and columns Ready, Development, eQE Testing and PO Review" loading="lazy"></div>
+        <figcaption>The reference aircraft: the Swap Squad's sprint board in CRW. The red <b>Blocked</b> lane at the top holds <code>CRW-25</code>, the Story you hunt down in Module 1.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band-navy" id="logbook">
+  <div class="wrap logbook">
+    <div>
+      <div class="eyebrow" style="color:var(--beacon)">Crew logbook</div>
+      <h2>Earn miles as you learn</h2>
+      <p>Each lab you finish and each checkpoint you pass earns miles, saved in this browser. Climb from <b>Trainee</b> to <b>Chief Scheduler</b>. Labs are worth 300–600 miles, checkpoints 200, and the in-page games a little extra. Your miles are for fun; your <a href="evidence.html" style="color:var(--beacon)">completion record</a> is what counts.</p>
+      <div class="progress-bar" style="height:14px;margin-top:18px"><i data-miles-bar></i></div>
+      <div class="tier-row" data-tiers></div>
+    </div>
+    <div class="card" style="background:#0b2a5b;border-color:#1f3f78;color:#dbe6f7">
+      <div class="stat-l" style="color:#9fb2d3">Your miles</div>
+      <div class="stat" style="color:var(--beacon)"><span data-miles-total>0</span></div>
+      <p style="margin:10px 0 4px">Status: <b data-miles-tier style="color:#fff">Trainee</b></p>
+      <p class="muted" style="color:#9fb2d3;margin:0"><span data-count-done>0</span> labs, checkpoints and games logged · <span data-miles-next></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band-white">
+  <div class="wrap grid g2" style="align-items:start">
+    <div>
+      <div class="eyebrow">Before Session 1 · 20 minutes</div>
+      <h2>On-demand preparation</h2>
+      <p>Do these on your own before the first live session. Ticks save in this browser. If anything fails, tell the instructor <b>before</b> class so an access gap doesn't cost you a lab.</p>
+      <ul class="checklist" data-id="prep">
+        <li><input type="checkbox" id="prep1"><label for="prep1">I signed in to the training Jira site and opened the <b>Crew Scheduling (Training)</b> space, key <code>CRW</code>. <a data-jira="/jira/software/c/projects/CRW/boards/60">Try it ↗</a></label></li>
+        <li><input type="checkbox" id="prep2"><label for="prep2">I picked my lab seat in the top bar (I'm on <b><span data-seat-label></span></b>) and my <a data-seat-board>seat board ↗</a> opens and shows items starting with <code>L{SEAT} · </code>.</label></li>
+        <li><input type="checkbox" id="prep3"><label for="prep3">I reviewed the short Jira 101 excerpt or the preparation module selected for my cohort.</label></li>
+        <li><input type="checkbox" id="prep4"><label for="prep4">I opened <b>Rovo Search</b> from the search bar and typed <em>shift swap</em>. Results appeared.</label></li>
+        <li><input type="checkbox" id="prep5"><label for="prep5">I opened <b>Rovo Chat</b> and can see the approved agent selected for this course, or I have told the instructor it is missing.</label></li>
+        <li><input type="checkbox" id="prep6"><label for="prep6">I read the seat rule: CRW is read-only, and I only change items in my own seat.</label></li>
+      </ul>
+    </div>
+    <div>
+      <div class="eyebrow">Completion evidence</div>
+      <h2>What you hand in</h2>
+      <p>Each lab ends with a short <b>learner output</b> card. It saves in this browser and collects on <a href="evidence.html">My completion record</a>, which you can print, save as PDF or copy for the instructor. To complete the course you show:</p>
+      <ul>
+        <li>A created Story or Task with its parent or related-work link and the required fields.</li>
+        <li>An allowed status transition supported by the next stage's exit criteria.</li>
+        <li>A short Rovo answer with opened source records and a corrected unsupported claim.</li>
+        <li>An instructor record of which skills you practiced and which you observed during an access fallback.</li>
+      </ul>
+      <div class="btn-row" style="margin-top:12px"><a class="btn btn-blue" href="evidence.html">Open my completion record</a><a class="btn btn-sm" style="color:var(--blue-600)" href="reference.html">Quick reference sheets →</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Progression</div>
+      <h2>Where this course takes you next</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="icon-badge">🛫</div><h3>Ready for Intermediate</h3><p>You move on when you can <b>find, create, link and transition</b> a work item. Intermediate covers the Golden Template workshop, refinement, estimation, JQL and planning.</p></div>
+      <div class="card"><div class="icon-badge">⏩</div><h3>Direct entry</h3><p>Already use Jira every day? Demonstrate those four tasks to the instructor, using the <a href="m8.html">Module 8 capstone</a> as the check, and go straight to Intermediate.</p></div>
+      <div class="card"><div class="icon-badge">✨</div><h3>Rovo enablement</h3><p>The Rovo labs and their evidence (Modules 6–8) stay relevant to your organization's Rovo enablement process, whichever Jira course you take next.</p></div>
+    </div>
+    <div class="next-flight">
+      <div><h3>Boarding now: Module 1</h3><p>Find the missing Story and explain who needs to act next. 35 minutes.</p></div>
+      <a class="btn btn-primary" href="m1.html">✈ Board Module 1</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js?v=1"></script>
+<script src="assets/js/site.js?v=1"></script>
+<script src="assets/js/widgets.js?v=1"></script>
+<script>
+(function () {
+  var s = window.CA && window.CA.seat();
+  var el = document.getElementById("pass-seat");
+  if (el) el.textContent = s ? s : "--";
+})();
+</script>
+</body>
+</html>

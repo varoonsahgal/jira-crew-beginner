@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick reference · Crew Academy 101</title>
+<meta name="description" content="Printable quick reference sheets for Getting to Know Jira and Rovo: glossary, work-type cards, required-field checklist, status and exit criteria, Bug template, Rovo prompt sheet, JQL starter and handoff template.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="icon" href="assets/img/favicon.svg">
+<style>
+  .sheet { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; margin: 0 0 26px; box-shadow: var(--shadow-1); scroll-margin-top: 80px; break-inside: avoid-page; }
+  .sheet > h2 { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; font-size: 1.9rem; }
+  .sheet .tagline { color: var(--ink-3); margin-top: -6px; }
+  .wt { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  @media (max-width: 860px) { .wt { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 480px) { .wt { grid-template-columns: minmax(0,1fr); } }
+  .wt div { border: 1px solid var(--line); border-left: 5px solid var(--sky-400); border-radius: 10px; padding: 10px 12px; font-size: .92rem; break-inside: avoid; }
+  .wt b { display: block; font-family: var(--font-display); font-size: 1.15rem; color: var(--navy-900); }
+  .wt small { display: block; color: var(--ink-3); margin-top: 4px; }
+  .wt .q { font-style: italic; color: var(--blue-600); }
+  .gl { display: grid; grid-template-columns: 170px minmax(0,1fr); gap: 6px 16px; margin: 0; font-size: .95rem; }
+  @media (max-width: 560px) { .gl { grid-template-columns: minmax(0,1fr); } .gl dd { margin-bottom: 8px !important; } }
+  .gl dt { font-weight: 700; color: var(--navy-800); }
+  .gl dd { margin: 0; color: var(--ink-2); }
+  .tpl { background: var(--ice-50); border: 1px dashed var(--line); border-radius: 10px; padding: 12px 14px; font-family: var(--font-mono); font-size: .85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0,1fr); } }
+  .five { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; margin: 10px 0 14px; }
+  @media (max-width: 860px) { .five { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 420px) { .five { grid-template-columns: minmax(0,1fr); } }
+  .five div { background: var(--navy-900); color: #dbe6f7; border-radius: 10px; padding: 10px 12px; font-size: .88rem; }
+  .five b { display: block; color: var(--beacon); font-family: var(--font-display); text-transform: uppercase; letter-spacing: .05em; }
+  @media print {
+    .layout { display: block; }
+    .toc, .print-btn { display: none !important; }
+    .sheet { box-shadow: none; page-break-after: always; }
+    .codeblock .cb-actions { display: none; }
+  }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="hero compact">
+  <div class="clouds" aria-hidden="true"><div class="cloud" style="top:22%;width:210px;height:46px;animation-duration:82s"></div></div>
+  <div class="wrap">
+    <div class="eyebrow">Crew Academy 101 · Learning materials</div>
+    <h1>Quick reference sheets</h1>
+    <p class="lede">One page per topic, ready to print. Keep them open beside Jira during the labs and back at your desk.</p>
+    <div class="btn-row print-btn"><button class="btn btn-primary" type="button" onclick="window.print()">🖨 Print all sheets</button></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap layout">
+    <aside class="toc" aria-label="Sheets">
+      <h4>Sheets</h4>
+      <ol>
+        <li><a href="#glossary">Glossary</a></li>
+        <li><a href="#types">Work-type cards</a></li>
+        <li><a href="#fields">Required-field checklist</a></li>
+        <li><a href="#status">Status and exit criteria</a></li>
+        <li><a href="#bug">Bug report template</a></li>
+        <li><a href="#rovo">Rovo prompt sheet</a></li>
+        <li><a href="#jql">JQL starter</a></li>
+        <li><a href="#handoff">Handoff template</a></li>
+        <li><a href="#keys">Course records</a></li>
+      </ol>
+    </aside>
+
+    <div>
+      <article class="sheet" id="glossary">
+        <h2>Glossary</h2>
+        <p class="tagline">The words you'll hear on day one.</p>
+        <dl class="gl">
+          <dt>Space</dt><dd>A container for a team's or product's work, with a key such as CRW. Older name: project. Company-managed spaces (<code>/c/</code> in the address) share admin-managed settings; team-managed spaces are configured by their team.</dd>
+          <dt>Work item</dt><dd>One piece of work with a key (CRW-25), a work type, a status and an owner. Older name: issue.</dd>
+          <dt>Work type</dt><dd>What kind of work it is: Initiative, Epic, Story, Task, Bug, Spike, Risk, Impediment, Improvement, Sub-task.</dd>
+          <dt>Board</dt><dd>Cards in columns, showing the items its saved filter selects. Scrum boards work in sprints; Kanban boards are a continuous flow.</dd>
+          <dt>Backlog</dt><dd>The planning view of a Scrum board: the active sprint, future sprints, then unplanned work, in priority order.</dd>
+          <dt>Sprint</dt><dd>A two-week time box, named team-year-quarter-number: SWP-2026.q4.4.</dd>
+          <dt>Team</dt><dd>The field that records which team owns a work item. Team boards and reports select by it.</dd>
+          <dt>Transition</dt><dd>A move from one status to the next.</dd>
+          <dt>Exit criteria</dt><dd>What must be true before work leaves a status.</dd>
+          <dt>Definition of Ready</dt><dd>The checklist a Story, Task or Bug meets before the team commits to it.</dd>
+          <dt>eQE</dt><dd>Embedded quality engineering: the testers inside the team and the quality-review statuses.</dd>
+          <dt>Flag</dt><dd>A marker that says “blocked”. Flagged cards appear in the board's Blocked lane.</dd>
+          <dt>Story Points</dt><dd>The team's relative size estimate. The unit of velocity on the CRW boards.</dd>
+          <dt>Velocity</dt><dd>Points a team completes per sprint, on average. The Swap Squad's is 18.33.</dd>
+          <dt>JQL</dt><dd>Jira Query Language: field, operator, value. Behind every filter and board.</dd>
+          <dt>Rovo</dt><dd>Atlassian's AI assistant: Search, Chat and agents. Permission-aware: it uses only what you can open.</dd>
+          <dt>Service request</dt><dd>A ticket raised through the service desk (Jira Service Management), such as KAN-4, handed off to delivery work when needed.</dd>
+        </dl>
+      </article>
+
+      <article class="sheet" id="types">
+        <h2>Work-type cards</h2>
+        <p class="tagline">Ask “who can remove this?” and “who notices it?”.</p>
+        <div class="wt">
+          <div style="border-left-color:var(--navy-900)"><b>Initiative</b>Business outcome across several Epics and teams, over months. Created by designated portfolio roles.<small class="q">“40% fewer scheduler-handled swaps by Q2 2027.”</small><small>CRW-1</small></div>
+          <div style="border-left-color:var(--blue-600)"><b>Epic</b>One capability delivered over several sprints by one team.<small class="q">“Crew can swap shifts themselves.”</small><small>CRW-3</small></div>
+          <div><b>Story</b>Something a user notices and values. As a…, I can…, so that….<small class="q">“Crew see why a swap was refused.”</small><small>CRW-25</small></div>
+          <div style="border-left-color:var(--ink-3)"><b>Task</b>Necessary work no user sees directly.<small class="q">“Rotate the test certificate.”</small><small>—</small></div>
+          <div style="border-left-color:var(--alert)"><b>Bug</b>Behaves differently from expected. Steps, expected, actual.<small class="q">“Swap list shows cancelled swaps.”</small><small>CRW-21</small></div>
+          <div style="border-left-color:#8a5cf6"><b>Spike</b>Time-boxed research; the team can find out itself.<small class="q">“Is the vendor API fast at peak?”</small><small>CRW-44 · 2 days</small></div>
+          <div style="border-left-color:var(--beacon)"><b>Risk</b>Might happen; needs an owner and a ROAM treatment (Resolved, Owned, Accepted, Mitigated).<small class="q">“Vendor may rate-limit us.”</small><small>CRW-69 · Owned</small></div>
+          <div style="border-left-color:#c2410c"><b>Impediment</b>Blocking now; only someone outside the team can remove it. Flag, link, escalate.<small class="q">“No vendor credentials.”</small><small>CRW-46 · escalated</small></div>
+          <div style="border-left-color:var(--go)"><b>Improvement</b>A change to how the team works, from a retrospective, with owner and review date.<small class="q">“Add an eQE pairing slot to planning.”</small><small>CRW-45</small></div>
+        </div>
+        <p style="margin:12px 0 0;font-size:.92rem"><b>Sub-task:</b> a step inside one Story, Task or Bug. Hierarchy: Initiative → Epic → Story / Task / Bug / Spike / Risk / Impediment / Improvement → Sub-task.</p>
+      </article>
+
+      <article class="sheet" id="fields">
+        <h2>Required-field checklist</h2>
+        <p class="tagline">For a Story, Task or Bug in the Crew example template. Your organization confirms the final list.</p>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th scope="col">Field</th><th scope="col">When</th><th scope="col">Good looks like</th></tr></thead>
+          <tbody>
+            <tr><td><b>Work type</b></td><td>At create</td><td>Chosen by purpose, not habit (a broken thing is a Bug)</td></tr>
+            <tr><td><b>Summary</b></td><td>At create</td><td>Specific outcome, searchable; seat prefix in the lab</td></tr>
+            <tr><td><b>Description</b></td><td>At create</td><td>User need, business outcome, source of the facts</td></tr>
+            <tr><td><b>Acceptance criteria</b></td><td>By end of Team Refinement</td><td>Two or more, testable, Given / When / Then</td></tr>
+            <tr><td><b>Parent</b></td><td>At create</td><td>The Epic it delivers</td></tr>
+            <tr><td><b>Team</b></td><td>At create</td><td>The owning team (no Team = not on any team board)</td></tr>
+            <tr><td><b>Priority</b></td><td>At create</td><td>Relative urgency; facts stay in the description</td></tr>
+            <tr><td><b>Labels</b></td><td>When the team uses them</td><td>Spelled exactly (<code>lab-NN</code>, not <code>lab-NN-swaps</code>)</td></tr>
+            <tr><td><b>Story Points</b></td><td>Before Ready</td><td>Set by the team in refinement (under More fields)</td></tr>
+            <tr><td><b>Linked work items</b></td><td>Before Ready</td><td>Every dependency linked (<em>is blocked by</em>), context as <em>relates to</em></td></tr>
+            <tr><td><b>Sprint</b></td><td>At sprint planning</td><td>Only Ready work</td></tr>
+            <tr><td><b>Assignee</b></td><td>When work starts</td><td>One person doing it now</td></tr>
+            <tr><td><b>Fix versions, components, due date</b></td><td>When they apply</td><td>A real release, part of the product, or an external deadline</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+
+      <article class="sheet" id="status">
+        <h2>Status and exit criteria</h2>
+        <p class="tagline">Crew Delivery Workflow. A transition is allowed when the exit criteria are met, not just when Jira offers it. Draft wording for your template owner to confirm.</p>
+        <div class="flow" aria-label="Crew Delivery Workflow">
+          <span class="st todo">New Idea</span><span class="arr">→</span><span class="st todo">Product Refinement</span><span class="arr">→</span><span class="st todo">Team Refinement</span><span class="arr">→</span><span class="st todo">Ready</span><span class="arr">→</span><span class="st prog">Development</span><span class="arr">→</span><span class="st prog">Ready for eQE</span><span class="arr">→</span><span class="st prog">eQE Testing</span><span class="arr">→</span><span class="st prog">PO Review</span><span class="arr">→</span><span class="st prog">Ready for Release</span><span class="arr">→</span><span class="st done">Done</span>
+        </div>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th scope="col">Leaving…</th><th scope="col">Exit criteria</th><th scope="col">Board</th></tr></thead>
+          <tbody>
+            <tr><td><b>New Idea</b></td><td>Need stated in the user's words; requester known; parent and Team set</td><td>Readiness (Kanban)</td></tr>
+            <tr><td><b>Product Refinement</b></td><td>PO agrees value and priority; user need, outcome and draft AC written</td><td>Readiness · WIP 10</td></tr>
+            <tr><td><b>Team Refinement</b></td><td>Definition of Ready met: testable AC, estimated, dependencies linked, no open questions, fits a sprint</td><td>Readiness · WIP 15</td></tr>
+            <tr><td><b>Ready</b></td><td>In the active sprint; someone picks it up as Assignee</td><td>Readiness → Sprint</td></tr>
+            <tr><td><b>Development</b></td><td>AC self-checked, code reviewed, test notes for eQE added</td><td>Sprint (Scrum)</td></tr>
+            <tr><td><b>Ready for eQE</b></td><td>A quality engineer picks it up</td><td>Sprint</td></tr>
+            <tr><td><b>eQE Testing</b></td><td>Tests pass; any Bugs found are logged and linked</td><td>Sprint</td></tr>
+            <tr><td><b>PO Review</b></td><td>Product Owner accepts it against the AC</td><td>Sprint</td></tr>
+            <tr><td><b>Ready for Release</b></td><td>Released in its fix version</td><td>Sprint</td></tr>
+          </tbody>
+        </table></div>
+        <p style="font-size:.92rem;margin:0"><b>Practice lab automation:</b> moving a Story, Task or Bug with no Story Points to Ready triggers a “DoR guard” comment within about 20 seconds. <b>Ready buffer target:</b> 2–3 sprints of estimated Ready work (Swap Squad today: 29 points ÷ 18.33 ≈ 1.6).</p>
+      </article>
+
+      <article class="sheet" id="bug">
+        <h2>Bug report template</h2>
+        <p class="tagline">A recipe for making the problem appear. Facts above the line, guesses below it.</p>
+        <div class="two">
+          <div class="tpl">Summary: L{SEAT} · [what] on [where] when [condition]
+
+Steps to reproduce
+1. …
+2. …
+3. …
+
+Expected result
+…
+
+Actual result
+…
+
+Environment
+App and build · device · OS · test account
+
+Frequency
+Every time / sometimes / once (x of y attempts)
+
+Evidence
+Screenshot / recording / log attached
+
+Open questions (unconfirmed)
+…</div>
+          <div>
+            <ul class="checklist" data-id="ref-bug">
+              <li><input type="checkbox" id="rb1"><label for="rb1">Summary says where, what and when</label></li>
+              <li><input type="checkbox" id="rb2"><label for="rb2">Numbered steps someone else can follow</label></li>
+              <li><input type="checkbox" id="rb3"><label for="rb3">Expected and actual results, both observable</label></li>
+              <li><input type="checkbox" id="rb4"><label for="rb4">Environment: app, build, device, OS, account</label></li>
+              <li><input type="checkbox" id="rb5"><label for="rb5">Frequency</label></li>
+              <li><input type="checkbox" id="rb6"><label for="rb6">Evidence attached</label></li>
+              <li><input type="checkbox" id="rb7"><label for="rb7">Theories only under Open questions</label></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="sheet" id="rovo">
+        <h2>Rovo prompt sheet</h2>
+        <p class="tagline">Search to locate. Chat to investigate. An approved agent for its repeated task. JQL for exact lists.</p>
+        <div class="five">
+          <div><b>Purpose</b>Why, and for whom</div>
+          <div><b>Scope</b>Space CRW only; exclude the practice lab</div>
+          <div><b>Sprint / date</b>Name it: SWP-2026.q4.4</div>
+          <div><b>Output</b>Table with named columns, or 3 bullets</div>
+          <div><b>Sources</b>Link every key; say what's uncertain</div>
+        </div>
+        <div class="tpl">I'm preparing [purpose] for [audience].
+Scope: the Jira space CRW only. Ignore the Crew Practice Lab.
+Window: sprint(s) [SWP-2026.q4.4 / ALR-2026.q4.4].
+Question: [one clear question].
+Output: [a table with key, summary, status, … / three bullets].
+Sources: link every work item key, and tell me what is uncertain or missing.</div>
+        <h3 style="margin-top:16px">Before you use any AI answer</h3>
+        <ol>
+          <li>Open every cited record.</li>
+          <li>Compare the status with Jira now.</li>
+          <li>Check link direction: <em>blocks</em> vs <em>is blocked by</em>.</li>
+          <li>Check scope: no practice-seat items, other teams or old sprints.</li>
+          <li>Run the matching JQL for anything missing.</li>
+          <li>Write down what you couldn't confirm.</li>
+          <li>Review every proposed edit before it runs. Never accept edits to CRW.</li>
+        </ol>
+      </article>
+
+      <article class="sheet" id="jql">
+        <h2>JQL starter</h2>
+        <p class="tagline">Field, operator, value. Every block has a Run in Jira button.</p>
+        <pre data-jql data-label="My open work">assignee = currentUser() AND statusCategory != Done ORDER BY updated DESC</pre>
+        <pre data-jql data-label="Everything in my lab seat">project = CRP AND labels = lab-{SEAT} ORDER BY key ASC</pre>
+        <pre data-jql data-label="Seat items missing my label">project = CRP AND summary ~ "L{SEAT}" AND labels != lab-{SEAT}</pre>
+        <pre data-jql data-label="Find by words in the summary">project = CRW AND summary ~ "trip board"</pre>
+        <pre data-jql data-label="Swap Squad work (Team needs the id)">project = CRW AND Team = 7ab46d0b-f5d5-4c27-9d3b-648ed1c6c67e</pre>
+        <pre data-jql data-label="Active sprint, no Team">project = CRW AND sprint in openSprints() AND Team is EMPTY</pre>
+        <pre data-jql data-label="Blocked or flagged, not done">project = CRW AND (Flagged is not EMPTY OR issueLinkType = "is blocked by") AND statusCategory != Done</pre>
+        <pre data-jql data-label="What blocks a work item">issue in linkedIssues(CRW-25, "is blocked by")</pre>
+        <pre data-jql data-label="Children of an Epic">parent = CRW-3 ORDER BY status ASC</pre>
+        <pre data-jql data-label="Work that bounced back from quality review">project = CRW AND status CHANGED FROM "eQE Testing" TO Development</pre>
+        <p style="font-size:.92rem;margin:0"><b>Gotcha:</b> <code>Team = "Swap Squad"</code> is valid but matches nothing. Pick the team in the basic filter, then switch to JQL to get the id.</p>
+      </article>
+
+      <article class="sheet" id="handoff">
+        <h2>Handoff template</h2>
+        <p class="tagline">Could a colleague act on it without asking you anything?</p>
+        <div class="tpl">HANDOFF · [key] · [link]
+
+What and why: [who needs what, and why, in one or two sentences]
+Type and team: [work type, owning team, reason]
+Status: [current status] because [exit criteria met]
+Related work: [keys and link types]
+Rovo ([Search / Chat / agent]), verified: [what it said; keys you opened; corrections]
+Open question: [the one thing nobody knows yet?]
+Access limitations: [none / what you couldn't access]</div>
+      </article>
+
+      <article class="sheet" id="keys">
+        <h2>Course records</h2>
+        <p class="tagline">The real records used in the course. CRW is read-only.</p>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th scope="col">Key</th><th scope="col">What it is</th><th scope="col">Used in</th></tr></thead>
+          <tbody>
+            <tr><td><a data-jira="/browse/CRW-1">CRW-1</a></td><td>Initiative · Crew Self-Service 2027</td><td>M2</td></tr>
+            <tr><td><a data-jira="/browse/CRW-3">CRW-3</a></td><td>Epic · Shift Swap Self-Service (Swap Squad); blocks CRW-4</td><td>M1, M2, M6</td></tr>
+            <tr><td><a data-jira="/browse/CRW-25">CRW-25</a></td><td>Story · Submit a swap request from the trip board; Development, flagged, blocked by CRW-46</td><td>M1, M2, M7</td></tr>
+            <tr><td><a data-jira="/browse/CRW-46">CRW-46</a></td><td>Impediment · Rules vendor sandbox credentials not issued; escalated 18 Nov, needed by 25 Nov</td><td>M1, M2, M6, M7</td></tr>
+            <tr><td><a data-jira="/browse/CRW-44">CRW-44</a></td><td>Spike · rules vendor API latency under peak load (2 days)</td><td>M2</td></tr>
+            <tr><td><a data-jira="/browse/CRW-45">CRW-45</a></td><td>Improvement · Add an eQE pairing slot to sprint planning</td><td>M2, M4</td></tr>
+            <tr><td><a data-jira="/browse/CRW-41">CRW-41</a></td><td>Bulk swap for trip trades within a crew pair; open dependency question, no link (not Ready)</td><td>M4</td></tr>
+            <tr><td><a data-jira="/browse/CRW-22">CRW-22</a></td><td>Swap eligibility engine: rest and qualification checks; eQE Testing; blocks CRW-58</td><td>M4, M6</td></tr>
+            <tr><td><a data-jira="/browse/CRW-29">CRW-29</a></td><td>In active sprint, no Team (hidden from board 60); relates to KAN-4</td><td>M1, M5, M8</td></tr>
+            <tr><td><a data-jira="/browse/KAN-4">KAN-4</a></td><td>Service request · Scheduler cannot complete a shift swap for crew based at ORD</td><td>M1, M8</td></tr>
+            <tr><td><a data-jira="/browse/CRW-31">CRW-31</a></td><td>Swap deadline rule; blocks CRW-73</td><td>M8</td></tr>
+            <tr><td><a data-jira="/browse/CRW-73">CRW-73</a></td><td>Alert crew when a pending swap passes its deadline (Alerts Squad)</td><td>M8</td></tr>
+            <tr><td>Boards</td><td><a data-jira="/jira/software/c/projects/CRW/boards/60">60 SWP Sprint</a> · <a data-jira="/jira/software/c/projects/CRW/boards/61">61 SWP Readiness</a> · <a data-jira="/jira/software/c/projects/CRW/boards/62">62 ALR Sprint</a> · <a data-jira="/jira/software/c/projects/CRW/boards/63">63 ALR Readiness</a> · <a data-jira="/jira/software/c/projects/CRW/boards/64">64 Portfolio</a> · <a data-seat-board>my seat board</a></td><td>All</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js?v=1"></script>
+<script src="assets/js/site.js?v=1"></script>
+</body>
+</html>

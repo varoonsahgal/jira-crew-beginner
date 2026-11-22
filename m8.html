@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M8 · Complete the Jira and Rovo handoff · Crew Academy 101</title>
+<meta name="description" content="Module 8 of Getting to Know Jira and Rovo: the capstone. Turn a fresh request into linked Jira work, find the related blocker with Rovo, verify it, and hand over evidence for the completion record.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="icon" href="assets/img/favicon.svg">
+<style>
+  .handoff-eg { background: var(--white); border: 1px solid var(--line); border-left: 6px solid var(--go); border-radius: 12px; padding: 16px 18px; margin: 14px 0 20px; }
+  .handoff-eg dl { display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 8px 16px; margin: 0; font-size: .95rem; }
+  @media (max-width: 600px) { .handoff-eg dl { grid-template-columns: minmax(0,1fr); } .handoff-eg dd { margin-bottom: 8px !important; } }
+  .handoff-eg dt { font-weight: 700; color: var(--navy-800); }
+  .handoff-eg dd { margin: 0; color: var(--ink-2); }
+  .rubric td:first-child { white-space: nowrap; font-weight: 700; }
+  .note { background: #fff8d6; border: 1px solid #efd98a; border-radius: 4px 4px 14px 4px; padding: 14px 18px; box-shadow: 0 8px 18px rgba(107,69,0,.12); margin: 8px 0 16px; font-size: 1rem; transform: rotate(-.4deg); max-width: 600px; }
+  .note .from { font-family: var(--font-mono); font-size: .75rem; color: var(--beacon-ink); letter-spacing: .06em; margin-bottom: 6px; display: block; }
+  .note p { margin: 0; }
+  .tool { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-1); margin: 14px 0 20px; overflow: hidden; }
+  .tool-head { background: linear-gradient(90deg, var(--navy-900), var(--go)); color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tool-head b { font-family: var(--font-display); letter-spacing: .08em; text-transform: uppercase; font-size: .95rem; }
+  .tool-head .score { font-family: var(--font-mono); font-size: .85rem; color: var(--beacon); }
+  .tool-body { padding: 14px 16px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 18px; }
+  @media (max-width: 860px) { .tool-body { grid-template-columns: minmax(0,1fr); } }
+  .tool label.f { display: block; font-weight: 600; font-size: .88rem; color: var(--navy-800); margin: 10px 0 3px; }
+  .tool label.f:first-child { margin-top: 0; }
+  .tool textarea, .tool input[type=text], .tool select { width: 100%; font: inherit; font-size: .95rem; border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--ice-50); color: var(--ink); }
+  .tool textarea { min-height: 60px; resize: vertical; }
+  .preview { background: var(--ice-50); border: 1px dashed var(--line); border-radius: 10px; padding: 12px 14px; font-size: .92rem; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 160px; }
+  .checks { list-style: none; padding: 0; margin: 10px 0; font-size: .9rem; }
+  .checks li { padding: 4px 0 4px 26px; position: relative; border-bottom: 1px dashed var(--line); }
+  .checks li::before { position: absolute; left: 4px; top: 4px; font-weight: 700; }
+  .checks li.ok::before { content: "✓"; color: var(--go); }
+  .checks li.no::before { content: "✗"; color: var(--alert); }
+  .checks li small { display: block; color: var(--ink-3); }
+  .tool-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--ice-50); }
+  .tool-actions .btn-sm { color: var(--blue-600); }
+  .finish { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; background: linear-gradient(90deg, var(--navy-900), var(--navy-700)); color: #dbe6f7; border-radius: var(--radius); padding: 24px 26px; margin: 30px 0 0; }
+  .finish h3 { color: var(--white); margin: 0 0 4px; }
+  .finish p { margin: 0; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="hero compact module-hero">
+  <div class="clouds" aria-hidden="true"><div class="cloud" style="top:22%;width:210px;height:46px;animation-duration:82s"></div></div>
+  <div class="wrap">
+    <div class="eyebrow">Module 8 of 8 · Session 2 · Verify the answer and hand over</div>
+    <h1>Complete the Jira and Rovo handoff</h1>
+    <p class="lede">A fresh request and no step-by-step recipe: create the work, find the related blocker with Rovo, verify it, and hand over something a colleague can use.</p>
+    <div class="meta-row"><span class="chip">45 min</span><span class="chip">35 min practice</span><span class="chip gold">Lab: Hand over work a colleague can use</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap layout">
+    <aside class="toc" aria-label="On this page">
+      <h4>On this page</h4>
+      <ol>
+        <li><a href="#objective">Objective</a></li>
+        <li><a href="#l1">What a complete handoff looks like</a></li>
+        <li><a href="#l2">How the instructor checks it</a></li>
+        <li><a href="#demo">Instructor demo</a></li>
+        <li><a href="#m8-lab">Capstone: Hand over the work</a></li>
+        <li><a href="#check">Checkpoint</a></li>
+      </ol>
+    </aside>
+
+    <div>
+      <div class="objective-banner" id="objective">
+        <div class="eyebrow">Objective</div>
+        <p>Apply the course skills to a fresh request and provide evidence suitable for a completion record.</p>
+      </div>
+      <ul class="topics" aria-label="Topics"><li>Independent work-item creation</li><li>Collaboration</li><li>Workflow readiness</li><li>A sourced Rovo response</li><li>Choosing Search, Chat or an approved agent</li><li>Completion record for Rovo enablement</li></ul>
+
+      <div class="callout captain"><strong>Final leg</strong><p>Everything in this capstone is something you've already done once. This time you decide the steps. Take your time with the facts; nobody is grading speed. If you get stuck, look back at the module where you first did it, and ask.</p></div>
+
+      <article class="lesson" id="l1">
+        <h2><span class="lesson-code">M8.1</span> What a complete handoff looks like</h2>
+        <p>A <b>handoff</b> is what you give the next person so they can act without asking you anything. In this course it has six parts. Here's the worked example the instructor demonstrates, built on the service-desk request from Module 1.</p>
+        <div class="handoff-eg">
+          <dl>
+            <dt>Work item</dt><dd><a data-jira="/browse/CRW-29">CRW-29 ↗</a> “Swap request shows the wrong home base”, related to service request <a data-jira="/browse/KAN-4">KAN-4 ↗</a>.</dd>
+            <dt>Facts</dt><dd>Status Development, in active sprint SWP-2026.q4.4, 2 points. <b>Team is empty</b>, so it doesn't appear on the Swap Squad's board 60 or in its Sprint Report.</dd>
+            <dt>Next status and why</dt><dd>No status change yet. Before it can move to Ready for eQE someone must own it: set Team = Swap Squad, assign it, then finish development.</dd>
+            <dt>Related work</dt><dd><code>KAN-4</code> (requester: scheduler at ORD). <code>CRW-62</code> on the Alerts Squad, “Swap-approved email shows the wrong home base”, sounds similar but is not linked.</dd>
+            <dt>Rovo, checked</dt><dd>Used Rovo Search (<em>ORD swap home base</em>) to find the service request and its delivery item. Opened <code>KAN-4</code> and <code>CRW-29</code> and confirmed the link in Jira, not from the AI answer. Empty Team confirmed with JQL.</dd>
+            <dt>Open question</dt><dd>Do <code>CRW-29</code> and <code>CRW-62</code> share a cause? Not recorded anywhere; ask both teams before linking them.</dd>
+          </dl>
+        </div>
+        <div class="callout tip"><strong>What makes it complete</strong><p>Every fact has a key. Every AI result was opened in Jira. The status decision cites criteria, not feelings. And the one thing nobody knows is written as a question, not dressed up as an answer.</p></div>
+      </article>
+
+      <article class="lesson" id="l2">
+        <h2><span class="lesson-code">M8.2</span> How the instructor checks it</h2>
+        <p>Your instructor checks each criterion and records any access limitation. These match the course completion evidence.</p>
+        <div class="table-wrap"><table class="data rubric">
+          <thead><tr><th scope="col">Criterion</th><th scope="col">Complete when</th><th scope="col">Course evidence</th></tr></thead>
+          <tbody>
+            <tr><td>1 · Work item</td><td>Created in your seat with prefix, label, parent, Team, work type and a description with need, outcome and testable AC (or an open question where a fact is missing).</td><td>Created Story or Task with required fields</td></tr>
+            <tr><td>2 · Link</td><td>A <em>relates to</em> or <em>is blocked by</em> link to related work in your seat, with the reason in a comment.</td><td>Parent or related-work link</td></tr>
+            <tr><td>3 · Status</td><td>One transition, with a comment naming the next stage's exit criteria it meets.</td><td>Allowed transition with exit criteria</td></tr>
+            <tr><td>4 · Rovo</td><td>Tool choice explained (Search, Chat or agent), the prompt, the keys opened, and any unsupported claim corrected.</td><td>Sourced Rovo answer, corrected claim</td></tr>
+            <tr><td>5 · Handoff</td><td>Facts with keys, one open question, posted as a comment on your work item.</td><td>Verified handoff</td></tr>
+            <tr><td>6 · Access</td><td>Each module marked practiced or observed; any access gap named.</td><td>Instructor record of practiced vs observed</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+
+      <div class="callout demo" id="demo"><strong>Instructor demo · 8 min</strong>
+        <ol>
+          <li>Open <a data-jira="/browse/KAN-4">KAN-4 ↗</a> and follow it to <a data-jira="/browse/CRW-29">CRW-29 ↗</a>. Read out the facts and point to the empty Team.</li>
+          <li>Rovo Search <em>ORD swap home base</em> (or <em>wrong home base</em>). Open the results; confirm the KAN-4 → CRW-29 link in Jira, not from the AI answer.</li>
+          <li>Run <code>project = CRW AND sprint in openSprints() AND Team is EMPTY</code> to confirm the visibility gap.</li>
+          <li>Show <code>CRW-62</code> and model writing the similarity as an <b>open question</b>, not a link.</li>
+          <li>Walk the six parts of the worked example and the rubric. Say: “this is what complete looks like; yours is about a different request”.</li>
+        </ol>
+      </div>
+
+      <article class="mission" id="m8-lab" data-miles="600">
+        <div class="mission-head">
+          <div><span class="mcode">CAPSTONE M8 · 35 MIN · IN YOUR SEAT {SEAT}</span><h3>Hand over work a colleague can use</h3></div>
+          <span class="turb" title="Difficulty"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i> Turbulence</span>
+        </div>
+        <div class="mission-body">
+          <div class="brief"><b>Brief</b> A new request has arrived. Turn it into work the right team can pick up, find the related blocker with Rovo, check it in Jira, and hand over. <b>All Jira changes happen in your seat. CRW is read-only:</b> mention CRW keys in text, don't link to them.</div>
+          <div class="note" role="note"><span class="from">NEW REQUEST · CREW SCHEDULER, ORD · MON 22 NOV 16:30</span>
+            <p>Crew keep missing the swap deadline. A pending swap just expires and nobody tells them until it's gone. Can the app warn them before it's too late? We're not sure yet how much notice is right; we'd like to talk about it.</p>
+          </div>
+          <ol class="steps">
+            <li><b>Create and link a new work item, complete its fields and justify its next status.</b>
+              <ul>
+                <li>Search before you create: your seat already has <a data-seat-key="9"></a> “Swap deadline countdown”. Decide whether the request is new work or the same thing.</li>
+                <li>Choose the work type and the owning <b>Team</b> yourself. (Hint: who owns messages to crew?)</li>
+                <li>Create it in your seat with prefix, label, parent and team. Write a user need, outcome and acceptance criteria. Where a fact is missing (how much notice?), write an <b>open question</b>; don't invent a number.</li>
+                <li>Link it to the related seat item, and comment why.</li>
+                <li>Make one transition and comment which exit criteria it meets. Think about where an item with an open question can go.</li>
+              </ul></li>
+            <li><b>Use Rovo to find a related blocker, and verify it in Jira.</b> In the reference space, deadline work already exists, and some of it is blocked. Choose Search, Chat or the approved agent and say why. Find what blocks the deadline alert work, then open every key Rovo gives you and confirm the link and statuses in Jira.
+              <pre data-jql data-label="Verify: what the deadline rule blocks">issue in linkedIssues(CRW-31, "blocks")</pre></li>
+            <li><b>Submit the handoff.</b> Build it below, post it as a comment on your new work item, and save it to your learner output. Include the work-item link, the factual handoff, the checked AI response and your unresolved question.
+              <div class="tool" id="hb">
+                <div class="tool-head"><b>Handoff builder · completion rubric</b><span class="score" id="hb-score" aria-live="polite">0 / 8</span></div>
+                <div class="tool-body">
+                  <div>
+                    <label class="f" for="hb-key">Your work item key</label><input type="text" id="hb-key" autocomplete="off" placeholder="CRP-…">
+                    <label class="f" for="hb-what">What and why (one or two sentences)</label><textarea id="hb-what"></textarea>
+                    <label class="f" for="hb-team">Work type and owning team, with a reason</label><input type="text" id="hb-team" autocomplete="off">
+                    <label class="f" for="hb-status">Status now, and the exit criteria it met</label><textarea id="hb-status"></textarea>
+                    <label class="f" for="hb-links">Related work and dependencies (keys)</label><textarea id="hb-links"></textarea>
+                    <label class="f" for="hb-tool">Rovo tool used</label><select id="hb-tool"><option value="">Choose…</option><option>Rovo Search</option><option>Rovo Chat</option><option>Approved agent</option></select>
+                    <label class="f" for="hb-rovo">What Rovo said, and what you verified in Jira (keys you opened)</label><textarea id="hb-rovo"></textarea>
+                    <label class="f" for="hb-q">Unresolved question</label><textarea id="hb-q"></textarea>
+                    <label class="f" for="hb-access">Access limitations (or “none”)</label><input type="text" id="hb-access" autocomplete="off">
+                  </div>
+                  <div>
+                    <ul class="checks" id="hb-checks" aria-live="polite"></ul>
+                    <p style="font-weight:600;font-size:.88rem;color:var(--navy-800);margin:10px 0 3px">Handoff preview (post as a comment)</p>
+                    <div class="preview" id="hb-preview"></div>
+                  </div>
+                </div>
+                <div class="tool-actions">
+                  <button class="btn btn-sm btn-blue" type="button" id="hb-copy">Copy handoff</button>
+                  <button class="btn btn-sm" type="button" id="hb-save">Save to my learner output</button>
+                </div>
+              </div></li>
+          </ol>
+
+          <pre data-jql data-label="Check your work: what you created today">project = CRP AND labels = lab-{SEAT} AND created >= -1d ORDER BY created DESC</pre>
+
+          <details class="reveal"><summary>Debrief: what a strong answer looks like</summary><div>
+            <p><b>Work item:</b> a <b>Story</b>, for example <i>L{SEAT} · Crew member is warned before a pending swap expires</i>. Parent <span data-seat-epic></span>, label <code>lab-{SEAT}</code>, <b>Team Alerts Squad</b> (messages to crew are the notifications capability, like Epic <code>CRW-4</code>). User need: “As a crew member, I'm warned before my pending swap passes its deadline, so I can act in time.” Outcome: fewer expired swaps and calls to scheduling. AC: “Given a pending swap, when the warning time before its deadline is reached, then the crew member receives a push notification naming the swap and the deadline”, “Given a swap that is no longer pending, then no warning is sent.” Open question: how much notice? Owner: scheduling with the Product Owner.</p>
+            <p><b>Link:</b> <em>relates to</em> <span data-seat-key="9"></span> “Swap deadline countdown”: related, not the same (a countdown on screen versus a warning sent to the crew member).</p>
+            <p><b>Status:</b> New Idea → <b>Product Refinement</b>: the need, requester, parent and team are set. It can't go further while the notice period is an open question.</p>
+            <p><b>Rovo, verified:</b> <code>CRW-73</code> “Alert crew when a pending swap passes its deadline” (Alerts Squad, Ready, ALR-2026.q4.5) <b>is blocked by</b> <code>CRW-31</code> “Swap deadline rule: no swaps within 24 hours of report” (Swap Squad, Ready, SWP-2026.q4.5, release Crew App 4.2). Confirmed in Jira: <code>linkedIssues(CRW-31, "blocks")</code> returns <code>CRW-73</code>. Implication: any deadline warning depends on the deadline rule existing first.</p>
+            <p><b>Unresolved question:</b> “How long before the deadline should crew be warned, and does the 24-hour rule in CRW-31 change what ‘deadline’ means?”</p>
+          </div></details>
+
+          <div class="evidence" data-evidence="m8">
+            <h4>Learner output · Module 8</h4>
+            <p class="hint">A reusable work item and verified handoff. The instructor checks each criterion and records any access limitation.</p>
+            <label for="m8-item">Work item link</label><input type="text" id="m8-item" data-field="item" placeholder="https://…/browse/CRP-…">
+            <label for="m8-handoff">Factual handoff (as posted)</label><textarea id="m8-handoff" data-field="handoff" style="min-height:140px"></textarea>
+            <label for="m8-ai">Checked AI response: tool, prompt, keys verified, any correction</label><textarea id="m8-ai" data-field="ai"></textarea>
+            <label for="m8-q">Unresolved question</label><textarea id="m8-q" data-field="question"></textarea>
+            <label for="m8-access">Access limitations</label><input type="text" id="m8-access" data-field="access" placeholder="None, or what you couldn't access">
+            <label for="m8-mode">How did you do this lab?</label><select id="m8-mode" data-field="mode" style="width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--ice-50)"><option value="">Choose…</option><option>Practiced in Jira and Rovo</option><option>Practiced in Jira; Rovo observed (access gap)</option><option>Observed in an instructor walkthrough (access gap)</option></select>
+          </div>
+        </div>
+        <div class="mission-foot"><span class="miles-tag">+600 mi</span><button class="complete-btn" type="button">Mark capstone complete</button></div>
+      </article>
+
+      <section class="quiz" id="check" data-id="m8" data-pass="75" data-miles="200" style="padding:24px">
+        <h2 style="margin-top:0">Checkpoint</h2>
+        <div class="q"><p class="prompt">1. The scheduler hasn't said how much notice crew need before the swap deadline. What goes in your Story?</p><div class="opts">
+          <button class="opt" type="button" data-right>An open question, with who can answer it. The Story stays in refinement until it's answered.</button>
+          <button class="opt" type="button">A sensible number, such as 6 hours, so the AC is testable.</button>
+          <button class="opt" type="button">Whatever Rovo suggests.</button>
+          <button class="opt" type="button">Nothing; leave the AC empty.</button></div>
+          <div class="why">Inventing a fact is worse than admitting it's missing. An open question tells the PO exactly what to resolve.</div></div>
+        <div class="q"><p class="prompt">2. Which team should own “warn crew before a pending swap expires”?</p><div class="opts">
+          <button class="opt" type="button" data-right>Alerts Squad: it's a message to crew, the notifications capability.</button>
+          <button class="opt" type="button">Swap Squad, because it mentions swaps.</button>
+          <button class="opt" type="button">The service desk.</button>
+          <button class="opt" type="button">No team until it's Ready.</button></div>
+          <div class="why">Like CRW-73 “Alert crew when a pending swap passes its deadline”, owned by the Alerts Squad. And without a Team, no board shows it.</div></div>
+        <div class="q"><p class="prompt">3. Rovo says “CRW-31 blocks CRW-73”. How do you verify it?</p><div class="opts">
+          <button class="opt" type="button" data-right>Open CRW-31's Linked work items, or run <code>issue in linkedIssues(CRW-31, "blocks")</code>.</button>
+          <button class="opt" type="button">Ask Rovo whether it's sure.</button>
+          <button class="opt" type="button">Check the Velocity chart.</button>
+          <button class="opt" type="button">It's from Rovo, so no check is needed.</button></div>
+          <div class="why">The link lives on the work items. Jira is the source; Rovo pointed you to it.</div></div>
+        <div class="q"><p class="prompt">4. Your new Story has a need, outcome and draft AC, plus one open question. Which transition can you justify?</p><div class="opts">
+          <button class="opt" type="button" data-right>New Idea → Product Refinement.</button>
+          <button class="opt" type="button">New Idea → Ready.</button>
+          <button class="opt" type="button">New Idea → Development.</button>
+          <button class="opt" type="button">None; new items must stay in New Idea.</button></div>
+          <div class="why">The need, requester, parent and team are set, so the PO can work on it. Ready needs no open questions and a team estimate.</div></div>
+        <div class="q"><p class="prompt">5. Which handoff would a colleague act on without asking you anything?</p><div class="opts">
+          <button class="opt" type="button" data-right>Work-item link, facts with keys, the Rovo answer you verified, and one clearly stated open question.</button>
+          <button class="opt" type="button">A screenshot of the board and “see above”.</button>
+          <button class="opt" type="button">Rovo's answer pasted as-is.</button>
+          <button class="opt" type="button">“All done, ping me if anything's unclear.”</button></div>
+          <div class="why">Links stay current, keys can be checked, and the open question tells the next person exactly what's left.</div></div>
+        <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
+      </section>
+
+      <div class="finish">
+        <div><h3>You've landed. 🎉</h3><p>Open your completion record, check every module, and print or download it for the instructor.</p></div>
+        <a class="btn btn-primary" href="evidence.html">Open my completion record</a>
+      </div>
+
+      <nav class="module-nav" aria-label="Module navigation">
+        <a class="prev" href="m7.html"><small>Previous</small><b>M7 · Use approved Rovo agents with judgment</b></a>
+        <a class="next" href="evidence.html"><small>Next</small><b>My completion record</b></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js?v=1"></script>
+<script src="assets/js/site.js?v=1"></script>
+<script src="assets/js/widgets.js?v=1"></script>
+<script>
+(function () {
+  "use strict";
+  var CA = window.CA, CAW = window.CAW;
+  var $ = function (id) { return document.getElementById(id); };
+  var ids = ["hb-key", "hb-what", "hb-team", "hb-status", "hb-links", "hb-tool", "hb-rovo", "hb-q", "hb-access"];
+  var saved = CA.store.get("m8-handoff", null);
+  if (saved) ids.forEach(function (id) { if (saved[id] != null) $(id).value = saved[id]; });
+  function v(id) { return $(id).value.trim(); }
+  function keyOf() { var m = v("hb-key").toUpperCase().match(/CRP-\d+/); return m ? m[0] : ""; }
+  function text() {
+    var k = keyOf();
+    return "HANDOFF · " + (k || "(key)") + (k ? " · " + CA.siteUrl() + "/browse/" + k : "") + "\n\n" +
+      "What and why: " + v("hb-what") + "\n" +
+      "Type and team: " + v("hb-team") + "\n" +
+      "Status: " + v("hb-status") + "\n" +
+      "Related work: " + v("hb-links") + "\n" +
+      "Rovo (" + (v("hb-tool") || "tool") + "), verified: " + v("hb-rovo") + "\n" +
+      "Open question: " + v("hb-q") + "\n" +
+      "Access limitations: " + (v("hb-access") || "none stated");
+  }
+  function update() {
+    var s = {}; ids.forEach(function (id) { s[id] = $(id).value; }); CA.store.set("m8-handoff", s);
+    var allText = ids.map(v).join(" ");
+    var vague = CAW.vagueHits(v("hb-what") + " " + v("hb-status"));
+    var c = [
+      [!!keyOf(), "Work item key in your seat (CRP-…)", "Paste the key of the item you created."],
+      [v("hb-what").split(/\s+/).length >= 10 && !vague.length, "What and why, specific", vague.length ? "Vague word: “" + vague[0].word + "”. " + vague[0].tip : "Say who needs what, and why, in a sentence or two."],
+      [/alerts squad|swap squad/i.test(v("hb-team")) && /\b(story|task|bug)\b/i.test(v("hb-team")), "Work type and owning team", "Name both, for example “Story, Alerts Squad, because…”."],
+      [/(refinement|ready|new idea|development)/i.test(v("hb-status")) && /(because|criteri|met|set|stated|question|need)/i.test(v("hb-status")), "Status with exit criteria", "Name the status and the criteria it meets."],
+      [/CRP-\d+/i.test(v("hb-links")), "Related seat work linked (CRP key)", "Which seat item did you link?"],
+      [!!v("hb-tool") && /CRW-31/i.test(v("hb-rovo")) && /CRW-73/i.test(v("hb-rovo")), "Rovo result verified with keys", "Name the tool and the keys you opened (the deadline rule and the alert it blocks)."],
+      [/\?/.test(v("hb-q")) && v("hb-q").split(/\s+/).length >= 6, "Unresolved question, asked as a question", "Write the one thing nobody knows yet, ending with “?”."],
+      [v("hb-access").length >= 3, "Access limitations recorded", "Write “none” if you had full access."]
+    ];
+    var n = c.filter(function (x) { return x[0]; }).length;
+    $("hb-checks").innerHTML = c.map(function (x) { return '<li class="' + (x[0] ? "ok" : "no") + '">' + x[1] + (x[0] ? "" : "<small>" + CA.esc(x[2]) + "</small>") + "</li>"; }).join("");
+    $("hb-score").textContent = n + " / " + c.length;
+    $("hb-preview").textContent = text();
+    if (/\b\d+\s?(h|hours?|minutes?)\b/i.test(v("hb-what")) && !/\?/.test(v("hb-what"))) $("hb-preview").textContent += "\n\n⚠ You wrote a notice period as a fact. Did the scheduler say that? If not, move it to the open question.";
+    if (n === c.length) CA.awardOnce("game:m8-handoff", 150, "Handoff meets the rubric");
+    return allText;
+  }
+  ids.forEach(function (id) { $(id).addEventListener("input", update); $(id).addEventListener("change", update); });
+  $("hb-copy").addEventListener("click", function (e) { CAW.copy(text(), e.target); });
+  $("hb-save").addEventListener("click", function () {
+    var k = keyOf();
+    if (k) CAW.setEvidence("m8", "item", CA.siteUrl() + "/browse/" + k);
+    CAW.setEvidence("m8", "handoff", text());
+    CAW.setEvidence("m8", "ai", (v("hb-tool") ? v("hb-tool") + ": " : "") + v("hb-rovo"));
+    CAW.setEvidence("m8", "question", v("hb-q"));
+    CAW.setEvidence("m8", "access", v("hb-access"));
+    CA.toast("Handoff saved to your learner output ✓");
+  });
+  update();
+})();
+</script>
+</body>
+</html>

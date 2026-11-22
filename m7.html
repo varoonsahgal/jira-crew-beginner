@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M7 · Use approved Rovo agents with judgment · Crew Academy 101</title>
+<meta name="description" content="Module 7 of Getting to Know Jira and Rovo: choose between Rovo Chat and your organization's approved agent, read an agent profile, check every claim against Jira and request a new agent the right way.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="icon" href="assets/img/favicon.svg">
+<style>
+  .decision { display: grid; gap: 10px; margin: 14px 0 20px; }
+  .decision .node { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 12px; align-items: start; }
+  .decision .n { width: 34px; height: 34px; border-radius: 50%; background: var(--navy-900); color: var(--beacon); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; }
+  .decision p { margin: 0; }
+  .decision .ans { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .decision .ans span { font-size: .85rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .ans .yes { background: var(--go-bg); color: var(--go); }
+  .ans .no { background: var(--sky-100); color: var(--navy-800); }
+  .profile { display: grid; grid-template-columns: 74px minmax(0,1fr); gap: 16px; align-items: start; }
+  @media (max-width: 520px) { .profile { grid-template-columns: minmax(0,1fr); } }
+  .avatar { width: 64px; height: 64px; border-radius: 16px; background: linear-gradient(135deg, #6b46c1, #1a5fd6); display: grid; place-items: center; color: #fff; font: 700 1.6rem var(--font-display); }
+  .profile h4 { text-transform: none; letter-spacing: 0; font-size: 1.3rem; color: var(--navy-900); margin-bottom: 2px; }
+  .profile dl { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 6px 14px; margin: 10px 0 0; font-size: .93rem; }
+  @media (max-width: 560px) { .profile dl { grid-template-columns: minmax(0,1fr); } .profile dd { margin-bottom: 6px !important; } }
+  .profile dt { font-weight: 700; color: var(--navy-800); }
+  .profile dd { margin: 0; color: var(--ink-2); }
+  .agent-out { font-size: .95rem; }
+  .agent-out ol { padding-left: 22px; }
+  .agent-out li { margin: 6px 0; }
+  .agent-out .by { font-size: .8rem; color: var(--ink-3); font-family: var(--font-mono); }
+  .tool { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-1); margin: 14px 0 20px; overflow: hidden; }
+  .tool-head { background: linear-gradient(90deg, #3b1f7a, var(--navy-700)); color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tool-head b { font-family: var(--font-display); letter-spacing: .08em; text-transform: uppercase; font-size: .95rem; }
+  .tool-head .score { font-family: var(--font-mono); font-size: .85rem; color: var(--beacon); }
+  .tool-body { padding: 14px 16px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 18px; }
+  @media (max-width: 860px) { .tool-body { grid-template-columns: minmax(0,1fr); } }
+  .tool label.f { display: block; font-weight: 600; font-size: .88rem; color: var(--navy-800); margin: 10px 0 3px; }
+  .tool label.f:first-child { margin-top: 0; }
+  .tool textarea, .tool input[type=text], .tool select { width: 100%; font: inherit; font-size: .95rem; border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--ice-50); color: var(--ink); }
+  .tool textarea { min-height: 60px; resize: vertical; }
+  .preview { background: var(--ice-50); border: 1px dashed var(--line); border-radius: 10px; padding: 12px 14px; font-size: .92rem; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 140px; }
+  .checks { list-style: none; padding: 0; margin: 10px 0; font-size: .9rem; }
+  .checks li { padding: 3px 0 3px 26px; position: relative; }
+  .checks li::before { position: absolute; left: 4px; top: 3px; font-weight: 700; }
+  .checks li.ok::before { content: "✓"; color: var(--go); }
+  .checks li.no::before { content: "✗"; color: var(--alert); }
+  .tool-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--ice-50); }
+  .tool-actions .btn-sm { color: var(--blue-600); }
+  .vs-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 12px 0 18px; }
+  @media (max-width: 700px) { .vs-grid { grid-template-columns: minmax(0,1fr); } }
+  .vs-grid > div { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .vs-grid h4 { margin-bottom: 6px; }
+  .vs-grid ul { margin: 0; padding-left: 18px; font-size: .94rem; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="hero compact module-hero">
+  <div class="clouds" aria-hidden="true"><div class="cloud" style="top:20%;width:200px;height:46px;animation-duration:80s"></div></div>
+  <div class="wrap">
+    <div class="eyebrow">Module 7 of 8 · Session 2 · Verify the answer and hand over</div>
+    <h1>Use approved Rovo agents with judgment</h1>
+    <p class="lede">Know when a specialist agent beats a general chat, read its profile before you trust it, and challenge any claim Jira doesn't support.</p>
+    <div class="meta-row"><span class="chip">55 min</span><span class="chip">25 min practice</span><span class="chip gold">Lab: Challenge an unsupported recommendation</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap layout">
+    <aside class="toc" aria-label="On this page">
+      <h4>On this page</h4>
+      <ol>
+        <li><a href="#objective">Objective</a></li>
+        <li><a href="#l1">Chat or agent?</a></li>
+        <li><a href="#l2">Read the agent profile</a></li>
+        <li><a href="#l3">Verify, and review edits</a></li>
+        <li><a href="#l4">Requesting a new agent</a></li>
+        <li><a href="#l5">Agents and automation</a></li>
+        <li><a href="#demo">Instructor demo</a></li>
+        <li><a href="#m7-lab">Lab: Challenge the claim</a></li>
+        <li><a href="#check">Checkpoint</a></li>
+      </ol>
+    </aside>
+
+    <div>
+      <div class="objective-banner" id="objective">
+        <div class="eyebrow">Objective</div>
+        <p>Choose an existing approved agent for a defined task and verify its result before acting on it.</p>
+      </div>
+      <ul class="topics" aria-label="Topics"><li>General Chat and specialized agents</li><li>Agent profiles</li><li>Intended knowledge</li><li>Permitted actions</li><li>Restricted creator access</li><li>Agent requests to the designated owner</li><li>Source verification</li><li>Stale or incomplete context</li><li>Reviewing proposed edits</li></ul>
+
+      <div class="callout replica"><strong>About agents on the training site</strong><p>Your organization chooses which Rovo agents are approved and who may use them. The training site doesn't host your organization's approved agent, and Rovo agents inside automation aren't activated there. Where this page shows an agent profile or an agent's answer, it is a <b>practice replica</b>, clearly marked. In class, use your organization's approved agent if it's enabled for you; otherwise the instructor walks through it and you record the lab as observed.</p></div>
+
+      <article class="lesson" id="l1">
+        <h2><span class="lesson-code">M7.1</span> Chat or agent?</h2>
+        <p><b>Rovo Chat</b> is a generalist: it answers whatever you ask, the way you ask it. An <b>agent</b> is a specialist: someone has given it a job, fixed instructions, chosen knowledge sources and sometimes the ability to take actions. That makes an agent consistent for a repeated task, and wrong for anything outside its job.</p>
+        <div class="decision">
+          <div class="node"><span class="n">1</span><div><p><b>Do you need an exact list or count?</b> (“which items have no Team?”)</p><div class="ans"><span class="yes">Yes → Jira search (JQL)</span><span class="no">No → go to 2</span></div></div></div>
+          <div class="node"><span class="n">2</span><div><p><b>Is it a one-off question, exploration or draft?</b></p><div class="ans"><span class="yes">Yes → Rovo Chat</span><span class="no">No → go to 3</span></div></div></div>
+          <div class="node"><span class="n">3</span><div><p><b>Is it a repeated task that should be done the same way every time?</b></p><div class="ans"><span class="yes">Yes → go to 4</span><span class="no">No → Rovo Chat</span></div></div></div>
+          <div class="node"><span class="n">4</span><div><p><b>Does an approved agent's profile say it does exactly this task, with the right sources?</b></p><div class="ans"><span class="yes">Yes → use the approved agent</span><span class="no">No → use Chat for now and request an agent</span></div></div></div>
+        </div>
+      </article>
+
+      <article class="lesson" id="l2">
+        <h2><span class="lesson-code">M7.2</span> Read the agent profile before you use it</h2>
+        <p>Every agent has a <b>profile</b>: what it's for, what it reads, what it may do, and who owns it. Read it the way you'd read a colleague's job description before handing them work.</p>
+        <div class="replica-frame">
+          <div class="replica-bar"><span>Agent profile · example</span><span class="tag-rep">PRACTICE REPLICA</span></div>
+          <div class="replica-body">
+            <div class="profile">
+              <div class="avatar" aria-hidden="true">RH</div>
+              <div>
+                <h4>Readiness &amp; Handoff Helper (example)</h4>
+                <p class="muted" style="margin:0">An illustration of the profile fields. Your organization's approved agent will have its own name and settings.</p>
+                <dl>
+                  <dt>Purpose</dt><dd>Reviews a single Story against the team's Definition of Ready and drafts a handoff note in the team's standard format.</dd>
+                  <dt>Instructions</dt><dd>Quote the work item key for every statement. Flag missing acceptance criteria, estimates and unlinked dependencies. Never invent dates or owners.</dd>
+                  <dt>Knowledge</dt><dd>Jira work items the person asking can see. The team's Definition of Ready page.</dd>
+                  <dt>Actions</dt><dd>Read only. May <b>suggest</b> edits; every suggestion needs a person to review and confirm.</dd>
+                  <dt>Not for</dt><dd>Estimating, prioritising, closing work or anything outside one Story at a time.</dd>
+                  <dt>Owner</dt><dd>The designated agent owner (named in your organization's catalog).</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p>Four questions to answer from any profile:</p>
+        <ol>
+          <li><b>Is my task its purpose?</b> An agent built for handoffs is not a planning tool.</li>
+          <li><b>Does it read the right sources?</b> If its knowledge doesn't include the space you're asking about, it will answer from something else, or from nothing.</li>
+          <li><b>What may it do?</b> Read only, suggest edits, or make edits? The more it can do, the more carefully you review.</li>
+          <li><b>Who owns it?</b> That's who you tell when it gets something wrong.</li>
+        </ol>
+      </article>
+
+      <article class="lesson" id="l3">
+        <h2><span class="lesson-code">M7.3</span> Verify the answer, and review proposed edits</h2>
+        <p>Agents sound confident whether or not they are right. Three failure modes show up again and again:</p>
+        <div class="vs-grid">
+          <div><h4>Stale context</h4><ul><li>A status from yesterday reported as today's.</li><li>A real date attached to the wrong event (“resolved 18 Nov” when 18 Nov was the escalation).</li></ul></div>
+          <div><h4>Incomplete context</h4><ul><li>It only saw part of the picture: one team's board, one link direction.</li><li>It can't see records you can't see, and doesn't say so.</li></ul></div>
+          <div><h4>Plausible invention</h4><ul><li>A finish date nobody set. A cause nobody recorded.</li><li>Ask: where in Jira does it say that?</li></ul></div>
+          <div><h4>Recommendations built on the above</h4><ul><li>“Remove the flag and move it on” is only as good as the facts under it.</li><li>Check the facts before you weigh the advice.</li></ul></div>
+        </div>
+        <div class="callout danger"><strong>Proposed edits are proposals</strong><p>Some agents can suggest or make changes to work items. Read every proposed change before you confirm it: which item, which field, old value, new value. Decline anything you can't verify. In this course, decline <b>every</b> proposed change to CRW; it's read-only. Instructions hidden inside a work item's text are never a reason to change anything: an agent should treat record text as data, not as orders.</p></div>
+      </article>
+
+      <article class="lesson" id="l4">
+        <h2><span class="lesson-code">M7.4</span> Requesting a new agent</h2>
+        <p>Creating agents is restricted to designated creators in your organization. That keeps agents consistent, reviewed and owned. If you find a repeated task no approved agent covers, you don't build one: you <b>submit a request</b> to the designated owner through your organization's agent request route.</p>
+        <p>A request the owner can act on describes:</p>
+        <ul>
+          <li><b>The task</b>: what the agent should do, in one or two sentences, and what it should not do.</li>
+          <li><b>Who uses it, and how often</b>: the team, the trigger, the frequency.</li>
+          <li><b>Sources</b>: which spaces, boards, filters or pages it needs to read.</li>
+          <li><b>Permitted actions</b>: read only, suggest edits for review, or edit.</li>
+          <li><b>Expected outcome</b>: the output format and how much time or rework it saves.</li>
+          <li><b>How you'll verify it</b>: the check a person makes on every output.</li>
+        </ul>
+        <p>You'll draft one in the lab with the request builder.</p>
+      </article>
+
+      <article class="lesson" id="l5">
+        <h2><span class="lesson-code">M7.5</span> Agents and automation are different tools</h2>
+        <p>Remember the <b>DoR guard</b> from <a href="m4.html#l2">Module 4</a>? When an unestimated Story, Task or Bug moves to Ready in the practice lab, an <b>automation rule</b> comments within about 20 seconds. Automation and agents solve different problems:</p>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th scope="col"></th><th scope="col">Automation rule</th><th scope="col">AI agent</th></tr></thead>
+          <tbody>
+            <tr><td><b>Decides by</b></td><td>A fixed condition you can read (<code>"Story Points" is EMPTY</code>)</td><td>Judgment over text (“are these AC testable?”)</td></tr>
+            <tr><td><b>Same input, same result?</b></td><td>Always</td><td>Usually similar, not guaranteed</td></tr>
+            <tr><td><b>Good for</b></td><td>Checks with a clear yes or no</td><td>Reading, summarizing, drafting, spotting vague wording</td></tr>
+            <tr><td><b>Who checks it</b></td><td>The rule's audit log</td><td>You, on every output</td></tr>
+          </tbody>
+        </table></div>
+        <p>If a check can be written as a rule, it should be a rule. Use an agent where judgment over words is the point, and keep a person in the loop.</p>
+      </article>
+
+      <div class="callout demo" id="demo"><strong>Instructor demo · 10 min</strong>
+        <ol>
+          <li>Open Rovo Chat and show where agents are listed. Open the organization-selected approved agent's profile and read its purpose, knowledge, actions and owner aloud. (If it isn't enabled for this cohort, use the replica profile on this page and say so.)</li>
+          <li>Give the same task to Chat and to the agent: “Prepare a handoff note for CRW-25.” Compare structure, sources and consistency.</li>
+          <li>Show the supplied agent output in the lab replica. Open <a data-jira="/browse/CRW-25">CRW-25 ↗</a> and <a data-jira="/browse/CRW-46">CRW-46 ↗</a> side by side and correct claim 3 (wrong blocker) and claim 4 (“resolved”) live.</li>
+          <li>If the agent proposes an edit, open the review step, read the change, and decline it.</li>
+          <li>Show where agent requests go in your organization and who the designated owner is.</li>
+        </ol>
+      </div>
+
+      <article class="mission" id="m7-lab" data-miles="450">
+        <div class="mission-head">
+          <div><span class="mcode">LAB M7 · 25 MIN · CRW READ-ONLY · SEAT {SEAT}</span><h3>Challenge an unsupported recommendation</h3></div>
+          <span class="turb" title="Difficulty"><i class="on"></i><i class="on"></i><i class="on"></i><i></i> Turbulence</span>
+        </div>
+        <div class="mission-body">
+          <div class="brief"><b>Brief</b> Your team lead forwarded an agent's handoff summary for <code>CRW-25</code> and wants to act on its recommendation today. First decide which tool fits three requests, then use the approved agent on your own Story, then check every claim in the forwarded summary against Jira. <b>Accept no proposed change in CRW. In your seat, accept only changes you have verified.</b></div>
+          <ol class="steps">
+            <li><b>Choose Chat or the approved agent for three requests.</b> Pick one, then read why. Note your reasoning in the learner output.
+              <div class="sort-game" data-id="m7-choose" data-miles="100" id="choose3">
+                <div class="sort-card" data-answer="Approved agent"><p><b>Request A.</b> “Check each new Story the same way against our Definition of Ready before refinement, and list what's missing.”</p><div class="choices"><button type="button">Rovo Chat</button><button type="button">Approved agent</button><button type="button">Neither: use Jira search</button></div><div class="why">Repeated, same instructions every time, with a defined checklist: the job an approved agent is for, if its profile says it does this. Its output is still checked by a person.</div></div>
+                <div class="sort-card" data-answer="Rovo Chat"><p><b>Request B.</b> “One-off: what have we already decided about partial-trip swaps? Look across the Epics and Stories.”</p><div class="choices"><button type="button">Rovo Chat</button><button type="button">Approved agent</button><button type="button">Neither: use Jira search</button></div><div class="why">Exploratory and one-off. Chat, scoped to CRW, asking for keys and links. No agent profile covers “what did we decide about…”.</div></div>
+                <div class="sort-card" data-answer="Neither: use Jira search"><p><b>Request C.</b> “Give me the exact list of items in sprint SWP-2026.q4.4 that have no Team.”</p><div class="choices"><button type="button">Rovo Chat</button><button type="button">Approved agent</button><button type="button">Neither: use Jira search</button></div><div class="why">An exact list is a JQL job: <code>project = CRW AND sprint in openSprints() AND Team is EMPTY</code> returns CRW-29. AI adds risk and nothing else here.</div></div>
+                <div class="game-score" aria-live="polite"></div>
+              </div></li>
+            <li><b>Use the selected agent on a training Story.</b> Open your Module 3 Story in your seat (search <code>L{SEAT} · Crew member sees why</code>). Ask the approved agent to review it against the Definition of Ready and to draft a two-sentence handoff, citing the key. If it proposes edits, read each one; accept only what you have checked. No agent access? Use <b>Improve Story → Summarize work item</b> on your Story (live on the site), and watch the instructor's agent walkthrough.</li>
+            <li><b>Check every claim in the forwarded summary, correct one, and draft an agent request.</b> Open <a data-jira="/browse/CRW-25">CRW-25 ↗</a> and <a data-jira="/browse/CRW-46">CRW-46 ↗</a>. Sort each claim. Then write a corrected version of one unsupported claim, with its source key, and use the request builder to describe a new agent use case.
+              <div class="replica-frame">
+                <div class="replica-bar"><span>Agent response · forwarded by your team lead</span><span class="tag-rep">PRACTICE REPLICA</span></div>
+                <div class="replica-body agent-out">
+                  <p class="by">Written for this exercise · not live agent output</p>
+                  <p><b>Handoff summary: CRW-25</b></p>
+                  <ol>
+                    <li>CRW-25 “Submit a swap request from the trip board” is in Development in sprint SWP-2026.q4.4.</li>
+                    <li>It belongs to the Swap Squad and sits under Epic CRW-3.</li>
+                    <li>It is blocked by CRW-22, the eligibility engine, which is in eQE Testing.</li>
+                    <li>The blocking Impediment was resolved on 18 Nov, so the team can resume.</li>
+                    <li>It is estimated at 5 story points with priority High.</li>
+                    <li>The team expects to finish it by 25 Nov.</li>
+                  </ol>
+                  <p><b>Recommendation:</b> remove the flag from CRW-25 and move it to Ready for eQE.</p>
+                </div>
+              </div>
+              <div class="sort-game" data-id="m7-claims" data-miles="150">
+                <div class="sort-card" data-answer="Supported by Jira"><p><b>Claim 1.</b> In Development, in sprint SWP-2026.q4.4.</p><div class="choices"><button type="button">Supported by Jira</button><button type="button">Contradicted by Jira</button><button type="button">Not in Jira</button></div><div class="why">Status Development, sprint SWP-2026.q4.4: both on CRW-25.</div></div>
+                <div class="sort-card" data-answer="Supported by Jira"><p><b>Claim 2.</b> Swap Squad, under Epic CRW-3.</p><div class="choices"><button type="button">Supported by Jira</button><button type="button">Contradicted by Jira</button><button type="button">Not in Jira</button></div><div class="why">Team Swap Squad; the breadcrumb and Parent field show CRW-3.</div></div>
+                <div class="sort-card" data-answer="Contradicted by Jira"><p><b>Claim 3.</b> Blocked by CRW-22, the eligibility engine.</p><div class="choices"><button type="button">Supported by Jira</button><button type="button">Contradicted by Jira</button><button type="button">Not in Jira</button></div><div class="why">CRW-25 <em>is blocked by</em> <b>CRW-46</b>, the vendor credentials Impediment. CRW-22 is real and in eQE Testing, but it blocks <b>CRW-58</b>. Incomplete context: right kind of fact, wrong item.</div></div>
+                <div class="sort-card" data-answer="Contradicted by Jira"><p><b>Claim 4.</b> The Impediment was resolved on 18 Nov.</p><div class="choices"><button type="button">Supported by Jira</button><button type="button">Contradicted by Jira</button><button type="button">Not in Jira</button></div><div class="why">CRW-46 is still in Development, flagged, label <code>escalated</code>. 18 Nov is when it was <em>escalated</em> to Vendor Management. A real date on the wrong event.</div></div>
+                <div class="sort-card" data-answer="Supported by Jira"><p><b>Claim 5.</b> 5 story points, priority High.</p><div class="choices"><button type="button">Supported by Jira</button><button type="button">Contradicted by Jira</button><button type="button">Not in Jira</button></div><div class="why">Both fields on CRW-25 say so.</div></div>
+                <div class="sort-card" data-answer="Not in Jira"><p><b>Claim 6.</b> The team expects to finish it by 25 Nov.</p><div class="choices"><button type="button">Supported by Jira</button><button type="button">Contradicted by Jira</button><button type="button">Not in Jira</button></div><div class="why">No finish date is recorded. 25 Nov is when CRW-46 says the <em>credentials</em> are needed. Plausible invention: ask the team, don't forward it.</div></div>
+                <div class="game-score" aria-live="polite"></div>
+                <button class="btn btn-sm reset" type="button" style="color:var(--blue-600);margin-top:6px">Reset the claims</button>
+              </div>
+              <p><b>And the recommendation?</b> It rests on claims 3 and 4, which are both false. CRW-25 is still blocked, so the flag stays. (And CRW is read-only for you anyway.)</p>
+
+              <div class="tool" id="ar">
+                <div class="tool-head"><b>Agent request builder</b><span class="score" id="ar-score" aria-live="polite">0 / 7</span></div>
+                <div class="tool-body">
+                  <div>
+                    <label class="f" for="ar-name">Working name for the agent</label><input type="text" id="ar-name" autocomplete="off" placeholder="e.g. Sprint handoff drafter">
+                    <label class="f" for="ar-task">Task: what it does, and what it must not do</label><textarea id="ar-task"></textarea>
+                    <label class="f" for="ar-who">Who uses it, when and how often</label><input type="text" id="ar-who" autocomplete="off" placeholder="e.g. Swap Squad Scrum Master, every Friday">
+                    <label class="f" for="ar-src">Sources it needs to read</label><textarea id="ar-src" placeholder="Spaces, boards, filters, pages"></textarea>
+                    <label class="f" for="ar-act">Permitted actions</label><select id="ar-act"><option value="">Choose…</option><option>Read only</option><option>Suggest edits for a person to review</option><option>Make edits (needs strong justification)</option></select>
+                    <label class="f" for="ar-out">Expected outcome and output format</label><textarea id="ar-out"></textarea>
+                    <label class="f" for="ar-ver">How a person verifies each output</label><textarea id="ar-ver"></textarea>
+                  </div>
+                  <div>
+                    <ul class="checks" id="ar-checks" aria-live="polite"></ul>
+                    <p style="font-weight:600;font-size:.88rem;color:var(--navy-800);margin:10px 0 3px">Request preview (for the designated owner)</p>
+                    <div class="preview" id="ar-preview"></div>
+                  </div>
+                </div>
+                <div class="tool-actions">
+                  <button class="btn btn-sm" type="button" id="ar-eg">Load an example</button>
+                  <button class="btn btn-sm btn-blue" type="button" id="ar-copy">Copy request</button>
+                  <button class="btn btn-sm" type="button" id="ar-save">Save to my learner output</button>
+                </div>
+              </div></li>
+          </ol>
+
+          <pre data-jql data-label="Check your work: what really blocks CRW-25?">issue in linkedIssues(CRW-25, "is blocked by")</pre>
+          <pre data-jql data-label="Check your work: what CRW-22 blocks">issue in linkedIssues(CRW-22, "blocks")</pre>
+
+          <details class="reveal"><summary>Debrief: what a strong answer looks like</summary><div>
+            <p><b>Tool choices:</b> A → approved agent (repeated, defined checklist, if its profile covers it). B → Rovo Chat (one-off exploration, scoped, with links). C → Jira search, not AI (exact list; returns <code>CRW-29</code>).</p>
+            <p><b>Claims:</b> 1, 2 and 5 supported. 3 and 4 contradicted. 6 not in Jira.</p>
+            <p><b>Corrected claim (example):</b> “CRW-25 is blocked by Impediment CRW-46 (rules vendor sandbox credentials not issued), which is still open: flagged, escalated to Vendor Management on 18 Nov, credentials needed by 25 Nov. Source: CRW-25 Linked work items; CRW-46.” The recommendation is rejected: the flag stays until CRW-46 is resolved.</p>
+            <p><b>Agent request (example):</b> “Sprint handoff drafter. Every Friday, drafts the Swap Squad's sprint handoff from board 60: blocked items with blocker keys and current statuses, items in eQE Testing and PO Review, and anything in the sprint with no Team. Must not change any work item or guess dates. Reads the CRW space, boards 60 and 61. Read only. Output: a five-section note with a link for every key. Verification: the Scrum Master opens every blocked item and runs the blocked-items filter before sending.”</p>
+          </div></details>
+
+          <div class="evidence" data-evidence="m7">
+            <h4>Learner output · Module 7</h4>
+            <p class="hint">A checked response, a reasoned tool choice and an agent request describing the task, sources and expected outcome.</p>
+            <label for="m7-choice">Tool choice for the three requests, with your reasons</label><textarea id="m7-choice" data-field="choice"></textarea>
+            <label for="m7-agent">What the agent (or Improve action) said about your Story, and what you accepted or declined</label><textarea id="m7-agent" data-field="agent"></textarea>
+            <label for="m7-claim">The unsupported claim, your correction, and the source key</label><textarea id="m7-claim" data-field="correction"></textarea>
+            <label for="m7-req">Your agent request</label><textarea id="m7-req" data-field="request"></textarea>
+            <label for="m7-mode">How did you do this lab?</label><select id="m7-mode" data-field="mode" style="width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--ice-50)"><option value="">Choose…</option><option>Practiced with the approved agent</option><option>Practiced with Improve / Summarize actions (no agent access)</option><option>Observed in an instructor walkthrough (access gap)</option></select>
+          </div>
+        </div>
+        <div class="mission-foot"><span class="miles-tag">+450 mi</span><button class="complete-btn" type="button">Mark lab complete</button></div>
+      </article>
+
+      <section class="quiz" id="check" data-id="m7" data-pass="75" data-miles="200" style="padding:24px">
+        <h2 style="margin-top:0">Checkpoint</h2>
+        <div class="q"><p class="prompt">1. When is an approved agent a better choice than Rovo Chat?</p><div class="opts">
+          <button class="opt" type="button" data-right>For a repeated task its profile says it does, where consistency matters.</button>
+          <button class="opt" type="button">For any question, because agents are smarter.</button>
+          <button class="opt" type="button">For one-off exploration across many records.</button>
+          <button class="opt" type="button">For exact lists and counts.</button></div>
+          <div class="why">Agents are specialists with fixed instructions. Exploration suits Chat; exact lists suit JQL.</div></div>
+        <div class="q"><p class="prompt">2. Before using an agent for the first time, what do you check in its profile?</p><div class="opts">
+          <button class="opt" type="button" data-right>Its purpose, its knowledge sources, its permitted actions and its owner.</button>
+          <button class="opt" type="button">Its avatar and how many people use it.</button>
+          <button class="opt" type="button">Only its name.</button>
+          <button class="opt" type="button">Nothing: approved means always right.</button></div>
+          <div class="why">Approved means reviewed and owned, not infallible. The profile tells you whether your task and data fit it, and who to tell when it's wrong.</div></div>
+        <div class="q"><p class="prompt">3. An agent says “CRW-25 is blocked by CRW-22”. Jira shows it is blocked by CRW-46. What kind of error is this?</p><div class="opts">
+          <button class="opt" type="button" data-right>Incomplete context: a real dependency (CRW-22 blocks CRW-58) attached to the wrong item.</button>
+          <button class="opt" type="button">A permissions error.</button>
+          <button class="opt" type="button">Correct: both statements can be true.</button>
+          <button class="opt" type="button">A typo you can ignore.</button></div>
+          <div class="why">Open the links: CRW-25 is blocked by CRW-46 only. Correct it with the source key before anyone acts on it.</div></div>
+        <div class="q"><p class="prompt">4. An agent proposes setting Story Points to 1 on every item in a sprint. What do you do?</p><div class="opts">
+          <button class="opt" type="button" data-right>Review each proposed change, decline anything you can't justify, and never accept changes to CRW.</button>
+          <button class="opt" type="button">Accept: the agent is approved.</button>
+          <button class="opt" type="button">Accept, then check later.</button>
+          <button class="opt" type="button">Accept only the changes on Bugs.</button></div>
+          <div class="why">Estimates belong to the team. A proposed edit is a proposal; a person reviews it before it runs.</div></div>
+        <div class="q"><p class="prompt">5. You find a repeated task no approved agent covers. What's the right next step?</p><div class="opts">
+          <button class="opt" type="button" data-right>Submit a request to the designated owner with the task, sources, permitted actions and expected outcome.</button>
+          <button class="opt" type="button">Build the agent yourself in Rovo Studio.</button>
+          <button class="opt" type="button">Use any agent that seems close.</button>
+          <button class="opt" type="button">Write an automation rule that calls an agent.</button></div>
+          <div class="why">Creator access is restricted. A clear request lets the owner decide, build and govern it.</div></div>
+        <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
+      </section>
+
+      <nav class="module-nav" aria-label="Module navigation">
+        <a class="prev" href="m6.html"><small>Previous</small><b>M6 · Use Rovo Search and Chat</b></a>
+        <a class="next" href="m8.html"><small>Next</small><b>M8 · Complete the Jira and Rovo handoff</b></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js?v=1"></script>
+<script src="assets/js/site.js?v=1"></script>
+<script src="assets/js/widgets.js?v=1"></script>
+<script>
+(function () {
+  "use strict";
+  var CA = window.CA, CAW = window.CAW, esc = CA.esc;
+  var $ = function (id) { return document.getElementById(id); };
+  var ids = ["ar-name", "ar-task", "ar-who", "ar-src", "ar-act", "ar-out", "ar-ver"];
+  var saved = CA.store.get("m7-request", null);
+  if (saved) ids.forEach(function (id) { if (saved[id] != null) $(id).value = saved[id]; });
+  function v(id) { return $(id).value.trim(); }
+  function text() {
+    return "Agent request: " + (v("ar-name") || "(name)") + "\n\n" +
+      "Task\n" + v("ar-task") + "\n\nUsers and frequency\n" + v("ar-who") + "\n\nSources\n" + v("ar-src") +
+      "\n\nPermitted actions\n" + v("ar-act") + "\n\nExpected outcome\n" + v("ar-out") + "\n\nVerification\n" + v("ar-ver") +
+      "\n\nRequested by: (your name), seat " + (CA.seat() || "NN") + ". Routed to the designated agent owner.";
+  }
+  function update() {
+    var s = {}; ids.forEach(function (id) { s[id] = $(id).value; }); CA.store.set("m7-request", s);
+    var c = [
+      [v("ar-name").length > 3, "A working name"],
+      [v("ar-task").split(/\s+/).length >= 10 && /\b(not|never|must not|mustn't|don't|do not|without)\b/i.test(v("ar-task")), "Task, including what it must not do"],
+      [v("ar-who").split(/\s+/).length >= 3, "Who uses it, and how often"],
+      [/\b(CRW|space|board|filter|page|project|\d{2})\b/i.test(v("ar-src")), "Named sources (space, board, filter or page)"],
+      [!!v("ar-act"), "Permitted actions"],
+      [v("ar-out").split(/\s+/).length >= 6, "Expected outcome and format"],
+      [v("ar-ver").split(/\s+/).length >= 6, "How a person verifies each output"]
+    ];
+    var n = c.filter(function (x) { return x[0]; }).length;
+    $("ar-checks").innerHTML = c.map(function (x) { return '<li class="' + (x[0] ? "ok" : "no") + '">' + x[1] + "</li>"; }).join("");
+    $("ar-score").textContent = n + " / " + c.length;
+    $("ar-preview").textContent = text();
+    if (v("ar-act").indexOf("Make edits") === 0) $("ar-preview").textContent += "\n\nNote: edit rights need a strong justification and a review step.";
+    if (n === c.length) CA.awardOnce("game:m7-request", 100, "Agent request drafted");
+  }
+  ids.forEach(function (id) { $(id).addEventListener("input", update); $(id).addEventListener("change", update); });
+  $("ar-eg").addEventListener("click", function () {
+    $("ar-name").value = "Sprint handoff drafter";
+    $("ar-task").value = "Drafts the Swap Squad's end-of-week sprint handoff: blocked items with blocker keys and current statuses, items in eQE Testing and PO Review, and anything in the sprint with no Team. It must not change any work item and must not guess dates or causes.";
+    $("ar-who").value = "Swap Squad Scrum Master, every Friday afternoon";
+    $("ar-src").value = "CRW space; boards 60 (SWP - Sprint Execution) and 61 (SWP - Backlog Readiness); the team's blocked-items filter";
+    $("ar-act").value = "Read only";
+    $("ar-out").value = "A five-section note with a link for every key, ready to paste into the team channel. Saves about 30 minutes a week of copying.";
+    $("ar-ver").value = "The Scrum Master opens every blocked item and runs the blocked-items filter before sending; anything unconfirmed is marked as such.";
+    update(); CA.toast("Example loaded. Make it yours before saving.");
+  });
+  $("ar-copy").addEventListener("click", function (e) { CAW.copy(text(), e.target); });
+  $("ar-save").addEventListener("click", function () { CAW.setEvidence("m7", "request", text()); CA.toast("Agent request saved to your learner output ✓"); });
+  update();
+})();
+</script>
+</body>
+</html>

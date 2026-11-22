@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M2 · Choose work types and understand ownership · Crew Academy 101</title>
+<meta name="description" content="Module 2 of Getting to Know Jira and Rovo: classify work consistently, read the Initiative, Epic, Story hierarchy and identify the owning team and escalation path.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="icon" href="assets/img/favicon.svg">
+<style>
+  .tree { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 18px; margin: 16px 0 24px; align-items: start; }
+  @media (max-width: 820px) { .tree { grid-template-columns: minmax(0,1fr); } }
+  .tree-col { display: grid; gap: 8px; }
+  .node { display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; width: 100%; background: var(--white); border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 12px; cursor: pointer; color: var(--ink); }
+  .node:focus-visible { outline: 3px solid var(--beacon); outline-offset: 2px; }
+  .node[aria-pressed="true"] { border-color: var(--blue-500); background: var(--sky-100); }
+  .node .lv { font: 700 .7rem var(--font-mono); padding: 2px 7px; border-radius: 5px; background: var(--navy-900); color: var(--beacon); white-space: nowrap; }
+  .node code { font-weight: 600; }
+  .node .ty { font-family: var(--font-display); font-weight: 600; color: var(--blue-600); min-width: 84px; }
+  .node .sm { font-size: .92rem; color: var(--ink-2); overflow-wrap: anywhere; }
+  .n2 { margin-left: 0; border-left: 6px solid var(--navy-900); }
+  .n1 { margin-left: 22px; border-left: 6px solid var(--blue-600); width: calc(100% - 22px); }
+  .n0 { margin-left: 44px; border-left: 6px solid var(--sky-400); width: calc(100% - 44px); }
+  .nm1 { margin-left: 66px; border-left: 6px dashed var(--sky-300); width: calc(100% - 66px); }
+  .side { margin-left: 44px; width: calc(100% - 44px); border-left: 6px solid var(--alert); }
+  .side.imp { border-left-color: var(--go); }
+  @media (max-width: 520px) { .n1 { margin-left: 8px; width: calc(100% - 8px); } .n0, .side { margin-left: 16px; width: calc(100% - 16px); } .nm1 { margin-left: 24px; width: calc(100% - 24px); } .node { flex-wrap: wrap; } }
+  .link-note { margin-left: 52px; font-size: .82rem; color: var(--alert); font-weight: 600; }
+  @media (max-width: 520px) { .link-note { margin-left: 18px; } }
+  .tree-panel { background: var(--white); border: 1px solid var(--line); border-left: 5px solid var(--blue-500); border-radius: 10px; padding: 14px 18px; position: sticky; top: 84px; }
+  .tree-panel h3 { margin-bottom: 4px; }
+  .tree-panel dl { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 12px; font-size: .93rem; margin: 10px 0; }
+  .tree-panel dt { font-weight: 700; color: var(--navy-800); }
+  .tree-panel dd { margin: 0; }
+  .types { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 14px 0 22px; }
+  @media (max-width: 900px) { .types { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 520px) { .types { grid-template-columns: minmax(0,1fr); } }
+  .type-card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; border-top: 5px solid var(--sky-400); }
+  .type-card h3 { font-size: 1.25rem; margin-bottom: 4px; }
+  .type-card p { font-size: .93rem; margin: 0 0 6px; color: var(--ink-2); }
+  .type-card .eg { font-size: .85rem; color: var(--ink-3); margin: 0; }
+  .type-card.t-bug { border-top-color: var(--alert); }
+  .type-card.t-spike { border-top-color: #8a5cf6; }
+  .type-card.t-risk { border-top-color: var(--beacon); }
+  .type-card.t-imp { border-top-color: #c2410c; }
+  .type-card.t-improve { border-top-color: var(--go); }
+  .type-card.t-task { border-top-color: var(--ink-3); }
+  .vs-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 12px 0 20px; }
+  @media (max-width: 820px) { .vs-grid { grid-template-columns: minmax(0,1fr); } }
+  .vs-grid > div { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .vs-grid h4 { margin-bottom: 6px; }
+  .vs-grid p { margin: 0 0 6px; font-size: .94rem; }
+  .sort-card .choices { gap: 5px; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="hero compact module-hero">
+  <div class="clouds" aria-hidden="true"><div class="cloud" style="top:24%;width:220px;height:48px;animation-duration:85s"></div></div>
+  <div class="wrap">
+    <div class="eyebrow">Module 2 of 8 · Session 1 · Find and structure the work</div>
+    <h1>Choose work types and understand ownership</h1>
+    <p class="lede">Pick the right kind of record before you create it, and know which parent and which team it belongs to.</p>
+    <div class="meta-row"><span class="chip">40 min</span><span class="chip">20 min practice</span><span class="chip gold">Lab: Choose the record before creating it</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap layout">
+    <aside class="toc" aria-label="On this page">
+      <h4>On this page</h4>
+      <ol>
+        <li><a href="#objective">Objective</a></li>
+        <li><a href="#l1">The hierarchy</a></li>
+        <li><a href="#l2">Nine work types, one purpose each</a></li>
+        <li><a href="#l3">Ownership and escalation</a></li>
+        <li><a href="#l4">A standard work item</a></li>
+        <li><a href="#demo">Instructor demo</a></li>
+        <li><a href="#m2-lab">Lab: Choose the record</a></li>
+        <li><a href="#check">Checkpoint</a></li>
+      </ol>
+    </aside>
+
+    <div>
+      <div class="objective-banner" id="objective">
+        <div class="eyebrow">Objective</div>
+        <p>Classify work consistently and identify where a contribution sits in your organization's hierarchy.</p>
+      </div>
+      <ul class="topics" aria-label="Topics"><li>Initiative, Epic, Story, Sub-task</li><li>Task</li><li>Bug</li><li>Spike</li><li>Risk</li><li>Impediment</li><li>Improvement</li><li>Team and Assignee</li><li>Work item links</li><li>Role-based Initiatives</li><li>Golden Template orientation</li></ul>
+
+      <article class="lesson" id="l1">
+        <h2><span class="lesson-code">M2.1</span> The hierarchy: from business goal to checklist step</h2>
+        <p>Work in Jira nests, like a set of boxes. The <b>work type</b> of an item (Initiative, Epic, Story and so on) decides which level it sits on. Each item points to its <b>parent</b> one level up. On the training site the levels are:</p>
+        <div class="flow" aria-label="Hierarchy levels">
+          <span class="st done">Initiative · level 2</span><span class="arr">→</span>
+          <span class="st prog">Epic · level 1</span><span class="arr">→</span>
+          <span class="st todo">Story, Task, Bug, Spike, Risk, Impediment, Improvement · level 0</span><span class="arr">→</span>
+          <span class="st todo">Sub-task · level −1</span>
+        </div>
+        <p>Click any record in the tree to see what it is and why it has that work type. These are the real records your instructor opens in the demo.</p>
+
+        <div class="tree">
+          <div class="tree-col" role="group" aria-label="CRW hierarchy example">
+            <button type="button" class="node n2" data-n="CRW-1" aria-pressed="true"><span class="lv">L2</span><span class="ty">Initiative</span><span class="sm"><code>CRW-1</code> Crew Self-Service 2027</span></button>
+            <button type="button" class="node n1" data-n="CRW-3" aria-pressed="false"><span class="lv">L1</span><span class="ty">Epic</span><span class="sm"><code>CRW-3</code> Shift Swap Self-Service</span></button>
+            <button type="button" class="node n0" data-n="CRW-25" aria-pressed="false"><span class="lv">L0</span><span class="ty">Story</span><span class="sm"><code>CRW-25</code> Submit a swap request from the trip board 🚩</span></button>
+            <div class="link-note">▲ is blocked by</div>
+            <button type="button" class="node side" data-n="CRW-46" aria-pressed="false"><span class="lv">L0</span><span class="ty">Impediment</span><span class="sm"><code>CRW-46</code> Rules vendor sandbox credentials not issued 🚩</span></button>
+            <button type="button" class="node side imp" data-n="CRW-45" aria-pressed="false"><span class="lv">L0</span><span class="ty">Improvement</span><span class="sm"><code>CRW-45</code> Add an eQE pairing slot to sprint planning</span></button>
+            <button type="button" class="node nm1" data-n="SUB" aria-pressed="false"><span class="lv">L−1</span><span class="ty">Sub-task</span><span class="sm">A step inside one Story (optional)</span></button>
+          </div>
+          <div class="tree-panel" id="tree-panel" aria-live="polite"></div>
+        </div>
+
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/browse/CRW-1</span></div>
+          <img src="assets/img/crw-1-initiative.jpg" alt="Initiative CRW-1 Crew Self-Service 2027 with its child epics listed with portfolio stages, Portfolio Size XL, a Lean Canvas link and a PPM reference" loading="lazy"></div>
+          <figcaption>Initiative <code>CRW-1</code> lists its child Epics and their stages. Initiatives and Epics carry portfolio fields (Expected Business Impact, Portfolio Size, Lean Canvas, PPM Reference) that Stories don't have.</figcaption>
+        </figure>
+
+        <p>Walk the tree with a filter. The first query lists the Stories directly under the Epic. The second uses a Premium function that walks the whole tree under the Initiative and keeps the Epics: it returns 6 (<code>CRW-3</code>, <code>CRW-4</code>, <code>CRW-5</code>, <code>CRW-6</code>, <code>CRW-9</code>, <code>CRW-11</code>).</p>
+        <pre data-jql data-label="Direct children of the Epic">parent = CRW-3 ORDER BY status ASC</pre>
+        <pre data-jql data-label="Every Epic under the Initiative (6)">issue in portfolioChildIssuesOf("CRW-1") AND issuetype = Epic</pre>
+
+        <div class="callout standard"><strong>Who creates Initiatives?</strong><p>In the Crew example template, <b>Initiatives are created by designated portfolio roles</b>, not by delivery team members. If you think something deserves an Initiative, raise it with your Product Owner. Most people work at Epic level and below. Your organization confirms who holds the role.</p></div>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/jira/settings/issues/issue-hierarchy</span></div>
+          <img src="assets/img/hierarchy-settings.jpg" alt="Jira settings page for the work type hierarchy showing Initiative above Epic, Epic above Story, and Subtask below Story" loading="lazy"></div>
+          <figcaption>Administrators set the levels once for the whole site (Settings → Work items → Work type hierarchy). You never change this; it is why every space on the site nests the same way.</figcaption>
+        </figure>
+      </article>
+
+      <article class="lesson" id="l2">
+        <h2><span class="lesson-code">M2.2</span> Nine work types, one purpose each</h2>
+        <p>Choosing the work type is choosing what kind of conversation the record starts. Reports, boards and filters all rely on it: a broken thing logged as a Task disappears from every Bug count. Read the purpose, not the name.</p>
+        <div class="types">
+          <div class="type-card"><h3>Initiative</h3><p>A business outcome that spans many Epics, often several teams, over months.</p><p class="eg">CRW-1 Crew Self-Service 2027</p></div>
+          <div class="type-card"><h3>Epic</h3><p>A large body of work for one capability, delivered over several sprints.</p><p class="eg">CRW-3 Shift Swap Self-Service</p></div>
+          <div class="type-card"><h3>Story</h3><p>Something a user can notice and value. Written from the user's side: “As a…, I can…, so that…”.</p><p class="eg">CRW-25 Submit a swap request from the trip board</p></div>
+          <div class="type-card t-task"><h3>Task</h3><p>Necessary work that a user doesn't see directly: setup, configuration, a chore.</p><p class="eg">Example: rotate a test certificate</p></div>
+          <div class="type-card t-bug"><h3>Bug</h3><p>Something that behaves differently from what was expected. Needs steps, expected and actual result.</p><p class="eg">CRW-21 Swap list shows cancelled swaps</p></div>
+          <div class="type-card t-spike"><h3>Spike</h3><p>Time-boxed research when the team doesn't know enough to estimate or decide. Ends in an answer, not a feature.</p><p class="eg">CRW-44 rules vendor API latency under peak load (2 days)</p></div>
+          <div class="type-card t-risk"><h3>Risk</h3><p>Something that <em>might</em> happen and hurt delivery. Gets an owner and a treatment: Resolved, Owned, Accepted or Mitigated (ROAM).</p><p class="eg">CRW-69 Rules vendor API rate limits during holiday peak</p></div>
+          <div class="type-card t-imp"><h3>Impediment</h3><p>Something blocking the team <em>now</em> that the team can't remove itself. Escalated to someone who can.</p><p class="eg">CRW-46 Rules vendor sandbox credentials not issued</p></div>
+          <div class="type-card t-improve"><h3>Improvement</h3><p>A change to how the team works, usually agreed in a retrospective, with an owner and a review date.</p><p class="eg">CRW-45 Add an eQE pairing slot to sprint planning</p></div>
+        </div>
+        <p>Below level 0 there is also the <b>Sub-task</b>: a step inside one Story, Task or Bug, for teams that like a checklist on the board. It can't exist without its parent.</p>
+
+        <h3>Three that people mix up</h3>
+        <div class="vs-grid">
+          <div><h4>Spike</h4><p><b>We don't know.</b> The team can find out itself, in a fixed time box.</p><p class="muted">“Will the vendor API stay fast at peak?” → CRW-44, 2 days.</p></div>
+          <div><h4>Risk</h4><p><b>It might happen.</b> Nothing is blocked yet; someone owns watching it.</p><p class="muted">“The vendor might rate-limit us in the holidays.” → CRW-69, Owned.</p></div>
+          <div><h4>Impediment</h4><p><b>It's happening and we're stuck.</b> Only someone outside the team can fix it, so it is escalated.</p><p class="muted">“The vendor hasn't issued credentials.” → CRW-46, escalated.</p></div>
+        </div>
+        <div class="callout tip"><strong>The one-question test</strong><p>Ask “<b>Who can remove this?</b>” If the team can, by learning something, it is a <b>Spike</b>. If nobody needs to act yet, it is a <b>Risk</b>. If someone outside the team must act now, it is an <b>Impediment</b>.</p></div>
+      </article>
+
+      <article class="lesson" id="l3">
+        <h2><span class="lesson-code">M2.3</span> Ownership and escalation</h2>
+        <p>Three fields answer “whose is this?”. They are different on purpose.</p>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th scope="col">Field</th><th scope="col">Answers</th><th scope="col">On CRW-25</th><th scope="col">Why it matters</th></tr></thead>
+          <tbody>
+            <tr><td><b>Team</b></td><td>Which team owns the work?</td><td>Swap Squad</td><td>The team boards and reports select items by Team. No Team, no board (that's CRW-29's problem).</td></tr>
+            <tr><td><b>Assignee</b></td><td>Who is doing it right now?</td><td>The instructor's account</td><td>One person, changes as work moves. Empty is fine until someone starts.</td></tr>
+            <tr><td><b>Reporter</b></td><td>Who raised it?</td><td>Set automatically</td><td>The person to ask when the description is unclear.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Epics have owners too: <code>CRW-3</code> Shift Swap Self-Service belongs to the Swap Squad and <code>CRW-4</code> Swap Notifications to the Alerts Squad. A new Story usually takes the team of its Epic.</p>
+
+        <h3>Links: how work points sideways</h3>
+        <ul>
+          <li><b>blocks / is blocked by</b>: one item can't finish until another does. <code>CRW-46</code> blocks <code>CRW-25</code>.</li>
+          <li><b>relates to</b>: useful context, no waiting. <code>CRW-29</code> relates to service request <code>KAN-4</code>.</li>
+          <li><b>duplicates / is duplicated by</b>: the same request logged twice. Keep one, link the other, then close it.</li>
+        </ul>
+
+        <h3>The escalation path, step by step</h3>
+        <ol>
+          <li>The team hits something it can't remove (no vendor credentials, so no testing).</li>
+          <li>Someone records an <b>Impediment</b> (<code>CRW-46</code>), sets priority, and <b>links</b> it: <em>blocks</em> <code>CRW-25</code>.</li>
+          <li>Both items are <b>flagged</b> so they appear in the Blocked lane on the board.</li>
+          <li>The Scrum Master escalates to the people who can act (here Vendor Management, on 18 Nov), records that in the description with the date it's needed (25 Nov), and adds the label <code>escalated</code>.</li>
+          <li>Stand-up checks the Blocked lane every day until the Impediment is resolved and the flags come off.</li>
+        </ol>
+      </article>
+
+      <article class="lesson" id="l4">
+        <h2><span class="lesson-code">M2.4</span> A standard work item: Golden Template orientation</h2>
+        <p>The <b>Golden Template</b> is the standard team setup your organization starts from. Module 4 and the Intermediate course go deeper; here is the part you need on day one: which fields a standard Story carries, and <b>when</b> each one must be filled. The training site uses the Crew example template (your organization confirms it matches the approved Golden Template).</p>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th scope="col">Field</th><th scope="col">When</th><th scope="col">Who usually sets it</th><th scope="col">CRW-25 has</th></tr></thead>
+          <tbody>
+            <tr><td><b>Work type</b></td><td>At create</td><td>Whoever creates it</td><td>Story</td></tr>
+            <tr><td><b>Summary</b></td><td>At create</td><td>Creator</td><td>Submit a swap request from the trip board</td></tr>
+            <tr><td><b>Description</b> (user need, outcome)</td><td>At create, sharpened in refinement</td><td>Creator, then Product Owner</td><td>Yes</td></tr>
+            <tr><td><b>Acceptance criteria</b></td><td>Before Team Refinement ends</td><td>Product Owner with the team</td><td>Yes</td></tr>
+            <tr><td><b>Parent</b></td><td>At create</td><td>Creator</td><td>CRW-3</td></tr>
+            <tr><td><b>Team</b></td><td>At create</td><td>Creator</td><td>Swap Squad</td></tr>
+            <tr><td><b>Priority</b></td><td>At create, adjusted by the PO</td><td>Product Owner</td><td>High</td></tr>
+            <tr><td><b>Story Points</b> (estimate)</td><td>Before Ready</td><td>The team, in refinement</td><td>5</td></tr>
+            <tr><td><b>Sprint</b></td><td>At sprint planning</td><td>The team</td><td>SWP-2026.q4.4</td></tr>
+            <tr><td><b>Assignee</b></td><td>When work starts</td><td>The person picking it up</td><td>Set</td></tr>
+            <tr><td><b>Fix versions, components, labels</b></td><td>When they apply</td><td>Team or PO</td><td>Fix version set</td></tr>
+          </tbody>
+        </table></div>
+        <p>The <a href="reference.html#fields">required-field checklist</a> in the reference sheets has the same table in printable form.</p>
+      </article>
+
+      <div class="callout demo" id="demo"><strong>Instructor demo · 10 min</strong>
+        <ol>
+          <li>Open <a data-jira="/browse/CRW-1">CRW-1 ↗</a>. Show the child Epics, their portfolio stages and the portfolio fields. Say who creates Initiatives.</li>
+          <li>Click into <code>CRW-3</code> Shift Swap Self-Service: Team Swap Squad, its child Stories. Click into <code>CRW-25</code>.</li>
+          <li>On <code>CRW-25</code>: the flag, then Linked work items → <code>CRW-46</code>.</li>
+          <li>On <a data-jira="/browse/CRW-46">CRW-46 ↗</a>: work type Impediment, priority Highest, label <code>escalated</code>, the description recording the escalation to Vendor Management on 18 Nov and the 25 Nov need-by date.</li>
+          <li>Contrast with Risk <a data-jira="/browse/CRW-69">CRW-69 ↗</a> (Owned) and Spike <a data-jira="/browse/CRW-44">CRW-44 ↗</a> (2-day time box). Ask: “Who can remove each one?”</li>
+          <li>Open Improvement <a data-jira="/browse/CRW-45">CRW-45 ↗</a>: label <code>retro-swp-q4.3</code>, owner the Scrum Master, review at the q4.5 retrospective.</li>
+          <li>In a CRP seat, open <b>+ Create</b> and show the work type list. Cancel without creating.</li>
+        </ol>
+      </div>
+
+      <article class="mission" id="m2-lab" data-miles="350">
+        <div class="mission-head">
+          <div><span class="mcode">LAB M2 · 20 MIN · CRW READ-ONLY · SEAT {SEAT}</span><h3>Choose the record before creating it</h3></div>
+          <span class="turb" title="Difficulty"><i class="on"></i><i class="on"></i><i></i><i></i> Turbulence</span>
+        </div>
+        <div class="mission-body">
+          <div class="brief"><b>Brief</b> Before anyone creates a record, someone has to decide what kind of record it is and where it belongs. Sort eight real-world requests, choose the parent and team for two new Stories, then explain one Spike and one Impediment. You only read Jira in this lab: <b>CRW is read-only</b>, and in your seat you look but don't change anything yet.</div>
+
+          <ol class="steps">
+            <li><b>Sort the eight scenario cards.</b> For each card, pick the work type. Read the explanation after each answer, then move on. Six or more right earns bonus miles; your score is saved to the learner output automatically.
+              <div class="sort-game" data-id="m2-sort" data-miles="150" id="sort8">
+                <div class="sort-card" data-answer="Story"><p><b>1.</b> Crew members want to see why a swap request was rejected, so they can fix it without calling scheduling.</p><div class="choices"><button type="button">Initiative</button><button type="button">Epic</button><button type="button">Story</button><button type="button">Task</button><button type="button">Bug</button><button type="button">Spike</button><button type="button">Risk</button><button type="button">Impediment</button><button type="button">Improvement</button></div><div class="why"><b>Story.</b> A user (the crew member) notices and values it. It reads naturally as “As a crew member, I can see why…, so that…”.</div></div>
+                <div class="sort-card" data-answer="Task"><p><b>2.</b> Rotate the expiring certificate on the swap API test server before it lapses.</p><div class="choices"><button type="button">Initiative</button><button type="button">Epic</button><button type="button">Story</button><button type="button">Task</button><button type="button">Bug</button><button type="button">Spike</button><button type="button">Risk</button><button type="button">Impediment</button><button type="button">Improvement</button></div><div class="why"><b>Task.</b> Necessary, but no user sees it. Nothing is broken yet, so it's not a Bug.</div></div>
+                <div class="sort-card" data-answer="Bug"><p><b>3.</b> The swap list still shows cancelled swaps. Expected: cancelled swaps are hidden.</p><div class="choices"><button type="button">Initiative</button><button type="button">Epic</button><button type="button">Story</button><button type="button">Task</button><button type="button">Bug</button><button type="button">Spike</button><button type="button">Risk</button><button type="button">Impediment</button><button type="button">Improvement</button></div><div class="why"><b>Bug.</b> Actual behaviour differs from expected. This is exactly <code>CRW-21</code> “Swap list shows cancelled swaps”.</div></div>
+                <div class="sort-card" data-answer="Spike"><p><b>4.</b> Nobody knows whether the rules vendor's API stays fast under holiday peak load. Take two days to measure it before estimating.</p><div class="choices"><button type="button">Initiative</button><button type="button">Epic</button><button type="button">Story</button><button type="button">Task</button><button type="button">Bug</button><button type="button">Spike</button><button type="button">Risk</button><button type="button">Impediment</button><button type="button">Improvement</button></div><div class="why"><b>Spike.</b> The team can find out itself, in a fixed time box, and the result is knowledge. See <code>CRW-44</code> (time box 2 days).</div></div>
+                <div class="sort-card" data-answer="Risk"><p><b>5.</b> The rules vendor might rate-limit our calls during the holiday peak. If that happens, swaps would fail.</p><div class="choices"><button type="button">Initiative</button><button type="button">Epic</button><button type="button">Story</button><button type="button">Task</button><button type="button">Bug</button><button type="button">Spike</button><button type="button">Risk</button><button type="button">Impediment</button><button type="button">Improvement</button></div><div class="why"><b>Risk.</b> It <em>might</em> happen; nothing is blocked yet. It needs an owner and a ROAM treatment: <code>CRW-69</code> is <b>Owned</b>.</div></div>
+                <div class="sort-card" data-answer="Impediment"><p><b>6.</b> The vendor still hasn't issued sandbox credentials. The team can't test the submit flow and needs Vendor Management to chase it.</p><div class="choices"><button type="button">Initiative</button><button type="button">Epic</button><button type="button">Story</button><button type="button">Task</button><button type="button">Bug</button><button type="button">Spike</button><button type="button">Risk</button><button type="button">Impediment</button><button type="button">Improvement</button></div><div class="why"><b>Impediment.</b> Happening now, blocking work, and only someone outside the team can remove it. That's <code>CRW-46</code>, escalated and linked as <em>blocks</em> <code>CRW-25</code>.</div></div>
+                <div class="sort-card" data-answer="Improvement"><p><b>7.</b> In the retrospective, the team agreed to add a pairing slot with quality engineering to every sprint planning.</p><div class="choices"><button type="button">Initiative</button><button type="button">Epic</button><button type="button">Story</button><button type="button">Task</button><button type="button">Bug</button><button type="button">Spike</button><button type="button">Risk</button><button type="button">Impediment</button><button type="button">Improvement</button></div><div class="why"><b>Improvement.</b> A change to how the team works, from a retro, with an owner and a review date. See <code>CRW-45</code>.</div></div>
+                <div class="sort-card" data-answer="Initiative"><p><b>8.</b> Leadership wants 40% fewer scheduler-handled swap requests by Q2 2027. Several Epics and both teams will contribute.</p><div class="choices"><button type="button">Initiative</button><button type="button">Epic</button><button type="button">Story</button><button type="button">Task</button><button type="button">Bug</button><button type="button">Spike</button><button type="button">Risk</button><button type="button">Impediment</button><button type="button">Improvement</button></div><div class="why"><b>Initiative.</b> A business outcome across several Epics and teams. It's <code>CRW-1</code>'s Expected Business Impact. An Epic would be one capability inside it, such as <code>CRW-3</code>. Designated roles create Initiatives.</div></div>
+                <div class="game-score" aria-live="polite"></div>
+                <button class="btn btn-sm reset" type="button" style="color:var(--blue-600);margin-top:6px">Reset the cards</button>
+              </div></li>
+
+            <li><b>Choose the parent and owning team for two new Stories.</b> Then check yourself in Jira: open <a data-jira="/browse/CRW-3">CRW-3 ↗</a> and <a data-jira="/browse/CRW-4">CRW-4 ↗</a> and read each Epic's <b>Team</b> field.
+              <div class="sort-game" data-id="m2-owner" data-miles="100">
+                <div class="sort-card" data-answer="CRW-3 Shift Swap Self-Service"><p><b>Story A · parent.</b> “As a crew member, I can see why my swap request was not accepted, so that I can fix it without calling scheduling.”</p><div class="choices"><button type="button">CRW-3 Shift Swap Self-Service</button><button type="button">CRW-4 Swap Notifications</button><button type="button">CRW-5 Swap Request Status Tracking</button><button type="button">CRW-7 Fatigue Rule Checks in Swaps</button></div><div class="why"><b>CRW-3.</b> Building and submitting a swap request is the self-service capability. CRW-5 is already <b>Monitored</b>: delivered in Crew App 4.1, so new work doesn't go there. CRW-7 is about fatigue rules, and this reason is not about fatigue.</div></div>
+                <div class="sort-card" data-answer="Swap Squad"><p><b>Story A · team.</b> Which team owns it?</p><div class="choices"><button type="button">Swap Squad</button><button type="button">Alerts Squad</button></div><div class="why"><b>Swap Squad</b>, the owner of CRW-3. Set the Team at create, or the Story won't appear on the Swap Squad's boards.</div></div>
+                <div class="sort-card" data-answer="CRW-4 Swap Notifications"><p><b>Story B · parent.</b> “As a crew member, I get an email when my swap is approved, so I don't have to keep checking the app.”</p><div class="choices"><button type="button">CRW-3 Shift Swap Self-Service</button><button type="button">CRW-4 Swap Notifications</button><button type="button">CRW-5 Swap Request Status Tracking</button><button type="button">CRW-6 Scheduler Approval Console</button></div><div class="why"><b>CRW-4.</b> Messages to crew are the notifications capability. CRW-6 is the scheduler's console, not crew messages.</div></div>
+                <div class="sort-card" data-answer="Alerts Squad"><p><b>Story B · team.</b> Which team owns it?</p><div class="choices"><button type="button">Swap Squad</button><button type="button">Alerts Squad</button></div><div class="why"><b>Alerts Squad</b>, the owner of CRW-4. Same space, different team, different boards.</div></div>
+                <div class="game-score" aria-live="polite"></div>
+              </div></li>
+
+            <li><b>Spike or Impediment?</b> Open <a data-jira="/browse/CRW-44">CRW-44 ↗</a> and <a data-jira="/browse/CRW-46">CRW-46 ↗</a>. In the learner output, explain in your own words which one needs a research Spike, which one needs escalation as an Impediment, and the escalation path (who raised it, who it went to, how it shows on the board).</li>
+            <li><b>Look at your own seat.</b> Open <a data-seat-board="/backlog">your Lab {SEAT} backlog ↗</a>. Find the two items that came from the scheduler: <code>L{SEAT} · swap thing broken again??</code> (<span data-seat-key="0"></span>, a Task) and <code>L{SEAT} · Swap button does nothing</code> (<span data-seat-key="1"></span>, a Bug). Is each work type right? Note your view; you'll fix one of them in Module 3.</li>
+          </ol>
+
+          <pre data-jql data-label="Check your work: the two scheduler items in your seat">project = CRP AND labels = lab-{SEAT} AND status = "New Idea" ORDER BY key ASC</pre>
+
+          <details class="reveal"><summary>Debrief: what a strong answer looks like</summary><div>
+            <p><b>Sort:</b> 1 Story · 2 Task · 3 Bug · 4 Spike · 5 Risk · 6 Impediment · 7 Improvement · 8 Initiative.</p>
+            <p><b>Parent and team:</b> Story A → <code>CRW-3</code>, Swap Squad. Story B → <code>CRW-4</code>, Alerts Squad. In your seat, your epic <span data-seat-epic></span> “L{SEAT} · Shift Swap Practice” stands in for <code>CRW-3</code>.</p>
+            <p><b>Spike vs Impediment:</b> <code>CRW-44</code> is a <b>Spike</b>: the team doesn't know the vendor API's peak latency and can measure it itself in 2 days. <code>CRW-46</code> is an <b>Impediment</b>: the team knows exactly what it needs (credentials) but can't get them itself. It is flagged, priority Highest, labelled <code>escalated</code>, escalated to Vendor Management on 18 Nov with a need-by date of 25 Nov, and linked as <em>blocks</em> <code>CRW-25</code>, so it shows in the Blocked lane.</p>
+            <p><b>Your seat:</b> “Swap button does nothing” is correctly a <b>Bug</b> (something behaves differently from expected), even though its description is useless. “swap thing broken again??” is a <b>Task</b>, but nobody can know the right type yet: it doesn't say what happened. That's the point of Module 3: talk to the requester first, then choose the record.</p>
+          </div></details>
+
+          <div class="evidence" data-evidence="m2">
+            <h4>Learner output · Module 2</h4>
+            <p class="hint">A completed work-type sort and a correctly identified parent, team and escalation path.</p>
+            <label for="m2-sort">Work-type sort result</label><input type="text" id="m2-sort" data-field="sort" placeholder="Filled in when you finish the sort, or type it">
+            <label for="m2-parent">Parent and owning team for Story A (crew sees why a swap was not accepted)</label><input type="text" id="m2-parent" data-field="parent" placeholder="Parent CRW-…, Team …">
+            <label for="m2-esc">Which example needs a Spike, which needs an Impediment, and the escalation path</label><textarea id="m2-esc" data-field="escalation"></textarea>
+            <label for="m2-seat">Your seat: are the two scheduler items the right work types?</label><textarea id="m2-seat" data-field="seat"></textarea>
+            <label for="m2-mode">How did you do this lab?</label><select id="m2-mode" data-field="mode" style="width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--ice-50)"><option value="">Choose…</option><option>Practiced in Jira</option><option>Observed in an instructor walkthrough (access gap)</option></select>
+          </div>
+        </div>
+        <div class="mission-foot"><span class="miles-tag">+350 mi</span><button class="complete-btn" type="button">Mark lab complete</button></div>
+      </article>
+
+      <section class="quiz" id="check" data-id="m2" data-pass="75" data-miles="200" style="padding:24px">
+        <h2 style="margin-top:0">Checkpoint</h2>
+        <div class="q"><p class="prompt">1. Which order is right, from the biggest record to the smallest?</p><div class="opts">
+          <button class="opt" type="button" data-right>Initiative → Epic → Story → Sub-task</button>
+          <button class="opt" type="button">Epic → Initiative → Story → Sub-task</button>
+          <button class="opt" type="button">Initiative → Story → Epic → Sub-task</button>
+          <button class="opt" type="button">Story → Epic → Initiative → Sub-task</button></div>
+          <div class="why">CRW-1 (Initiative) → CRW-3 (Epic) → CRW-25 (Story). A Sub-task is a step inside one Story.</div></div>
+        <div class="q"><p class="prompt">2. The team can't start testing because another department hasn't delivered the sandbox credentials. What do you record?</p><div class="opts">
+          <button class="opt" type="button" data-right>An Impediment, flagged, linked as blocking the affected Story, and escalated to the people who can act.</button>
+          <button class="opt" type="button">A Spike, because the team needs to research the credentials.</button>
+          <button class="opt" type="button">A Risk, because it might delay the release.</button>
+          <button class="opt" type="button">A comment on the Story, and wait.</button></div>
+          <div class="why">It's happening now and only someone outside the team can remove it. That is CRW-46, which blocks CRW-25.</div></div>
+        <div class="q"><p class="prompt">3. Which field decides whether a CRW item appears on the Swap Squad's boards?</p><div class="opts">
+          <button class="opt" type="button" data-right>Team</button>
+          <button class="opt" type="button">Assignee</button>
+          <button class="opt" type="button">Reporter</button>
+          <button class="opt" type="button">Priority</button></div>
+          <div class="why">The board filters select by Team. The Assignee can change daily; the Team says who owns the work. CRW-29 has no Team, so neither team's board shows it.</div></div>
+        <div class="q"><p class="prompt">4. Nobody knows whether the vendor's API can handle peak load, so the team can't estimate the Story. What's the right record?</p><div class="opts">
+          <button class="opt" type="button" data-right>A Spike with a short time box, such as CRW-44's two days.</button>
+          <button class="opt" type="button">An Impediment escalated to Vendor Management.</button>
+          <button class="opt" type="button">A Bug against the vendor API.</button>
+          <button class="opt" type="button">An Epic called “API performance”.</button></div>
+          <div class="why">The team can find out itself by measuring. A Spike ends in knowledge that makes the Story estimable.</div></div>
+        <div class="q"><p class="prompt">5. You think a new cross-team goal deserves its own Initiative. What do you do?</p><div class="opts">
+          <button class="opt" type="button" data-right>Raise it with your Product Owner; designated portfolio roles create Initiatives.</button>
+          <button class="opt" type="button">Create the Initiative yourself and add your Epics under it.</button>
+          <button class="opt" type="button">Create an Epic and rename it “Initiative”.</button>
+          <button class="opt" type="button">Add the label Initiative to a Story.</button></div>
+          <div class="why">In the Crew example template, Initiative creation is role-based. Team members propose; the portfolio role decides and creates.</div></div>
+        <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
+      </section>
+
+      <nav class="module-nav" aria-label="Module navigation">
+        <a class="prev" href="m1.html"><small>Previous</small><b>M1 · Navigate Jira</b></a>
+        <a class="next" href="m3.html"><small>Next</small><b>M3 · Create and update everyday work</b></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js?v=1"></script>
+<script src="assets/js/site.js?v=1"></script>
+<script src="assets/js/widgets.js?v=1"></script>
+<script>
+(function () {
+  "use strict";
+  var CA = window.CA, CAW = window.CAW, site = CA.siteUrl();
+
+  /* ---------- Hierarchy explorer ---------- */
+  var N = {
+    "CRW-1": { t: "Initiative · CRW-1 Crew Self-Service 2027", d: [["Level", "2 (top)"], ["Status", "Developing"], ["Size", "XL"], ["Why this type", "A business outcome across several Epics and both teams: 40% fewer scheduler-handled swap requests and swap turnaround under 2 hours by Q2 2027."]], k: "CRW-1" },
+    "CRW-3": { t: "Epic · CRW-3 Shift Swap Self-Service", d: [["Level", "1"], ["Parent", "CRW-1"], ["Status", "Developing"], ["Team", "Swap Squad"], ["Release", "Crew App 4.2"], ["Why this type", "One capability delivered over several sprints. It also blocks Epic CRW-4 Swap Notifications."]], k: "CRW-3" },
+    "CRW-25": { t: "Story · CRW-25 Submit a swap request from the trip board", d: [["Level", "0"], ["Parent", "CRW-3"], ["Status", "Development, flagged"], ["Team", "Swap Squad"], ["Sprint", "SWP-2026.q4.4"], ["Why this type", "A crew member can notice and value it: they submit a swap from the screen they already use."]], k: "CRW-25" },
+    "CRW-46": { t: "Impediment · CRW-46 Rules vendor sandbox credentials not issued", d: [["Level", "0"], ["Link", "blocks CRW-25"], ["Status", "Development, flagged"], ["Priority", "Highest"], ["Label", "escalated"], ["Why this type", "It is blocking work now and only someone outside the team can fix it: escalated to Vendor Management on 18 Nov, needed by 25 Nov."]], k: "CRW-46" },
+    "CRW-45": { t: "Improvement · CRW-45 Add an eQE pairing slot to sprint planning", d: [["Level", "0"], ["Status", "Ready"], ["Team", "Swap Squad"], ["Label", "retro-swp-q4.3"], ["Why this type", "A change to how the team works, agreed in the q4.3 retrospective. Owner: the Scrum Master. Reviewed at the q4.5 retrospective."]], k: "CRW-45" },
+    "SUB": { t: "Sub-task · a step inside one item", d: [["Level", "−1 (bottom)"], ["Parent", "One Story, Task or Bug"], ["Why this type", "Some teams split a Story into steps (for example “write the API call”, “update the help text”) so several people can work on it. It can't exist without its parent and isn't estimated separately in most teams."]], k: "" }
+  };
+  var panel = document.getElementById("tree-panel");
+  var nodes = Array.prototype.slice.call(document.querySelectorAll(".node"));
+  function showNode(id) {
+    var n = N[id];
+    nodes.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.n === id ? "true" : "false"); });
+    panel.innerHTML = "<h3>" + n.t + "</h3><dl>" + n.d.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>" +
+      (n.k ? '<a href="' + site + "/browse/" + n.k + '" target="_blank" rel="noopener">Open ' + n.k + " in Jira ↗</a>" : '<span class="muted">No Sub-tasks are seeded on the training site.</span>');
+  }
+  nodes.forEach(function (b) { b.addEventListener("click", function () { showNode(b.dataset.n); }); });
+  showNode("CRW-1");
+
+  /* ---------- Copy the sort result into the learner output ---------- */
+  var score = document.querySelector("#sort8 .game-score");
+  if (score && "MutationObserver" in window) {
+    new MutationObserver(function () {
+      var t = score.textContent;
+      if (/^Final:/.test(t)) CAW.setEvidence("m2", "sort", t.replace(/ · Read the explanations.*$/, "").replace("Final:", "Work-type sort:") + " (completed " + new Date().toLocaleDateString() + ")");
+    }).observe(score, { childList: true, characterData: true, subtree: true });
+  }
+})();
+</script>
+</body>
+</html>

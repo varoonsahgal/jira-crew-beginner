@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M1 · Navigate Jira · Crew Academy 101</title>
+<meta name="description" content="Module 1 of Getting to Know Jira and Rovo: find a space, board, backlog and work item, follow a Story to its parent and blocker, and explain the current handoff.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="icon" href="assets/img/favicon.svg">
+<style>
+  .jmap { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin: 16px 0 10px; }
+  @media (max-width: 760px) { .jmap { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  .jmap button { text-align: left; font: inherit; background: var(--white); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer; color: var(--ink); position: relative; }
+  .jmap button b { display: block; font-family: var(--font-display); font-size: 1.25rem; color: var(--navy-900); }
+  .jmap button small { color: var(--ink-3); font-size: .82rem; }
+  .jmap button[aria-pressed="true"] { border-color: var(--blue-500); background: var(--sky-100); }
+  .jmap button:focus-visible { outline: 3px solid var(--beacon); outline-offset: 2px; }
+  .jmap-panel { background: var(--white); border: 1px solid var(--line); border-left: 5px solid var(--blue-500); border-radius: 10px; padding: 14px 18px; min-height: 120px; }
+  .jmap-panel h3 { margin-bottom: 6px; }
+  .jmap-panel p:last-child { margin-bottom: 0; }
+  .decoder { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin: 10px 0; }
+  .decoder label { font-weight: 600; font-size: .9rem; display: block; margin-bottom: 4px; }
+  .decoder input { font: 600 1.1rem var(--font-mono); padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 8px; width: 160px; text-transform: uppercase; }
+  .decode-out { background: var(--ice-50); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; font-size: .95rem; }
+  .note { background: #fff8d6; border: 1px solid #efd98a; border-radius: 4px 4px 14px 4px; padding: 16px 18px; box-shadow: 0 8px 18px rgba(107,69,0,.12); transform: rotate(-.6deg); margin: 6px 0 20px; max-width: 560px; font-size: 1rem; }
+  .note .from { font-family: var(--font-mono); font-size: .75rem; color: var(--beacon-ink); letter-spacing: .06em; margin-bottom: 6px; display: block; }
+  .note p { margin: 0 0 .5em; }
+  .note p:last-child { margin: 0; }
+  .casefile { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 14px 0 18px; }
+  .casefile-head { background: #1d2433; color: #dbe3f2; font-family: var(--font-mono); font-size: .8rem; padding: 8px 14px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .casefile-body { padding: 14px 16px; background: var(--white); display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 16px; }
+  @media (max-width: 640px) { .casefile-body { grid-template-columns: minmax(0,1fr); } }
+  .casefile label { display: block; font-weight: 600; font-size: .88rem; color: var(--navy-800); margin-bottom: 3px; }
+  .casefile input, .casefile select { width: 100%; font: inherit; font-size: .95rem; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--ice-50); color: var(--ink); }
+  .casefile .fb { font-size: .82rem; min-height: 1.2em; margin-top: 3px; }
+  .casefile .fb.ok { color: var(--go); }
+  .casefile .fb.no { color: var(--alert); }
+  .casefile input.ok, .casefile select.ok { border-color: var(--go); background: var(--go-bg); }
+  .casefile input.no, .casefile select.no { border-color: var(--alert); background: var(--alert-bg); }
+  .casefile-foot { padding: 10px 16px; background: var(--ice-50); border-top: 1px solid var(--line); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .casefile-foot .msg { font-weight: 600; color: var(--navy-800); }
+  .field-spot { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 12px 0 20px; }
+  @media (max-width: 860px) { .field-spot { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 480px) { .field-spot { grid-template-columns: minmax(0,1fr); } }
+  .field-spot div { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: .93rem; }
+  .field-spot b { display: block; font-family: var(--font-display); font-size: 1.05rem; color: var(--navy-900); }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="hero compact module-hero">
+  <div class="clouds" aria-hidden="true"><div class="cloud" style="top:20%;width:200px;height:46px;animation-duration:80s"></div></div>
+  <div class="wrap">
+    <div class="eyebrow">Module 1 of 8 · Session 1 · Find and structure the work</div>
+    <h1>Navigate Jira</h1>
+    <p class="lede">Find the Story everyone is asking about, follow it to its parent and its blocker, and say who needs to act next.</p>
+    <div class="meta-row"><span class="chip">35 min</span><span class="chip">15 min practice</span><span class="chip gold">Lab: Find the missing Story</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap layout">
+    <aside class="toc" aria-label="On this page">
+      <h4>On this page</h4>
+      <ol>
+        <li><a href="#objective">Objective</a></li>
+        <li><a href="#l1">Spaces, boards, backlogs, work items</a></li>
+        <li><a href="#l2">Reading a work item</a></li>
+        <li><a href="#l3">The service-request handoff</a></li>
+        <li><a href="#demo">Instructor demo</a></li>
+        <li><a href="#m1-lab">Lab: Find the missing Story</a></li>
+        <li><a href="#check">Checkpoint</a></li>
+      </ol>
+    </aside>
+
+    <div>
+      <div class="objective-banner" id="objective">
+        <div class="eyebrow">Objective</div>
+        <p>Locate the team's work and explain the difference between a space, board, backlog and work item.</p>
+      </div>
+      <ul class="topics" aria-label="Topics"><li>Work item keys</li><li>Activity</li><li>Filters</li><li>Workflow status</li><li>Linked records</li><li>Spaces, teams and boards</li><li>Company-managed and team-managed spaces</li><li>Service-request handoff</li></ul>
+
+      <div class="callout captain"><strong>Welcome aboard</strong><p>This first module is all about finding your way. You don't create anything in Jira yet, so you can't break anything. By the end you will have tracked down a real Story from nothing more than a vague message, which is most of what people do in Jira every day.</p></div>
+
+      <article class="lesson" id="l1">
+        <h2><span class="lesson-code">M1.1</span> Spaces, boards, backlogs and work items</h2>
+        <p>Jira has four building blocks. Learn these and every screen starts to make sense. Click each one to see what it is and where to find it on the training site.</p>
+
+        <div class="jmap" role="group" aria-label="Jira building blocks">
+          <button type="button" data-k="space" aria-pressed="true"><b>Space</b><small>CRW · Crew Scheduling (Training)</small></button>
+          <button type="button" data-k="board" aria-pressed="false"><b>Board</b><small>60 · SWP - Sprint Execution</small></button>
+          <button type="button" data-k="backlog" aria-pressed="false"><b>Backlog</b><small>The planning view of board 60</small></button>
+          <button type="button" data-k="item" aria-pressed="false"><b>Work item</b><small>CRW-25 · Submit a swap request…</small></button>
+        </div>
+        <div class="jmap-panel" id="jmap-panel" aria-live="polite"></div>
+
+        <h3 style="margin-top:26px">Decode a work item key</h3>
+        <p>Every work item has a <b>key</b>: the space key, a dash and a number. The key never changes, so it is the safest way to point someone at work. Type any key to decode it.</p>
+        <div class="decoder">
+          <div><label for="key-in">Work item key</label><input id="key-in" type="text" value="CRW-25" autocomplete="off" spellcheck="false"></div>
+        </div>
+        <div class="decode-out" id="key-out" aria-live="polite"></div>
+
+        <h3 style="margin-top:26px">Teams and boards in the reference space</h3>
+        <p>A <b>team</b> is a group of people, recorded in the <b>Team</b> field on each work item. A space can hold work for several teams. In CRW, the <b>Swap Squad</b> (SWP) and the <b>Alerts Squad</b> (ALR) each have two boards, and a fifth board shows the big-picture work.</p>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th scope="col">Board</th><th scope="col">Type</th><th scope="col">Shows</th><th scope="col">Open</th></tr></thead>
+          <tbody>
+            <tr><td><b>SWP - Sprint Execution</b> (60)</td><td>Scrum</td><td>Swap Squad work in the current sprint, from Ready to Done</td><td><a data-jira="/jira/software/c/projects/CRW/boards/60">Board ↗</a> · <a data-jira="/jira/software/c/projects/CRW/boards/60/backlog">Backlog ↗</a></td></tr>
+            <tr><td><b>SWP - Backlog Readiness</b> (61)</td><td>Kanban</td><td>Swap Squad work being refined, from New Idea to Ready</td><td><a data-jira="/jira/software/c/projects/CRW/boards/61">Board ↗</a></td></tr>
+            <tr><td><b>ALR - Sprint Execution</b> (62)</td><td>Scrum</td><td>Alerts Squad work in the current sprint</td><td><a data-jira="/jira/software/c/projects/CRW/boards/62">Board ↗</a></td></tr>
+            <tr><td><b>ALR - Backlog Readiness</b> (63)</td><td>Kanban</td><td>Alerts Squad work being refined</td><td><a data-jira="/jira/software/c/projects/CRW/boards/63">Board ↗</a></td></tr>
+            <tr><td><b>Crew Portfolio</b> (64)</td><td>Kanban</td><td>Initiatives and Epics, the big-picture work</td><td><a data-jira="/jira/software/c/projects/CRW/boards/64">Board ↗</a></td></tr>
+          </tbody>
+        </table></div>
+        <p>Module 4 explains why each team has two boards. For now, remember: <b>the board is not where the work lives</b>. The work lives in the space; a board is a window onto it, chosen by a filter. That is why one work item can appear on two boards, or on none.</p>
+
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/jira/software/c/projects/CRW/boards/60/backlog</span></div>
+          <img src="assets/img/crw-backlog.jpg" alt="The SWP - Sprint Execution backlog: the active sprint SWP-2026.q4.4 with five work items totalling 18 story points, and the next sprint SWP-2026.q4.5 below it" loading="lazy"></div>
+          <figcaption>The backlog view of board 60. The top box is the active sprint <code>SWP-2026.q4.4</code> with five items; the numbers 5 / 13 / 0 split its 18 story points into not started, in progress and done. Future sprints and unplanned work sit below.</figcaption>
+        </figure>
+
+        <div class="callout tip"><strong>Company-managed or team-managed?</strong><p>Look at the address bar. CRW's board address contains <code>/jira/software/<b>c</b>/projects/CRW/</code>. The <code>c</code> means <b>company-managed</b>: Jira administrators configure its work types, fields and workflow, and other spaces can share them. A <b>team-managed</b> space (no <code>/c/</code>) is configured by its own team, so its fields and statuses can differ. Both spaces on this training site are company-managed, which is why they behave the same.</p></div>
+      </article>
+
+      <article class="lesson" id="l2">
+        <h2><span class="lesson-code">M1.2</span> Reading a work item</h2>
+        <p>Open any work item and you see the same layout: what the work is on the left, who and when on the right, and the history underneath. Here is <code>CRW-25</code>, the Story you will hunt down in the lab.</p>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/browse/CRW-25</span></div>
+          <img src="assets/img/crw-25-story.jpg" alt="Work item CRW-25 Submit a swap request from the trip board: breadcrumb showing parent CRW-3, a flag, status Development, Team Swap Squad, sprint SWP-2026.q4.4, fix version and acceptance criteria" loading="lazy"></div>
+          <figcaption>Notice the breadcrumb above the summary (the parent, <code>CRW-3</code>), the flag, the status button, and the details panel with <b>Team</b>, <b>Sprint</b>, <b>Fix versions</b> and <b>Parent</b>.</figcaption>
+        </figure>
+
+        <div class="field-spot">
+          <div><b>Key and summary</b>The ID and the one-line title. Search for either.</div>
+          <div><b>Breadcrumb / Parent</b>The bigger piece of work this belongs to. Click it to go up a level.</div>
+          <div><b>Status</b>Where the work is in its workflow, for example <em>Development</em>. The button also offers the moves (transitions) you can make.</div>
+          <div><b>Flag</b>A raised hand: “this is stuck”. Flagged cards stand out on the board.</div>
+          <div><b>Team and Assignee</b>The team that owns the work and the one person doing it now.</div>
+          <div><b>Sprint and Fix versions</b>When the team plans to do it and which release it ships in.</div>
+          <div><b>Description</b>The why and the what, with acceptance criteria: how everyone will know it's done.</div>
+          <div><b>Linked work items</b>Relationships to other work, such as <em>is blocked by</em>. This is where dependencies show.</div>
+          <div><b>Activity</b>Comments, the history of every change, and the work log. Your “what happened?” tab.</div>
+        </div>
+
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/browse/CRW-25 · Linked work items</span></div>
+          <img src="assets/img/crw-25-linked.jpg" alt="The Linked work items section of CRW-25 showing is blocked by CRW-46 Rules vendor sandbox credentials not issued" loading="lazy"></div>
+          <figcaption>Scroll down on <code>CRW-25</code> to <b>Linked work items</b>: it <b>is blocked by</b> <code>CRW-46</code> “Rules vendor sandbox credentials not issued”. A link always reads in both directions: <code>CRW-46</code> shows that it <b>blocks</b> <code>CRW-25</code>.</figcaption>
+        </figure>
+
+        <h3>Three quick ways to find a work item</h3>
+        <ol>
+          <li><b>You know the key:</b> type <code>CRW-25</code> in the search bar at the top and press Enter.</li>
+          <li><b>You know some words:</b> type <em>trip board</em> in the search bar. Results that match the summary or description appear as you type.</li>
+          <li><b>You want a precise list:</b> use a <b>filter</b>, written in JQL (Jira Query Language). You will build your own in Module 5. Here is a taste; the <b>Run in Jira</b> button opens it on the training site.</li>
+        </ol>
+        <pre data-jql data-label="Find a Story by words in its summary">project = CRW AND summary ~ "trip board"</pre>
+        <div class="callout tip"><strong>Why the key beats a screenshot</strong><p>When you share work, share the <b>link</b> (it contains the key, for example <code>…/browse/CRW-25</code>). A link always opens the current state of the work. A screenshot is out of date the moment someone changes the status.</p></div>
+      </article>
+
+      <article class="lesson" id="l3">
+        <h2><span class="lesson-code">M1.3</span> The service-request handoff</h2>
+        <p>Not all work starts on a team board. Schedulers report problems through the <b>service desk</b>, which runs on <b>Jira Service Management</b>. A <b>service request</b> is a ticket raised by a requester (here, a scheduler) and handled by service agents in a service space. On the training site that space is <b>KAN · My IT Team</b>.</p>
+        <p>When the agent finds the problem needs a delivery team, they <b>hand it off</b>: they create or link a work item in the team's space and keep the service request open so the requester stays informed. Two records, two owners, one link between them.</p>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/browse/KAN-4</span></div>
+          <img src="assets/img/kan-4-service-request.jpg" alt="Service request KAN-4 Scheduler cannot complete a shift swap for crew based at ORD, linked to the delivery work item CRW-29" loading="lazy"></div>
+          <figcaption><code>KAN-4</code> “Scheduler cannot complete a shift swap for crew based at ORD” is linked to the delivery work item <code>CRW-29</code> “Swap request shows the wrong home base”.</figcaption>
+        </figure>
+        <div class="split">
+          <div class="vs"><h4>Service request · KAN-4</h4><p>Owned by the service desk. Talks to the requester. Closes when the scheduler's problem is solved.</p></div>
+          <div class="vs"><h4>Delivery work · CRW-29</h4><p>Owned by a delivery team. Planned into a sprint. Moves through Development, quality review and release.</p></div>
+        </div>
+        <div class="callout warn"><strong>A gap to remember</strong><p>Open <a data-jira="/browse/CRW-29">CRW-29 ↗</a> and look for its <b>Team</b> field. There isn't one set. The item is in the Swap Squad's active sprint, yet the Swap Squad's board never shows it. The handoff happened, but nobody on the team can see it. You will diagnose exactly why in Module 5.</p></div>
+      </article>
+
+      <div class="callout demo" id="demo"><strong>Instructor demo · 10 min</strong>
+        <ol>
+          <li>Open the sidebar → <b>Spaces</b> → <b>Crew Scheduling (Training)</b>. Point out the key <code>CRW</code> and the <code>/c/</code> in the address (company-managed).</li>
+          <li>Open <a data-jira="/jira/software/c/projects/CRW/boards/60">board 60 ↗</a>. Walk the columns left to right; point to the red <b>Blocked</b> lane holding <code>CRW-25</code>.</li>
+          <li>Switch to <b>Backlog</b>: the active sprint <code>SWP-2026.q4.4</code> (5 items, 18 points) and the future sprints below. Same board, different view.</li>
+          <li>Open <code>CRW-25</code>. Read the breadcrumb, click up to Epic <code>CRW-3</code> “Shift Swap Self-Service”, then up again to Initiative <code>CRW-1</code> “Crew Self-Service 2027”.</li>
+          <li>Back on <code>CRW-25</code>: show the flag, status <b>Development</b>, Team <b>Swap Squad</b>, then <b>Linked work items</b> → <code>CRW-46</code>. Open it: Impediment, flagged, label <code>escalated</code>.</li>
+          <li>On <code>CRW-25</code>, open <b>Activity → History</b> to show how Jira records every change.</li>
+          <li>Open <a data-jira="/browse/KAN-4">KAN-4 ↗</a> in My IT Team and follow its link to <code>CRW-29</code>. Ask the room: “Which team owns <code>CRW-29</code>?” Leave the question open for Module 5.</li>
+        </ol>
+      </div>
+
+      <article class="mission" id="m1-lab" data-miles="300">
+        <div class="mission-head">
+          <div><span class="mcode">LAB M1 · 15 MIN · READ-ONLY IN CRW</span><h3>Find the missing Story</h3></div>
+          <span class="turb" title="Difficulty"><i class="on"></i><i></i><i></i><i></i> Turbulence</span>
+        </div>
+        <div class="mission-body">
+          <div class="brief"><b>Brief</b> A colleague covering crew-app requests left you the note below. It has no key, no link and no names. Find the Story, read its record and tell them who needs to act next. <b>CRW is read-only:</b> look, don't touch. You make no Jira changes in this lab.</div>
+
+          <div class="note" role="note">
+            <span class="from">HANDOFF NOTE · MON 22 NOV</span>
+            <p>Hi! I'm covering the crew app requests this week. Schedulers keep asking about the story that lets crew members <b>submit a swap request straight from their trip board</b>. Someone said it's “stuck”.</p>
+            <p>Can you find it and tell me which bigger piece of work it belongs to, which team has it, where it is right now and what it's waiting for? And who do I chase? Thanks!</p>
+          </div>
+
+          <ol class="steps">
+            <li><b>Locate the Story by phrase.</b> In the search bar at the top of Jira, type <em>trip board</em>. Or run the filter below. Or open <a data-jira="/jira/software/c/projects/CRW/boards/60">board 60 ↗</a> and look in the Blocked lane. Open the Story and note its key.
+              <pre data-jql data-label="Phrase search">project = CRW AND summary ~ "trip board"</pre></li>
+            <li><b>Read the record.</b> On the Story, find:
+              <ul>
+                <li>its <b>parent</b> (breadcrumb above the summary, or the Parent field),</li>
+                <li>its <b>owner</b>: the Team field and the Assignee,</li>
+                <li>its <b>status</b> and whether it is <b>flagged</b>,</li>
+                <li>its <b>linked dependency</b> under Linked work items. Open that item too and read its description: who has it been escalated to, and by when is it needed?</li>
+              </ul></li>
+            <li><b>Share the link and name the next actor.</b> On the Story, use the link icon or <b>••• → Copy link</b>. Paste it into the learner output below with the parent's link. Then write one sentence a colleague could forward as-is: what the Story is, where it is, what it waits for and who must act.</li>
+            <li><b>Find your own seat.</b> Open <a data-seat-board="/backlog">your Lab {SEAT} backlog ↗</a>. Your seat epic is <span data-seat-epic></span> “L{SEAT} · Shift Swap Practice”. This is where you'll work from Module 2 onward.</li>
+          </ol>
+
+          <div class="casefile" id="case">
+            <div class="casefile-head"><span>CASE FILE · THE MISSING STORY</span><span>Check your findings</span></div>
+            <div class="casefile-body">
+              <div><label for="cf-key">Story key</label><input id="cf-key" type="text" placeholder="CRW-…" autocomplete="off" spellcheck="false"><div class="fb" aria-live="polite"></div></div>
+              <div><label for="cf-parent">Parent key</label><input id="cf-parent" type="text" placeholder="CRW-…" autocomplete="off" spellcheck="false"><div class="fb" aria-live="polite"></div></div>
+              <div><label for="cf-team">Owning team</label><select id="cf-team"><option value="">Choose…</option><option>Swap Squad</option><option>Alerts Squad</option><option>Service desk (My IT Team)</option><option>No team set</option></select><div class="fb" aria-live="polite"></div></div>
+              <div><label for="cf-status">Current status</label><select id="cf-status"><option value="">Choose…</option><option>Ready</option><option>Development</option><option>eQE Testing</option><option>PO Review</option><option>Done</option></select><div class="fb" aria-live="polite"></div></div>
+              <div><label for="cf-flag">Is it flagged?</label><select id="cf-flag"><option value="">Choose…</option><option>Yes</option><option>No</option></select><div class="fb" aria-live="polite"></div></div>
+              <div><label for="cf-block">Blocked by (key)</label><input id="cf-block" type="text" placeholder="CRW-…" autocomplete="off" spellcheck="false"><div class="fb" aria-live="polite"></div></div>
+              <div style="grid-column:1/-1"><label for="cf-next">Who has to act next to unblock it?</label><select id="cf-next"><option value="">Choose…</option><option value="dev">The assignee: finish coding faster</option><option value="vm">Vendor Management, who hold the CRW-46 escalation for the rules vendor's credentials</option><option value="desk">The service desk, who should close KAN-4</option><option value="alr">The Alerts Squad, who own the notifications</option></select><div class="fb" aria-live="polite"></div></div>
+            </div>
+            <div class="casefile-foot"><button class="btn btn-sm btn-blue" type="button" id="cf-check">Check my findings</button><button class="btn btn-sm" type="button" id="cf-hint" style="color:var(--blue-600)">Give me a hint</button><span class="msg" id="cf-msg" aria-live="polite"></span></div>
+          </div>
+
+          <pre data-jql data-label="Check your work: what blocks the Story?">issue in linkedIssues(CRW-25, "is blocked by")</pre>
+
+          <details class="reveal"><summary>Debrief: what a strong answer looks like</summary><div>
+            <p><b>The Story:</b> <a data-jira="/browse/CRW-25">CRW-25 ↗</a> “Submit a swap request from the trip board”. Parent Epic <a data-jira="/browse/CRW-3">CRW-3 ↗</a> “Shift Swap Self-Service”, which sits under Initiative <code>CRW-1</code> “Crew Self-Service 2027”.</p>
+            <p><b>Owner:</b> Team <b>Swap Squad</b>; the Assignee is the instructor's account. <b>Status:</b> Development, <b>flagged</b>, in sprint <code>SWP-2026.q4.4</code>, priority High.</p>
+            <p><b>Dependency:</b> it <b>is blocked by</b> Impediment <a data-jira="/browse/CRW-46">CRW-46 ↗</a> “Rules vendor sandbox credentials not issued”, which is itself flagged, priority Highest, labelled <code>escalated</code>: escalated to Vendor Management on 18 Nov and needed by 25 Nov.</p>
+            <p><b>One-sentence handoff:</b> “CRW-25 (submit a swap from the trip board, Swap Squad, under Epic CRW-3) is in Development but flagged: it's blocked by Impediment CRW-46 because the rules vendor hasn't issued sandbox credentials; Vendor Management holds the escalation and the team needs the credentials by 25 Nov.”</p>
+            <p class="muted">Why “finish coding faster” is wrong: the team can't test without the vendor's sandbox. Chasing the assignee doesn't remove the blocker. Following the link does.</p>
+          </div></details>
+
+          <div class="evidence" data-evidence="m1">
+            <h4>Learner output · Module 1</h4>
+            <p class="hint">The correct item and parent links, plus a one-sentence explanation of the current handoff.</p>
+            <label for="m1-item">Story link</label><input type="text" id="m1-item" data-field="item" placeholder="https://…/browse/CRW-…">
+            <label for="m1-parent">Parent link</label><input type="text" id="m1-parent" data-field="parent" placeholder="https://…/browse/CRW-…">
+            <label for="m1-handoff">One-sentence explanation of the current handoff (what, where, waiting for, who acts next)</label><textarea id="m1-handoff" data-field="handoff"></textarea>
+            <label for="m1-mode">How did you do this lab?</label><select id="m1-mode" data-field="mode" style="width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--ice-50)"><option value="">Choose…</option><option>Practiced in Jira</option><option>Observed in an instructor walkthrough (access gap)</option></select>
+          </div>
+        </div>
+        <div class="mission-foot"><span class="miles-tag">+300 mi</span><button class="complete-btn" type="button">Mark lab complete</button></div>
+      </article>
+
+      <section class="quiz" id="check" data-id="m1" data-pass="75" data-miles="200" style="padding:24px">
+        <h2 style="margin-top:0">Checkpoint</h2>
+        <div class="q"><p class="prompt">1. What is the difference between a space and a board?</p><div class="opts">
+          <button class="opt" type="button" data-right>A space holds the work items; a board is a view that shows the items its filter selects.</button>
+          <button class="opt" type="button">They are the same thing with two names.</button>
+          <button class="opt" type="button">A board holds the work items; a space is a dashboard of several boards.</button>
+          <button class="opt" type="button">A space is for business partners and a board is for developers.</button></div>
+          <div class="why">The work lives in the space (CRW). Boards 60 to 64 are windows onto it, each chosen by a filter. That's why an item can sit in the space and still be missing from a board, like CRW-29.</div></div>
+        <div class="q"><p class="prompt">2. In the key <code>CRW-25</code>, what does <code>CRW</code> tell you?</p><div class="opts">
+          <button class="opt" type="button" data-right>The space the work item belongs to.</button>
+          <button class="opt" type="button">The team that owns it.</button>
+          <button class="opt" type="button">The sprint it is planned into.</button>
+          <button class="opt" type="button">Its work type.</button></div>
+          <div class="why">The first part of a key is the space key. The team is a separate field: CRW holds work for both the Swap Squad and the Alerts Squad.</div></div>
+        <div class="q"><p class="prompt">3. A colleague says CRW-25 is “stuck”. Where do you look first to find out why?</p><div class="opts">
+          <button class="opt" type="button" data-right>The flag and the Linked work items on CRW-25.</button>
+          <button class="opt" type="button">The Velocity report for the Swap Squad.</button>
+          <button class="opt" type="button">The order of items in the backlog.</button>
+          <button class="opt" type="button">The Fix versions field.</button></div>
+          <div class="why">The flag says “stuck” and the link says why: CRW-25 is blocked by Impediment CRW-46, the missing vendor credentials.</div></div>
+        <div class="q"><p class="prompt">4. On a Scrum board, where do you see work planned for the next sprints?</p><div class="opts">
+          <button class="opt" type="button" data-right>The Backlog view of the same board.</button>
+          <button class="opt" type="button">The Done column.</button>
+          <button class="opt" type="button">A different space.</button>
+          <button class="opt" type="button">Only in Reports.</button></div>
+          <div class="why">Board view shows the active sprint moving across columns. Backlog view of the same board shows the active sprint box, future sprints such as SWP-2026.q4.5, and unplanned work.</div></div>
+        <div class="q"><p class="prompt">5. Service request KAN-4 was handed off to delivery work item CRW-29. What does the handoff mean?</p><div class="opts">
+          <button class="opt" type="button" data-right>The service desk keeps KAN-4 and the requester informed; a delivery team does the work in CRW-29; a link connects the two.</button>
+          <button class="opt" type="button">KAN-4 was moved into the CRW space and renamed CRW-29.</button>
+          <button class="opt" type="button">The scheduler now has to follow CRW-29 on the team's board.</button>
+          <button class="opt" type="button">KAN-4 should be closed as soon as CRW-29 exists.</button></div>
+          <div class="why">Two records, two owners. The requester follows the service request; the team follows the delivery item. The link is what lets each side see the other.</div></div>
+        <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
+      </section>
+
+      <nav class="module-nav" aria-label="Module navigation">
+        <a class="prev" href="index.html"><small>Previous</small><b>Course home</b></a>
+        <a class="next" href="m2.html"><small>Next</small><b>M2 · Work types and ownership</b></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js?v=1"></script>
+<script src="assets/js/site.js?v=1"></script>
+<script src="assets/js/widgets.js?v=1"></script>
+<script>
+(function () {
+  "use strict";
+  var CA = window.CA, CAW = window.CAW;
+  var site = CA.siteUrl();
+
+  /* ---------- Jira building blocks explorer ---------- */
+  var MAP = {
+    space: { t: "Space · where the work lives", h: "<p>A <b>space</b> is the container for a team's or product's work. It has a name and a short key. <b>Crew Scheduling (Training)</b> has the key <code>CRW</code>, so its work items are CRW-1, CRW-2 and so on. Older Jira screens and documents call a space a <em>project</em>.</p><p>Find it: sidebar → <b>Spaces</b> → Crew Scheduling (Training). Your own practice space is <b>CRP · Crew Practice Lab</b>.</p>" },
+    board: { t: "Board · a window onto the space", h: "<p>A <b>board</b> shows work items as cards in columns, one column per stage of the workflow. Its <b>filter</b> decides which items appear: board 60 shows CRW items whose Team is the Swap Squad. A <b>Scrum</b> board works in sprints; a <b>Kanban</b> board is a continuous flow.</p><p>Open it: <a href='" + site + "/jira/software/c/projects/CRW/boards/60' target='_blank' rel='noopener'>SWP - Sprint Execution ↗</a></p>" },
+    backlog: { t: "Backlog · the planning view", h: "<p>A Scrum board has two views. <b>Board</b> shows the active sprint moving across columns. <b>Backlog</b> shows the ordered list of work not yet done: the active sprint at the top, then future sprints, then unplanned work. Teams drag items up and down to set priority.</p><p>Open it: <a href='" + site + "/jira/software/c/projects/CRW/boards/60/backlog' target='_blank' rel='noopener'>board 60 backlog ↗</a></p>" },
+    item: { t: "Work item · one piece of work", h: "<p>A <b>work item</b> is a single piece of work with a key, a summary, a <b>work type</b> (Story, Task, Bug and so on), a status, an owner and a history. Older screens call it an <em>issue</em>. Work items link to each other: a parent above, children below, and dependencies sideways.</p><p>Open it: <a href='" + site + "/browse/CRW-25' target='_blank' rel='noopener'>CRW-25 ↗</a></p>" }
+  };
+  var panel = document.getElementById("jmap-panel");
+  var btns = Array.prototype.slice.call(document.querySelectorAll(".jmap button"));
+  function show(k) {
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.k === k ? "true" : "false"); });
+    panel.innerHTML = "<h3>" + MAP[k].t + "</h3>" + MAP[k].h;
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.k); }); });
+  show("space");
+
+  /* ---------- Key decoder ---------- */
+  var SPACES = { CRW: "Crew Scheduling (Training), the read-only reference space", CRP: "Crew Practice Lab, where your seat lives", KAN: "My IT Team, the service-desk space", DTP: "Digital Portfolio (Training), not used in this course" };
+  var KNOWN = { "CRW-1": "Initiative · Crew Self-Service 2027", "CRW-3": "Epic · Shift Swap Self-Service", "CRW-25": "Story · Submit a swap request from the trip board", "CRW-29": "Swap request shows the wrong home base", "CRW-44": "Spike · rules vendor API latency under peak load", "CRW-45": "Improvement · Add an eQE pairing slot to sprint planning", "CRW-46": "Impediment · Rules vendor sandbox credentials not issued", "KAN-4": "Service request · Scheduler cannot complete a shift swap for crew based at ORD" };
+  var kin = document.getElementById("key-in"), kout = document.getElementById("key-out");
+  function decode() {
+    var v = kin.value.trim().toUpperCase();
+    var m = v.match(/^([A-Z][A-Z0-9]+)-(\d+)$/);
+    if (!m) { kout.innerHTML = "A key looks like <code>SPACE-NUMBER</code>, for example <code>CRW-25</code> or <code>KAN-4</code>."; return; }
+    var sp = SPACES[m[1]] ? "<b>" + m[1] + "</b> = " + SPACES[m[1]] : "<b>" + m[1] + "</b> = a space key (not one used in this course)";
+    var known = KNOWN[v] ? "<br>On the training site this is <b>" + CA.esc(KNOWN[v]) + "</b>." : "";
+    var seat = "";
+    if (m[1] === "CRP") {
+      var n = +m[2];
+      if (n >= 1 && n <= 20) seat = "<br>CRP-1 to CRP-20 are the seat epics: this is the epic of <b>seat " + String(n).padStart(2, "0") + "</b>.";
+      else if (n >= 21 && n <= 340) { var s = Math.floor((n - 21) / 16) + 1; seat = "<br>This item belongs to <b>seat " + String(s).padStart(2, "0") + "</b> (item " + ((n - 21) % 16 + 1) + " of 16)."; }
+    }
+    kout.innerHTML = sp + " · <b>" + m[2] + "</b> = item number " + m[2] + " in that space." + known + seat +
+      (SPACES[m[1]] ? '<br><a href="' + site + "/browse/" + v + '" target="_blank" rel="noopener">Open ' + v + " ↗</a>" : "");
+  }
+  kin.addEventListener("input", decode); decode();
+
+  /* ---------- Case file checker ---------- */
+  var norm = function (s) { return String(s || "").toUpperCase().replace(/\s+/g, "").replace(/^.*BROWSE\//, ""); };
+  var checks = [
+    { id: "cf-key", ok: function (v) { return norm(v) === "CRW-25"; }, hint: "Search the summary for “trip board”, or look in the Blocked lane on board 60." },
+    { id: "cf-parent", ok: function (v) { return norm(v) === "CRW-3"; }, hint: "The parent is in the breadcrumb above the Story's summary. CRW-1 is the grandparent." },
+    { id: "cf-team", ok: function (v) { return v === "Swap Squad"; }, hint: "Read the Team field in the details panel." },
+    { id: "cf-status", ok: function (v) { return v === "Development"; }, hint: "The status button sits next to the summary." },
+    { id: "cf-flag", ok: function (v) { return v === "Yes"; }, hint: "A flagged item shows a flag icon and sits in the Blocked lane." },
+    { id: "cf-block", ok: function (v) { return norm(v) === "CRW-46"; }, hint: "Scroll to Linked work items: “is blocked by …”." },
+    { id: "cf-next", ok: function (v) { return v === "vm"; }, hint: "Open the blocking item and read its description and labels." }
+  ];
+  var hintIx = 0;
+  function run(showHints) {
+    var right = 0, firstWrong = null;
+    checks.forEach(function (c) {
+      var el = document.getElementById(c.id), fb = el.parentNode.querySelector(".fb");
+      var ok = c.ok(el.value);
+      el.classList.toggle("ok", ok); el.classList.toggle("no", !ok && !!el.value);
+      fb.className = "fb " + (ok ? "ok" : (el.value ? "no" : ""));
+      fb.textContent = ok ? "✓ Correct" : (el.value ? "Not quite." + (showHints ? " " + c.hint : "") : "");
+      if (ok) right++; else if (!firstWrong) firstWrong = c;
+    });
+    var msg = document.getElementById("cf-msg");
+    if (right === checks.length) {
+      msg.textContent = "Case closed! All 7 findings are right. ✈";
+      var s = CA.store.get("ev:m1", {});
+      if (!s.item) CAW.setEvidence("m1", "item", site + "/browse/CRW-25");
+      if (!s.parent) CAW.setEvidence("m1", "parent", site + "/browse/CRW-3");
+      CA.awardOnce("game:m1-case", 150, "Case file solved");
+    } else msg.textContent = right + " of " + checks.length + " right so far.";
+    return firstWrong;
+  }
+  document.getElementById("cf-check").addEventListener("click", function () { run(false); });
+  document.getElementById("cf-hint").addEventListener("click", function () {
+    var w = run(true);
+    if (!w) { CA.toast("No hints needed: you've solved it!"); return; }
+    hintIx++;
+    CA.toast("Hint: " + w.hint);
+  });
+})();
+</script>
+</body>
+</html>

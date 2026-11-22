@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M5 · Find work and read team progress · Crew Academy 101</title>
+<meta name="description" content="Module 5 of Getting to Know Jira and Rovo: basic search, saved filters and views, why a board hides an item, and reading a Sprint Report without guessing.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="icon" href="assets/img/favicon.svg">
+<style>
+  .ways { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin: 12px 0 18px; }
+  @media (max-width: 900px) { .ways { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 480px) { .ways { grid-template-columns: minmax(0,1fr); } }
+  .ways div { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .ways b { display: block; font-family: var(--font-display); font-size: 1.15rem; color: var(--navy-900); }
+  .ways p { font-size: .9rem; margin: 4px 0 0; color: var(--ink-2); }
+  .jql-parts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin: 10px 0 16px; }
+  @media (max-width: 640px) { .jql-parts { grid-template-columns: minmax(0,1fr); } }
+  .jql-parts div { background: var(--navy-950); color: #e6edf9; border-radius: 8px; padding: 10px 12px; font-family: var(--font-mono); font-size: .85rem; }
+  .jql-parts small { display: block; font-family: var(--font-body); color: var(--sky-300); font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 4px; }
+  .xray { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-1); margin: 14px 0 22px; overflow: hidden; }
+  .xray-head { background: #1d2433; color: #dbe3f2; padding: 9px 14px; font-family: var(--font-mono); font-size: .8rem; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .xray-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 0; }
+  .xray-tabs button { font: 600 .85rem var(--font-body); border: 1.5px solid var(--line); background: var(--ice-50); color: var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .xray-tabs button[aria-selected="true"] { border-color: var(--blue-500); background: var(--sky-100); color: var(--navy-900); }
+  .xray-body { padding: 12px 14px 14px; }
+  .xray-case { font-size: .95rem; margin-bottom: 10px; }
+  .xray-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; }
+  @media (max-width: 760px) { .xray-grid { grid-template-columns: minmax(0,1fr); } }
+  .xray h4 { font-size: .78rem; margin-bottom: 6px; }
+  .clauses { display: grid; gap: 6px; }
+  .clauses button { text-align: left; font: .86rem var(--font-mono); border: 1.5px solid var(--line); background: var(--navy-950); color: #e6edf9; border-radius: 8px; padding: 8px 10px; cursor: pointer; overflow-wrap: anywhere; }
+  .clauses button:hover:not([disabled]) { border-color: var(--beacon); }
+  .clauses button.right { border-color: #3ce38f; box-shadow: 0 0 0 2px rgba(60,227,143,.35); }
+  .clauses button.wrong { border-color: var(--alert); opacity: .7; }
+  .facts-list { list-style: none; padding: 0; margin: 0; font-size: .92rem; }
+  .facts-list li { padding: 5px 0; border-bottom: 1px dashed var(--line); display: flex; justify-content: space-between; gap: 10px; }
+  .facts-list li b { color: var(--navy-800); }
+  .xray-fb { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: .94rem; display: none; }
+  .xray-fb.show { display: block; }
+  .xray-fb.ok { background: var(--go-bg); border: 1px solid #b5e6cd; }
+  .xray-fb.no { background: var(--warn-bg); border: 1px solid #f4d48b; }
+  .absent { counter-reset: a; list-style: none; padding: 0; margin: 12px 0 18px; }
+  .absent li { counter-increment: a; position: relative; padding: 10px 12px 10px 52px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .absent li::before { content: counter(a); position: absolute; left: 12px; top: 10px; width: 28px; height: 28px; border-radius: 50%; background: var(--navy-900); color: var(--beacon); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; }
+  .absent b { color: var(--navy-900); }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="hero compact module-hero">
+  <div class="clouds" aria-hidden="true"><div class="cloud" style="top:20%;width:200px;height:46px;animation-duration:80s"></div></div>
+  <div class="wrap">
+    <div class="eyebrow">Module 5 of 8 · Session 2 · Find evidence with Jira and Rovo</div>
+    <h1>Find work and read team progress</h1>
+    <p class="lede">Save a search you can reuse, work out why a board hides an item, and read a Sprint Report without guessing.</p>
+    <div class="meta-row"><span class="chip">40 min</span><span class="chip">20 min practice</span><span class="chip gold">Lab: Explain why the board hides the item</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap layout">
+    <aside class="toc" aria-label="On this page">
+      <h4>On this page</h4>
+      <ol>
+        <li><a href="#objective">Objective</a></li>
+        <li><a href="#l1">Search, filters and views</a></li>
+        <li><a href="#l2">Why is it missing?</a></li>
+        <li><a href="#l3">Reading team progress</a></li>
+        <li><a href="#demo">Instructor demo</a></li>
+        <li><a href="#m5-lab">Lab: Why the board hides it</a></li>
+        <li><a href="#check">Checkpoint</a></li>
+      </ol>
+    </aside>
+
+    <div>
+      <div class="callout captain"><strong>Welcome back for Session 2</strong><p>Yesterday you found, created, linked and moved work. Today is about evidence: finding the right records and making claims you can back up, first with Jira's own search and reports, then with Rovo. Check your seat in the top bar (you're on <b><span data-seat-label></span></b>).</p></div>
+
+      <div class="objective-banner" id="objective">
+        <div class="eyebrow">Objective</div>
+        <p>Use search and basic reporting to answer a team question with the right scope.</p>
+      </div>
+      <ul class="topics" aria-label="Topics"><li>Quick search</li><li>Basic filters</li><li>Saved searches</li><li>Personal views</li><li>Dashboard gadgets</li><li>Board filters</li><li>Sprint membership</li><li>Why an item is absent</li><li>Sprint Report</li><li>Burndown</li><li>Velocity</li><li>Estimate unit</li></ul>
+
+      <article class="lesson" id="l1">
+        <h2><span class="lesson-code">M5.1</span> Search, filters and views</h2>
+        <p>Jira gives you four ways to find work, from quickest to most reusable.</p>
+        <div class="ways">
+          <div><b>Quick search</b><p>The search bar at the top. Type a key (<code>CRW-25</code>) or some words. Good for “that one item”.</p></div>
+          <div><b>Basic filter</b><p>On the work item search page, pick Space, Work type, Status, Assignee from dropdowns. No syntax.</p></div>
+          <div><b>JQL</b><p>Switch the same page to JQL and type the question precisely. Every basic filter is JQL underneath.</p></div>
+          <div><b>Saved filter</b><p>Save any search with a name, star it, share its link. Boards and dashboard gadgets run on saved filters.</p></div>
+        </div>
+        <h3>JQL in one minute</h3>
+        <p><b>JQL</b> (Jira Query Language) has a simple shape: <b>field</b>, <b>operator</b>, <b>value</b>, joined with AND or OR, then an optional ORDER BY.</p>
+        <div class="jql-parts">
+          <div><small>Field</small>project · assignee · status · labels · sprint</div>
+          <div><small>Operator</small>=  !=  IN  IS EMPTY  ~ (contains)</div>
+          <div><small>Value</small>CRP · currentUser() · Ready · lab-{SEAT}</div>
+        </div>
+        <pre data-jql data-label="My open work, anywhere">assignee = currentUser() AND statusCategory != Done ORDER BY updated DESC</pre>
+        <p><code>statusCategory != Done</code> keeps everything not finished, whatever the team calls its statuses. <code>currentUser()</code> means “whoever runs the filter”, so one saved filter works for everybody.</p>
+
+        <h3>Saving, starring and sharing</h3>
+        <ol>
+          <li>Run the search, then click <b>Save filter</b> (or <b>Save as</b>). Give it a name people will understand.</li>
+          <li>Click the <b>star</b> next to the filter name. Starred filters appear in the sidebar, under <b>Starred</b> and <b>Filters</b>: that's your <b>personal view</b>.</li>
+          <li>Copy the address bar. It contains <code>/issues/?filter=</code> and a number: anyone with access sees the same live results.</li>
+        </ol>
+        <p>Boards also have <b>quick filters</b>, the buttons above the columns. The CRW team boards offer <em>Only my work</em>, <em>Blocked</em>, <em>Bugs</em>, <em>Missing estimate</em> and <em>Updated today</em>. A <b>dashboard</b> is a page of <b>gadgets</b> (filter results, pie charts, sprint burndown), and each gadget runs a saved filter. A dashboard is only as right as its filters.</p>
+
+        <h3>A shortcut that still needs your eyes: Ask AI</h3>
+        <p>On the search page, <b>Ask AI</b> (Rovo) turns a plain-English question into JQL. On the training site it was asked for “stories and bugs in sprint SWP-2026.q4.5 that are missing story point estimates”.</p>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/issues/?jql=… · Ask AI</span></div>
+          <img src="assets/img/rovo-ask-ai-jql.jpg" alt="Ask AI generated JQL issuetype IN Story, Bug AND cf[10020] = SWP-2026.q4.5 AND cf[10036] IS EMPTY, returning 2 of 2 work items" loading="lazy"></div>
+          <figcaption>It wrote <code>issuetype IN ("Story", "Bug") AND cf[10020] = "SWP-2026.q4.5" AND cf[10036] IS EMPTY</code> and found 2 items, the right answer here. But it has <b>no project clause</b>, and it uses raw field ids: <code>cf[10020]</code> is Sprint and <code>cf[10036]</code> is Story Points.</figcaption>
+        </figure>
+        <div class="callout rovo"><strong>Read the query, not just the results</strong><p>Results that look right can come from a query that is wrong in a way you'll only notice later (a different sprint name in another space, for example). Read what the AI wrote, add the scope you meant (<code>project = CRW AND</code>), then save it.</p></div>
+      </article>
+
+      <article class="lesson" id="l2">
+        <h2><span class="lesson-code">M5.2</span> Why is it missing from the board?</h2>
+        <p>“I can't see it on the board” is the most common Jira question there is. The work item exists; the <b>view</b> is leaving it out. Walk this list in order:</p>
+        <ol class="absent">
+          <li><b>The board's filter.</b> Every board shows only what its saved filter selects: a space, a Team, a label, some work types. One wrong or empty field and the item drops out.</li>
+          <li><b>Column mapping.</b> A board only shows statuses that are mapped to a column. Board 60 has no refinement columns, so <code>CRW-38</code> (Product Refinement) never appears there.</li>
+          <li><b>Sprint membership.</b> A Scrum board's board view shows only the active sprint. Future and unplanned work is in the Backlog view.</li>
+          <li><b>Quick filters and sub-filters.</b> Is a quick filter switched on? Kanban boards can also hide work in released versions with a sub-filter.</li>
+          <li><b>Permissions.</b> You only ever see what you're allowed to browse. Rovo follows the same rule.</li>
+        </ol>
+        <p>Here is the item from Module 1's service-desk handoff.</p>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/browse/CRW-29</span></div>
+          <img src="assets/img/crw-29-hidden-item.jpg" alt="Work item CRW-29 Swap request shows the wrong home base, status Development, in sprint SWP-2026.q4.4, with no Team in the details panel" loading="lazy"></div>
+          <figcaption><code>CRW-29</code>: status Development, sprint <code>SWP-2026.q4.4</code>, 2 points. Look for the Team row: it isn't there, because it's empty.</figcaption>
+        </figure>
+        <p>Board 60's filter says <code>Team = 7ab46d0b-…</code>, the Swap Squad's id. <code>CRW-29</code> has no Team, so the board drops it, and so do the Sprint Report and velocity for that board. Its 2 points are in the sprint but nobody's counting them. One query finds every item in an active sprint with no Team:</p>
+        <pre data-jql data-label="In an active sprint, no Team (1: CRW-29)">project = CRW AND sprint in openSprints() AND Team is EMPTY</pre>
+
+        <div class="callout warn"><strong>The query that finds nothing, quietly</strong><p>Try <code>project = CRW AND Team = "Swap Squad"</code>. It's valid JQL, it runs without an error, and it returns <b>nothing</b>. In JQL the Team field needs the team's <b>id</b>, not its name. When this training site was built, board filters written with the name showed empty boards and empty Sprint Reports until they were fixed.</p></div>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/issues/?jql=project = CRW AND Team = "Swap Squad"</span></div>
+          <img src="assets/img/jql-team-gotcha.jpg" alt="Jira search with JQL project = CRW AND Team = Swap Squad showing There are no work items here yet" loading="lazy"></div>
+          <figcaption>No error, no results. Using the id instead returns 38 items.</figcaption>
+        </figure>
+        <pre data-jql data-label="Swap Squad work, by team id (38)">project = CRW AND Team = 7ab46d0b-f5d5-4c27-9d3b-648ed1c6c67e</pre>
+        <div class="callout tip"><strong>The easy way to get the id</strong><p>Use the <b>basic</b> filter: pick Team → Swap Squad from the dropdown, then switch to JQL. Jira writes the id for you.</p></div>
+
+        <h3>X-ray a board filter</h3>
+        <p>For each case, read the item's fields, then click the part of the board's filter (or mapping) that drops it.</p>
+        <div class="xray" id="xray">
+          <div class="xray-head"><span>BOARD FILTER X-RAY</span><span id="xr-score" aria-live="polite">0 of 3 solved</span></div>
+          <div class="xray-tabs" role="tablist" aria-label="Cases">
+            <button type="button" role="tab" aria-selected="true" data-c="0">Case 1 · CRW-29</button>
+            <button type="button" role="tab" aria-selected="false" data-c="1">Case 2 · your seat item</button>
+            <button type="button" role="tab" aria-selected="false" data-c="2">Case 3 · CRW-38</button>
+          </div>
+          <div class="xray-body" role="tabpanel" id="xr-panel"></div>
+        </div>
+      </article>
+
+      <article class="lesson" id="l3">
+        <h2><span class="lesson-code">M5.3</span> Reading team progress</h2>
+        <p>Three reports answer “how is the team doing?”. All of them count in the board's <b>estimate unit</b>: on the CRW boards that is <b>Story Points</b>, a relative size the team agrees in refinement (not hours).</p>
+        <div class="table-wrap"><table class="data">
+          <thead><tr><th scope="col">Report</th><th scope="col">Answers</th><th scope="col">Watch out for</th></tr></thead>
+          <tbody>
+            <tr><td><b>Sprint Report</b></td><td>What was completed, what wasn't, and what was added after the sprint started.</td><td>Statuses are shown as they were <b>at sprint close</b>, not today.</td></tr>
+            <tr><td><b>Burndown</b></td><td>Remaining work day by day during one sprint.</td><td>On this training site, closed sprints were replayed in minutes, so their burndowns look squashed. Use the Sprint Report tables and Velocity instead.</td></tr>
+            <tr><td><b>Velocity</b></td><td>Committed versus completed points, sprint by sprint, with an average.</td><td>An average of history, not a promise for the next sprint.</td></tr>
+          </tbody>
+        </table></div>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…/CRW/boards/60/reports/sprint-retrospective?sprint=49</span></div>
+          <img src="assets/img/crw-sprint-report-q4-2.jpg" alt="Sprint Report for SWP-2026.q4.2: completed work items including CRW-21 marked with an asterisk, and the note Issue added to sprint after start time" loading="lazy"></div>
+          <figcaption>Sprint Report for <code>SWP-2026.q4.2</code>. Completed: <code>CRW-16</code> (5), <code>CRW-17</code> (5), <code>CRW-18</code> (3), <code>CRW-20</code> (2) and <code>CRW-21 *</code> (3). The asterisk means “added to sprint after start time”. Not completed: <code>CRW-19</code> (3).</figcaption>
+        </figure>
+        <p>The team <b>committed 18</b> points and <b>completed 18</b>. Perfect sprint? Not quite. <code>CRW-19</code> (3 points) didn't finish, and Bug <code>CRW-21</code> “Swap list shows cancelled swaps” (3 points) arrived mid-sprint and did. The totals match; the work doesn't. Say what the report shows, and leave the “why” to the team.</p>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…/CRW/boards/60/reports/velocity</span></div>
+          <img src="assets/img/crw-velocity-swp.jpg" alt="Velocity chart for the Swap Squad: commitment and completed bars of 21 and 21, 18 and 18, 21 and 16, with Average 18.33" loading="lazy"></div>
+          <figcaption>Swap Squad velocity: q4.1 21 / 21, q4.2 18 / 18, q4.3 21 / 16. Average completed: <b>18.33</b>.</figcaption>
+        </figure>
+      </article>
+
+      <div class="callout demo" id="demo"><strong>Instructor demo · 10 min</strong>
+        <ol>
+          <li>Quick search for <code>CRW-25</code>, then open the work item search page. In <b>Basic</b>: Assignee = Current user, Status category ≠ Done. Switch to <b>JQL</b> to show the same query. <b>Save filter</b> as “My open work”, star it, show it in the sidebar.</li>
+          <li>Open <a data-jira="/jira/software/c/projects/CRW/boards/60">board 60 ↗</a>. “Where is <code>CRW-29</code>?” Run the <em>Team is EMPTY</em> query, open <code>CRW-29</code>, point at the missing Team row.</li>
+          <li>Run <code>Team = "Swap Squad"</code>: no error, no results. Rebuild it from the basic Team dropdown to get the id.</li>
+          <li>Open <b>Dashboards</b> and add a <b>Filter results</b> gadget to a personal dashboard, using the saved filter.</li>
+          <li>Board 60 → <b>Reports → Sprint report</b> → <code>SWP-2026.q4.2</code>. Read completed, not completed and the asterisk. Then <b>Velocity</b>: 18.33. Mention once why closed-sprint burndowns look squashed here.</li>
+        </ol>
+      </div>
+
+      <article class="mission" id="m5-lab" data-miles="400">
+        <div class="mission-head">
+          <div><span class="mcode">LAB M5 · 20 MIN · IN YOUR SEAT {SEAT}</span><h3>Explain why the board hides the item</h3></div>
+          <span class="turb" title="Difficulty"><i class="on"></i><i class="on"></i><i></i><i></i> Turbulence</span>
+        </div>
+        <div class="mission-body">
+          <div class="brief"><b>Brief</b> Your seat started with 16 items, but your board and backlog show fewer. Find your open work and save the view, track down the missing seat item, and read a real Sprint Report without guessing causes. <b>Only change items in your own seat. CRW is read-only:</b> you diagnose <code>CRW-29</code> but don't fix it.</div>
+          <ol class="steps">
+            <li><b>Find your assigned items and save the view.</b> Open Jira's work item search: in the sidebar, <b>Filters → View all work items</b>. In <b>Basic</b> mode set Space = Crew Practice Lab, Assignee = Current user, and exclude Done. You should see the Story you created in Module 3. Switch to <b>JQL</b> to compare with the query below. Click <b>Save filter</b>, name it <code>L{SEAT} · My open lab work</code>, star it, and copy the address with <code>filter=</code> in it.
+              <pre data-jql data-label="My open lab work">project = CRP AND assignee = currentUser() AND statusCategory != Done ORDER BY updated DESC</pre></li>
+            <li><b>Locate the seeded item missing from your board.</b> Every seat item's summary starts with <code>L{SEAT}</code>. Run the query below; it finds items with your prefix but without your exact label. Open the result and inspect its <b>Team</b>, <b>Sprint</b>, <b>Status</b> and <b>Labels</b>. Compare with your board's filter (<code>project = CRP AND labels = lab-{SEAT}</code>) and name the clause that drops it. Then fix it: in Labels, remove the wrong label and add <code>lab-{SEAT}</code>. Refresh <a data-seat-board="/backlog">your backlog ↗</a> and find it.
+              <pre data-jql data-label="Prefix without the label">project = CRP AND summary ~ "L{SEAT}" AND labels != lab-{SEAT}</pre>
+              Now do the same diagnosis, read-only, for <a data-jira="/browse/CRW-29">CRW-29 ↗</a> against <a data-jira="/jira/software/c/projects/CRW/boards/60">board 60 ↗</a>. Write down what you would ask the Swap Squad to change.</li>
+            <li><b>Read the Sprint Report and describe progress without guessing.</b> Open the <a data-jira="/jira/software/c/projects/CRW/boards/60/reports/sprint-retrospective?sprint=49">SWP-2026.q4.2 Sprint Report ↗</a>. Sort each claim below: is it supported by the report, contradicted by it, or something the report can't tell you? Then write two or three sentences on completed and remaining work in the learner output, using only what the report shows.
+              <div class="sort-game" data-id="m5-claims" data-miles="150" id="claims">
+                <div class="sort-card" data-answer="Supported"><p><b>1.</b> The Swap Squad completed 18 story points in SWP-2026.q4.2.</p><div class="choices"><button type="button">Supported</button><button type="button">Contradicted</button><button type="button">Can't tell from the report</button></div><div class="why">Completed: CRW-16 (5) + CRW-17 (5) + CRW-18 (3) + CRW-20 (2) + CRW-21 (3) = 18.</div></div>
+                <div class="sort-card" data-answer="Supported"><p><b>2.</b> CRW-21 was added to the sprint after it started.</p><div class="choices"><button type="button">Supported</button><button type="button">Contradicted</button><button type="button">Can't tell from the report</button></div><div class="why">The asterisk on CRW-21 and the footnote “Issue added to sprint after start time”.</div></div>
+                <div class="sort-card" data-answer="Contradicted"><p><b>3.</b> The team delivered exactly the work it planned at sprint start.</p><div class="choices"><button type="button">Supported</button><button type="button">Contradicted</button><button type="button">Can't tell from the report</button></div><div class="why">The totals match (18 and 18), but CRW-19 didn't finish and CRW-21 wasn't in the plan. Same number, different work.</div></div>
+                <div class="sort-card" data-answer="Supported"><p><b>4.</b> CRW-19 (3 points) was not completed in this sprint.</p><div class="choices"><button type="button">Supported</button><button type="button">Contradicted</button><button type="button">Can't tell from the report</button></div><div class="why">It's listed under work not completed, in Development at sprint close. It finished in the next sprint.</div></div>
+                <div class="sort-card" data-answer="Can't tell from the report"><p><b>5.</b> CRW-19 slipped because the developer was busy fixing CRW-21.</p><div class="choices"><button type="button">Supported</button><button type="button">Contradicted</button><button type="button">Can't tell from the report</button></div><div class="why">Plausible, but the report shows <em>what</em> happened, not <em>why</em>. Ask the team before you write it down.</div></div>
+                <div class="sort-card" data-answer="Can't tell from the report"><p><b>6.</b> With an average velocity of 18.33, the team will complete 18 points in the current sprint.</p><div class="choices"><button type="button">Supported</button><button type="button">Contradicted</button><button type="button">Can't tell from the report</button></div><div class="why">The average is history. It helps planning, but no report predicts the current sprint's result.</div></div>
+                <div class="game-score" aria-live="polite"></div>
+                <button class="btn btn-sm reset" type="button" style="color:var(--blue-600);margin-top:6px">Reset the claims</button>
+              </div></li>
+          </ol>
+
+          <pre data-jql data-label="Check your work: everything in your seat with your label">project = CRP AND labels = lab-{SEAT} ORDER BY key ASC</pre>
+
+          <details class="reveal"><summary>Debrief: what a strong answer looks like</summary><div>
+            <p><b>Search link:</b> a saved, starred filter called <code>L{SEAT} · My open lab work</code>, shared as its <code>/issues/?filter=…</code> address, showing at least your Module 3 Story.</p>
+            <p><b>Seat item:</b> <span data-seat-key="14"></span> “L{SEAT} · Allow partial-trip swaps”, Team Refinement, no sprint, no estimate. Its label is <code>lab-{SEAT}-swaps</code> instead of <code>lab-{SEAT}</code>, so the board filter <code>labels = lab-{SEAT}</code> drops it. Status and sprint are fine. After relabelling, it appears in the backlog.</p>
+            <p><b>CRW-29:</b> in active sprint <code>SWP-2026.q4.4</code>, status Development, 2 points, but <b>Team is empty</b>. Board 60 filters on the Swap Squad's team id, so the board, its Sprint Report and its velocity all leave it out. Ask the Swap Squad to set Team = Swap Squad (the service-desk handoff from <code>KAN-4</code> never set it).</p>
+            <p><b>Progress summary:</b> “In SWP-2026.q4.2 the Swap Squad completed 18 of 18 committed points, but not the same work: CRW-19 (3 points) was not completed and Bug CRW-21 (3 points) was added after the sprint started and completed. The report doesn't say why CRW-19 slipped.” Claims: 1 Supported, 2 Supported, 3 Contradicted, 4 Supported, 5 and 6 Can't tell.</p>
+          </div></details>
+
+          <div class="evidence" data-evidence="m5">
+            <h4>Learner output · Module 5</h4>
+            <p class="hint">A reusable search link and a source-backed explanation of the item's visibility and the team's progress.</p>
+            <label for="m5-link">Your saved filter link</label><input type="text" id="m5-link" data-field="link" placeholder="https://…/issues/?filter=…">
+            <label for="m5-vis">Why the items were hidden (your seat item and CRW-29), with the fields you checked</label><textarea id="m5-vis" data-field="visibility"></textarea>
+            <label for="m5-prog">SWP-2026.q4.2: completed and remaining work, without guessing causes</label><textarea id="m5-prog" data-field="progress"></textarea>
+            <label for="m5-mode">How did you do this lab?</label><select id="m5-mode" data-field="mode" style="width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--ice-50)"><option value="">Choose…</option><option>Practiced in Jira</option><option>Observed in an instructor walkthrough (access gap)</option></select>
+          </div>
+        </div>
+        <div class="mission-foot"><span class="miles-tag">+400 mi</span><button class="complete-btn" type="button">Mark lab complete</button></div>
+      </article>
+
+      <section class="quiz" id="check" data-id="m5" data-pass="75" data-miles="200" style="padding:24px">
+        <h2 style="margin-top:0">Checkpoint</h2>
+        <div class="q"><p class="prompt">1. <code>project = CRW AND Team = "Swap Squad"</code> runs without an error but returns nothing. Why?</p><div class="opts">
+          <button class="opt" type="button" data-right>In JQL the Team field needs the team's id; the name matches nothing.</button>
+          <button class="opt" type="button">The Swap Squad has no work in CRW.</button>
+          <button class="opt" type="button">You don't have permission to see the Swap Squad.</button>
+          <button class="opt" type="button">Team names must be in single quotes.</button></div>
+          <div class="why">With the id, the same question returns 38 items. Build Team clauses from the basic filter's dropdown to get the id.</div></div>
+        <div class="q"><p class="prompt">2. CRW-29 is in the active sprint SWP-2026.q4.4 but isn't on board 60. What's the cause?</p><div class="opts">
+          <button class="opt" type="button" data-right>Its Team field is empty, and board 60's filter selects by Team.</button>
+          <button class="opt" type="button">Its status, Development, isn't mapped to a column.</button>
+          <button class="opt" type="button">It's not in a sprint.</button>
+          <button class="opt" type="button">Sprint boards hide items with 2 points or fewer.</button></div>
+          <div class="why">Status and sprint are fine; the Team is missing. The same gap removes its points from the board's reports.</div></div>
+        <div class="q"><p class="prompt">3. The SWP-2026.q4.2 Sprint Report shows 18 points committed and 18 completed. What can you honestly say?</p><div class="opts">
+          <button class="opt" type="button" data-right>18 points were completed, but not the planned set: CRW-19 didn't finish and CRW-21 was added mid-sprint.</button>
+          <button class="opt" type="button">The team delivered exactly what it planned.</button>
+          <button class="opt" type="button">The team was slowed down by the CRW-21 Bug.</button>
+          <button class="opt" type="button">The team will complete 18 points every sprint.</button></div>
+          <div class="why">State what the report shows. The cause of CRW-19's slip isn't in the report.</div></div>
+        <div class="q"><p class="prompt">4. You want a search you can rerun every Monday and send to your team lead. What do you do?</p><div class="opts">
+          <button class="opt" type="button" data-right>Save it as a filter, star it, and share the filter's link.</button>
+          <button class="opt" type="button">Take a screenshot of the results each Monday.</button>
+          <button class="opt" type="button">Bookmark the board.</button>
+          <button class="opt" type="button">Ask Rovo the same question each week.</button></div>
+          <div class="why">A saved filter's link always shows live results, with <code>currentUser()</code> adapting to whoever opens it.</div></div>
+        <div class="q"><p class="prompt">5. What unit does the Swap Squad's Velocity chart count?</p><div class="opts">
+          <button class="opt" type="button" data-right>Story Points, the board's estimation statistic.</button>
+          <button class="opt" type="button">Hours logged.</button>
+          <button class="opt" type="button">Number of work items.</button>
+          <button class="opt" type="button">Days in the sprint.</button></div>
+          <div class="why">The CRW boards estimate in Story Points. Velocity 18.33 means about 18 points per sprint, not hours.</div></div>
+        <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
+      </section>
+
+      <nav class="module-nav" aria-label="Module navigation">
+        <a class="prev" href="m4.html"><small>Previous</small><b>M4 · Follow work through the boards</b></a>
+        <a class="next" href="m6.html"><small>Next</small><b>M6 · Use Rovo Search and Chat</b></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js?v=1"></script>
+<script src="assets/js/site.js?v=1"></script>
+<script src="assets/js/widgets.js?v=1"></script>
+<script>
+(function () {
+  "use strict";
+  var CA = window.CA, CAW = window.CAW, esc = CA.esc;
+  var seat = CA.seat() || "NN";
+  var seatItem = CAW.seatKey(14) || "your seat's item";
+  var CASES = [
+    { title: "CRW-29 is in the Swap Squad's active sprint but not on board 60.",
+      board: "Board 60 · SWP - Sprint Execution",
+      clauses: ["project = CRW", "Team = 7ab46d0b-f5d5-4c27-9d3b-648ed1c6c67e", "issuetype not in (Initiative, Epic, Risk)", "Column mapping: status Development → Development column", "Board view: active sprint only"],
+      right: 1,
+      facts: [["Space", "CRW ✓"], ["Team", "(empty)"], ["Work type", "not Initiative, Epic or Risk ✓"], ["Status", "Development ✓"], ["Sprint", "SWP-2026.q4.4 (active) ✓"]],
+      ok: "Right. No Team means the Team clause drops it. Everything else passes. Fix (by the Swap Squad, not you): set Team = Swap Squad.",
+      no: "That clause passes for CRW-29. Check which of its fields is empty." },
+    { title: "“L" + seat + " · Allow partial-trip swaps” (" + seatItem + ") is in your seat but not on your board.",
+      board: "Lab " + seat + " - Practice Board (Scrum)",
+      clauses: ["project = CRP", "labels = lab-" + seat, "Column mapping: status Team Refinement → Refinement column", "Backlog view: unplanned work shown in the Backlog section"],
+      right: 1,
+      facts: [["Space", "CRP ✓"], ["Labels", "lab-" + seat + "-swaps"], ["Status", "Team Refinement ✓"], ["Sprint", "none (backlog) ✓"], ["Summary prefix", "L" + seat + " ✓"]],
+      ok: "Right. The label is lab-" + seat + "-swaps, and the filter wants exactly lab-" + seat + ". Labels are spelled, not chosen. Fix it in your seat.",
+      no: "That part passes. Compare the label on the item with the label in the filter, character by character." },
+    { title: "CRW-38 “Show legality warnings inline while picking trips” belongs to the Swap Squad but never appears on board 60.",
+      board: "Board 60 · SWP - Sprint Execution",
+      clauses: ["project = CRW", "Team = 7ab46d0b-f5d5-4c27-9d3b-648ed1c6c67e", "issuetype not in (Initiative, Epic, Risk)", "Column mapping: status Product Refinement → (no column)"],
+      right: 3,
+      facts: [["Space", "CRW ✓"], ["Team", "Swap Squad ✓"], ["Work type", "Story ✓"], ["Status", "Product Refinement"], ["Sprint", "none"]],
+      ok: "Right. It passes the filter, but board 60 has no column for refinement statuses. That's by design: it lives on board 61, the readiness board.",
+      no: "That clause passes for CRW-38. Look at its status, and at board 60's columns." }
+  ];
+  var solved = CA.store.get("m5-xray", {});
+  var panel = document.getElementById("xr-panel");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".xray-tabs button"));
+  function score() {
+    var n = Object.keys(solved).length;
+    document.getElementById("xr-score").textContent = n + " of 3 solved";
+    if (n === 3) CA.awardOnce("game:m5-xray", 100, "Board filter X-ray");
+  }
+  function render(i) {
+    var c = CASES[i];
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.c == i ? "true" : "false"); });
+    panel.innerHTML = '<p class="xray-case"><b>Case ' + (i + 1) + ".</b> " + esc(c.title) + '</p><div class="xray-grid"><div><h4>' + esc(c.board) + ' · filter and mapping</h4><div class="clauses">' +
+      c.clauses.map(function (cl, j) { return '<button type="button" data-j="' + j + '">' + esc(cl) + "</button>"; }).join("") +
+      '</div></div><div><h4>The item\'s fields</h4><ul class="facts-list">' + c.facts.map(function (f) { return "<li><b>" + esc(f[0]) + "</b><span>" + esc(f[1]) + "</span></li>"; }).join("") +
+      '</ul></div></div><div class="xray-fb" aria-live="polite"></div>';
+    var fb = panel.querySelector(".xray-fb");
+    Array.prototype.forEach.call(panel.querySelectorAll(".clauses button"), function (b) {
+      b.addEventListener("click", function () {
+        var j = +b.dataset.j;
+        if (j === c.right) {
+          b.classList.add("right"); fb.className = "xray-fb show ok"; fb.textContent = c.ok;
+          solved[i] = true; CA.store.set("m5-xray", solved); score();
+        } else { b.classList.add("wrong"); fb.className = "xray-fb show no"; fb.textContent = c.no; }
+      });
+    });
+    if (solved[i]) { panel.querySelectorAll(".clauses button")[c.right].classList.add("right"); fb.className = "xray-fb show ok"; fb.textContent = c.ok; }
+  }
+  tabs.forEach(function (t) { t.addEventListener("click", function () { render(+t.dataset.c); }); });
+  render(0); score();
+})();
+</script>
+</body>
+</html>
