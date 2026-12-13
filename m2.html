@@ -7,7 +7,7 @@
 <meta name="description" content="Module 2 of Getting to Know Jira and Rovo: classify work consistently, read the Initiative, Epic, Story hierarchy and identify the owning team and escalation path.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .tree { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 18px; margin: 16px 0 24px; align-items: start; }
@@ -81,6 +81,7 @@
         <li><a href="#l4">A standard work item</a></li>
         <li><a href="#demo">Instructor demo</a></li>
         <li><a href="#m2-lab">Lab: Choose the record</a></li>
+        <li><a href="#recap">Module recap</a></li>
         <li><a href="#check">Checkpoint</a></li>
       </ol>
     </aside>
@@ -122,7 +123,7 @@
           <figcaption>Initiative <code>CRW-1</code> lists its child Epics and their stages. Initiatives and Epics carry portfolio fields (Expected Business Impact, Portfolio Size, Lean Canvas, PPM Reference) that Stories don't have.</figcaption>
         </figure>
 
-        <p>Walk the tree with a filter. The first query lists the Stories directly under the Epic. The second uses a Premium function that walks the whole tree under the Initiative and keeps the Epics: it returns 6 (<code>CRW-3</code>, <code>CRW-4</code>, <code>CRW-5</code>, <code>CRW-6</code>, <code>CRW-9</code>, <code>CRW-11</code>).</p>
+        <p>Walk the tree with a filter. The first query lists only the items directly under the Epic (its direct children). The second uses <code>portfolioChildIssuesOf</code>, a Jira Premium function that walks the whole tree under the Initiative; <code>issuetype = Epic</code> keeps just the Epics. It returns 6 (<code>CRW-3</code>, <code>CRW-4</code>, <code>CRW-5</code>, <code>CRW-6</code>, <code>CRW-9</code>, <code>CRW-11</code>).</p>
         <pre data-jql data-label="Direct children of the Epic">parent = CRW-3 ORDER BY status ASC</pre>
         <pre data-jql data-label="Every Epic under the Initiative (6)">issue in portfolioChildIssuesOf("CRW-1") AND issuetype = Epic</pre>
 
@@ -132,6 +133,28 @@
           <img src="assets/img/hierarchy-settings.jpg" alt="Jira settings page for the work type hierarchy showing Initiative above Epic, Epic above Story, and Subtask below Story" loading="lazy"></div>
           <figcaption>Administrators set the levels once for the whole site (Settings → Work items → Work type hierarchy). You never change this; it is why every space on the site nests the same way.</figcaption>
         </figure>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Work nests: <b>Initiative → Epic → Story</b> (or another level-0 type) <b>→ Sub-task</b>. The work type decides the level.</li>
+            <li>Every item points to a <b>parent one level up</b>: <code>CRW-25</code> → <code>CRW-3</code> → <code>CRW-1</code>.</li>
+            <li><code>parent = …</code> lists <b>direct children</b> only. <code>portfolioChildIssuesOf</code> walks the <b>whole tree</b> below an item.</li>
+            <li><b>Designated portfolio roles</b> create Initiatives. If you think one is needed, raise it with your Product Owner.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m2-l1">
+          <div class="q"><p class="prompt">You need every work item under Initiative <code>CRW-1</code>: its Epics and all their Stories. Which query fits?</p><div class="opts">
+            <button class="opt" type="button" data-right><code>issue in portfolioChildIssuesOf("CRW-1")</code></button>
+            <button class="opt" type="button" data-hint="parent = only reaches one level down, so no Stories come back."><code>parent = CRW-1 AND issuetype in (Epic, Story)</code></button>
+            <button class="opt" type="button" data-hint="That returns every Epic and Story in CRW, under any Initiative or none."><code>project = CRW AND issuetype in (Epic, Story)</code></button>
+          </div><div class="why">The Premium function walks down through every level under <code>CRW-1</code>. <code>parent =</code> stops at the direct children, here the Epics.</div></div>
+          <div class="q"><p class="prompt">You're writing a new Story about swap requests. Which kind of item should be its parent?</p><div class="opts">
+            <button class="opt" type="button" data-right>An Epic, such as CRW-3 Shift Swap Self-Service.</button>
+            <button class="opt" type="button" data-hint="A parent is exactly one level up. An Initiative is two levels above a Story.">An Initiative, such as CRW-1 Crew Self-Service 2027.</button>
+            <button class="opt" type="button" data-hint="Stories are level 0. Only Sub-tasks sit below them.">Another Story, such as CRW-25 Submit a swap request.</button>
+          </div><div class="why">A Story is level 0, so its parent is one level up: an Epic. The Epic in turn points to its Initiative.</div></div>
+        </div>
       </article>
 
       <article class="lesson" id="l2">
@@ -157,6 +180,34 @@
           <div><h4>Impediment</h4><p><b>It's happening and we're stuck.</b> Only someone outside the team can fix it, so it is escalated.</p><p class="muted">“The vendor hasn't issued credentials.” → CRW-46, escalated.</p></div>
         </div>
         <div class="callout tip"><strong>The one-question test</strong><p>Ask “<b>Who can remove this?</b>” If the team can, by learning something, it is a <b>Spike</b>. If nobody needs to act yet, it is a <b>Risk</b>. If someone outside the team must act now, it is an <b>Impediment</b>.</p></div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>The work type decides which <b>reports, boards and filters</b> count an item. A broken thing logged as a Task vanishes from Bug counts.</li>
+            <li><b>Story</b>: users notice and value it. <b>Task</b>: necessary work users don't see. <b>Bug</b>: behaves differently from what was expected.</li>
+            <li><b>Spike</b>: we don't know. <b>Risk</b>: it might happen. <b>Impediment</b>: it's happening and we're stuck.</li>
+            <li>Ask “<b>Who can remove this?</b>” The team, by learning: Spike. Nobody needs to act yet: Risk. Someone outside, now: Impediment.</li>
+            <li>An <b>Improvement</b> changes how the team works. It comes with an owner and a review date.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m2-l2">
+          <div class="q"><p class="prompt">A teammate logs “Crew app crashes when opening a swap” as a Task to save time. What's the problem?</p><div class="opts">
+            <button class="opt" type="button" data-right>It's a Bug, and as a Task it won't appear in any Bug count.</button>
+            <button class="opt" type="button" data-hint="Reports, boards and filters treat each work type differently.">Nothing; Task and Bug are two names for the same kind of record.</button>
+            <button class="opt" type="button" data-hint="A Story adds value users notice. A crash is behaviour that differs from expected.">It should be a Story, because crew members notice the crash.</button>
+          </div><div class="why">A crash is behaviour that differs from what was expected, so it's a Bug. Logged as a Task, it disappears from every Bug count and Bug filter.</div></div>
+          <div class="q"><p class="prompt">In planning, someone says: “The union might not approve the swap policy before launch.” Nothing is blocked yet. Which record fits?</p><div class="opts">
+            <button class="opt" type="button" data-right>A Risk, with an owner and a ROAM treatment.</button>
+            <button class="opt" type="button" data-hint="Nothing is blocked yet, so there is nothing to escalate today.">An Impediment, escalated to leadership today.</button>
+            <button class="opt" type="button" data-hint="The team can't find this out itself by researching or measuring.">A Spike, time-boxed so the team can research it.</button>
+          </div><div class="why">It <em>might</em> happen and nobody is stuck yet. A Risk gets an owner who watches it and a treatment: Resolved, Owned, Accepted or Mitigated.</div></div>
+          <div class="q"><p class="prompt">Which request is best recorded as a <b>Task</b> rather than a Story?</p><div class="opts">
+            <button class="opt" type="button" data-right>Upgrade the test server's operating system before support ends.</button>
+            <button class="opt" type="button" data-hint="A crew member notices and values this, so it's a Story.">Crew can filter their own swap list by home base before picking a trip.</button>
+            <button class="opt" type="button" data-hint="Schedulers are users too. They notice and value this, so it's a Story.">Schedulers see which swaps need their approval first each morning.</button>
+          </div><div class="why">No user sees a server upgrade, but the work still has to happen. That's what a Task is for.</div></div>
+        </div>
       </article>
 
       <article class="lesson" id="l3">
@@ -184,14 +235,47 @@
           <li>The team hits something it can't remove (no vendor credentials, so no testing).</li>
           <li>Someone records an <b>Impediment</b> (<code>CRW-46</code>), sets priority, and <b>links</b> it: <em>blocks</em> <code>CRW-25</code>.</li>
           <li>Both items are <b>flagged</b> so they appear in the Blocked lane on the board.</li>
-          <li>The Scrum Master escalates to the people who can act (here Vendor Management, on 18 Nov), records that in the description with the date it's needed (25 Nov), and adds the label <code>escalated</code>.</li>
+          <li>The Scrum Master escalates to the people who can act (here Vendor Management, on 18 Nov). They record that in the description with the date it's needed (25 Nov) and add the label <code>escalated</code>.</li>
           <li>Stand-up checks the Blocked lane every day until the Impediment is resolved and the flags come off.</li>
         </ol>
+
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/browse/CRW-46</span></div>
+          <img src="assets/img/crw-46-impediment.jpg" alt="Impediment CRW-46 Rules vendor sandbox credentials not issued: flagged, priority Highest, label escalated, Team Swap Squad, description naming Vendor Management on 18 Nov and needed by 25 Nov, and a blocks link to CRW-25" loading="lazy"></div>
+          <figcaption>The whole escalation path on one record: the red flag, <b>Highest</b> priority, the <code>escalated</code> label, who it went to and when it is needed by, and the <em>blocks</em> link to CRW-25.</figcaption>
+        </figure>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li><b>Team</b>: who owns it (boards and reports select by it). <b>Assignee</b>: who's doing it now. <b>Reporter</b>: who raised it.</li>
+            <li>A new Story usually takes the <b>team of its Epic</b>.</li>
+            <li>Use <b>blocks</b> when one item can't finish until another does, and <b>relates to</b> for context with no waiting.</li>
+            <li>To escalate: record an <b>Impediment</b>, <b>link</b> it as blocking, <b>flag</b> both, escalate with a need-by date, and check the Blocked lane daily.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m2-l3">
+          <div class="q"><p class="prompt">A Story's description is unclear. The Assignee says they only picked it up this morning. Who should you ask what was meant?</p><div class="opts">
+            <button class="opt" type="button" data-right>The Reporter, the person who raised it.</button>
+            <button class="opt" type="button" data-hint="The Assignee is whoever is doing the work now. They may not have raised it.">The Assignee, who must have written it.</button>
+            <button class="opt" type="button" data-hint="Team says which team owns the work, not who raised it.">Anyone on the owning team, since they wrote it.</button>
+          </div><div class="why">The Reporter raised the item, so they know what they meant. The Assignee changes as work moves.</div></div>
+          <div class="q"><p class="prompt">The Alerts Squad can't finish testing <code>CRW-58</code> until <code>CRW-22</code> is done. How should the link read on <code>CRW-22</code>?</p><div class="opts">
+            <button class="opt" type="button" data-right>CRW-22 <b>blocks</b> CRW-58</button>
+            <button class="opt" type="button" data-hint="The item doing the waiting is the one that is blocked.">CRW-22 <b>is blocked by</b> CRW-58</button>
+            <button class="opt" type="button" data-hint="Relates to is context with no waiting. Here someone is waiting.">CRW-22 <b>relates to</b> CRW-58</button>
+          </div><div class="why"><code>CRW-22</code> has to finish first, so it blocks <code>CRW-58</code>. Open <code>CRW-58</code> and the same link reads “is blocked by CRW-22”.</div></div>
+          <div class="q"><p class="prompt"><code>CRW-46</code> was escalated to Vendor Management on 18 Nov. What keeps it visible to the team until the credentials arrive?</p><div class="opts">
+            <button class="opt" type="button" data-right>Both items stay flagged in the Blocked lane that stand-up checks.</button>
+            <button class="opt" type="button" data-hint="Escalating hands over the action, not the record. It stays open until resolved.">Closing CRW-46, since Vendor Management owns the problem from now on.</button>
+            <button class="opt" type="button" data-hint="Only one person would see it. The Blocked lane is visible to the whole team.">A reminder in the Scrum Master's personal calendar for 25 Nov.</button>
+          </div><div class="why">The flags put <code>CRW-25</code> and <code>CRW-46</code> in the Blocked lane. Stand-up looks there every day until the Impediment is resolved and the flags come off.</div></div>
+        </div>
       </article>
 
       <article class="lesson" id="l4">
         <h2><span class="lesson-code">M2.4</span> A standard work item: Golden Template orientation</h2>
-        <p>The <b>Golden Template</b> is the standard team setup your organization starts from. Module 4 and the Intermediate course go deeper; here is the part you need on day one: which fields a standard Story carries, and <b>when</b> each one must be filled. The training site uses the Crew example template (your organization confirms it matches the approved Golden Template).</p>
+        <p>The <b>Golden Template</b> is the standard team setup your organization starts from. Module 4 and the Intermediate course go deeper. Here is the part you need on day one: which fields a standard Story carries, and <b>when</b> each one must be filled. The training site uses the Crew example template; your organization confirms it matches the approved Golden Template.</p>
         <div class="table-wrap"><table class="data">
           <thead><tr><th scope="col">Field</th><th scope="col">When</th><th scope="col">Who usually sets it</th><th scope="col">CRW-25 has</th></tr></thead>
           <tbody>
@@ -209,6 +293,28 @@
           </tbody>
         </table></div>
         <p>The <a href="reference.html#fields">required-field checklist</a> in the reference sheets has the same table in printable form.</p>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Set <b>work type, summary, parent and Team at create</b>. Without a Team, the item misses the team's boards.</li>
+            <li><b>Acceptance criteria</b> are written before Team Refinement ends, by the Product Owner with the team.</li>
+            <li><b>Story Points</b> come from <b>the team, in refinement</b>, before Ready. Not from whoever created the item.</li>
+            <li><b>Sprint</b> is set at sprint planning and <b>Assignee</b> when work starts. Empty before then is normal.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m2-l4">
+          <div class="q"><p class="prompt">You've just created a Story. A colleague says, “Put 5 Story Points on it so it looks ready.” What do you do?</p><div class="opts">
+            <button class="opt" type="button" data-right>Leave it empty. The team estimates it in refinement, before Ready.</button>
+            <button class="opt" type="button" data-hint="Story Points are the team's estimate, not the creator's.">Add 5 points now; whoever creates an item is the one who sets its estimate.</button>
+            <button class="opt" type="button" data-hint="The team chooses the sprint at sprint planning, not at create.">Add the points and a sprint, so it's planned straight away.</button>
+          </div><div class="why">The estimate belongs to the team that will build it, agreed in refinement. A number added to look ready hides that nobody has sized it.</div></div>
+          <div class="q"><p class="prompt">A new Story has a summary, description and parent. Team, Sprint and Assignee are empty. Which gap should you fix now?</p><div class="opts">
+            <button class="opt" type="button" data-right>Team: it's set at create, or team boards miss the item.</button>
+            <button class="opt" type="button" data-hint="Sprint is set at sprint planning, not at create.">Sprint: every Story needs one from the day it's created.</button>
+            <button class="opt" type="button" data-hint="Assignee stays empty until someone starts the work. Team says who owns it.">Assignee: an empty one means nobody owns the work.</button>
+          </div><div class="why">The template sets Team at create. Sprint comes at sprint planning and Assignee when work starts, so those can wait.</div></div>
+        </div>
       </article>
 
       <div class="callout demo" id="demo"><strong>Instructor demo · 10 min</strong>
@@ -281,6 +387,11 @@
         <div class="mission-foot"><span class="miles-tag">+350 mi</span><button class="complete-btn" type="button">Mark lab complete</button></div>
       </article>
 
+      <section class="recap" id="recap" data-recap>
+        <h2>Module recap</h2>
+        <p class="muted">Every lesson's key takeaways in one place. Read them before the checkpoint.</p>
+      </section>
+
       <section class="quiz" id="check" data-id="m2" data-pass="75" data-miles="200" style="padding:24px">
         <h2 style="margin-top:0">Checkpoint</h2>
         <div class="q"><p class="prompt">1. Which order is right, from the biggest record to the smallest?</p><div class="opts">
@@ -290,11 +401,11 @@
           <button class="opt" type="button">Story → Epic → Initiative → Sub-task</button></div>
           <div class="why">CRW-1 (Initiative) → CRW-3 (Epic) → CRW-25 (Story). A Sub-task is a step inside one Story.</div></div>
         <div class="q"><p class="prompt">2. The team can't start testing because another department hasn't delivered the sandbox credentials. What do you record?</p><div class="opts">
-          <button class="opt" type="button" data-right>An Impediment, flagged, linked as blocking the affected Story, and escalated to the people who can act.</button>
-          <button class="opt" type="button">A Spike, because the team needs to research the credentials.</button>
-          <button class="opt" type="button">A Risk, because it might delay the release.</button>
-          <button class="opt" type="button">A comment on the Story, and wait.</button></div>
-          <div class="why">It's happening now and only someone outside the team can remove it. That is CRW-46, which blocks CRW-25.</div></div>
+          <button class="opt" type="button" data-right>An Impediment: flagged, linked as blocking the Story, and escalated.</button>
+          <button class="opt" type="button">A Spike, because the team needs to research how to get the credentials.</button>
+          <button class="opt" type="button">A Risk with ROAM status Owned, because it might delay the release.</button>
+          <button class="opt" type="button">A comment on the Story asking for an update, then wait for a reply.</button></div>
+          <div class="why">It's happening now and only someone outside the team can remove it, so it's escalated to the people who can act. That is CRW-46, which blocks CRW-25.</div></div>
         <div class="q"><p class="prompt">3. Which field decides whether a CRW item appears on the Swap Squad's boards?</p><div class="opts">
           <button class="opt" type="button" data-right>Team</button>
           <button class="opt" type="button">Assignee</button>
@@ -304,14 +415,14 @@
         <div class="q"><p class="prompt">4. Nobody knows whether the vendor's API can handle peak load, so the team can't estimate the Story. What's the right record?</p><div class="opts">
           <button class="opt" type="button" data-right>A Spike with a short time box, such as CRW-44's two days.</button>
           <button class="opt" type="button">An Impediment escalated to Vendor Management.</button>
-          <button class="opt" type="button">A Bug against the vendor API.</button>
-          <button class="opt" type="button">An Epic called “API performance”.</button></div>
+          <button class="opt" type="button">A Bug against the vendor API, since it may be too slow.</button>
+          <button class="opt" type="button">An Epic called “API performance” to hold the investigation.</button></div>
           <div class="why">The team can find out itself by measuring. A Spike ends in knowledge that makes the Story estimable.</div></div>
         <div class="q"><p class="prompt">5. You think a new cross-team goal deserves its own Initiative. What do you do?</p><div class="opts">
-          <button class="opt" type="button" data-right>Raise it with your Product Owner; designated portfolio roles create Initiatives.</button>
-          <button class="opt" type="button">Create the Initiative yourself and add your Epics under it.</button>
-          <button class="opt" type="button">Create an Epic and rename it “Initiative”.</button>
-          <button class="opt" type="button">Add the label Initiative to a Story.</button></div>
+          <button class="opt" type="button" data-right>Raise it with your Product Owner; portfolio roles create Initiatives.</button>
+          <button class="opt" type="button">Create the Initiative yourself, then move your team's Epics under it.</button>
+          <button class="opt" type="button">Create an Epic and rename it “Initiative” so it sits at the top.</button>
+          <button class="opt" type="button">Add the label Initiative to a Story so portfolio roles can find it.</button></div>
           <div class="why">In the Crew example template, Initiative creation is role-based. Team members propose; the portfolio role decides and creates.</div></div>
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
@@ -327,8 +438,8 @@
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=1"></script>
-<script src="assets/js/widgets.js?v=1"></script>
+<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/widgets.js?v=2"></script>
 <script>
 (function () {
   "use strict";

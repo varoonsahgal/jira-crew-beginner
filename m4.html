@@ -7,7 +7,7 @@
 <meta name="description" content="Module 4 of Getting to Know Jira and Rovo: how work becomes Ready on the readiness board, moves through delivery and quality review on the sprint board, and how the team's ceremonies use both.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .tool { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-1); margin: 14px 0 20px; overflow: hidden; }
@@ -85,6 +85,7 @@
         <li><a href="#l4">Ceremonies and Improvements</a></li>
         <li><a href="#demo">Instructor demo</a></li>
         <li><a href="#m4-lab">Lab: Decide what is ready</a></li>
+        <li><a href="#recap">Module recap</a></li>
         <li><a href="#check">Checkpoint</a></li>
       </ol>
     </aside>
@@ -100,8 +101,8 @@
         <h2><span class="lesson-code">M4.1</span> Two boards, one flow</h2>
         <p>In the Crew example template every team has <b>two boards</b>. They split one long workflow into two jobs: getting work <b>ready</b>, and getting ready work <b>done</b>.</p>
         <div class="split">
-          <div class="vs"><h4>Backlog Readiness · Kanban (board 61)</h4><p>Columns <b>New Idea → Product Refinement → Team Refinement → Ready</b>. A <b>Kanban</b> board is a continuous flow with no sprints. Product Owner and team pull ideas right until they are ready to build. Draft work-in-progress (WIP) limits: Product Refinement 10, Team Refinement 15.</p></div>
-          <div class="vs"><h4>Sprint Execution · Scrum (board 60)</h4><p>Columns <b>Ready → Development → Ready for eQE → eQE Testing → PO Review → Ready for Release → Done</b>. A <b>Scrum</b> board shows one two-week sprint at a time. Refinement statuses aren't on it at all.</p></div>
+          <div class="vs"><h4>Backlog Readiness · Kanban (board 61)</h4><p>Columns <b>New Idea → Product Refinement → Team Refinement → Ready</b>. A <b>Kanban</b> board is a continuous flow with no sprints. Product Owner and team pull ideas right until they are ready to build. Draft work-in-progress (WIP) limits, the most items a column should hold: Product Refinement 10, Team Refinement 15.</p></div>
+          <div class="vs"><h4>Sprint Execution · Scrum (board 60)</h4><p>Columns <b>Ready → Development → Ready for eQE → eQE Testing → PO Review → Ready for Release → Done</b>. A <b>Scrum</b> board shows one two-week sprint at a time. Refinement statuses aren't on it at all. (<b>eQE</b> is the quality review step; see M4.3.)</p></div>
         </div>
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/jira/software/c/projects/CRW/boards/61</span></div>
@@ -139,6 +140,29 @@
           </div>
         </div>
         <div class="callout tip"><strong>The journey of one Story</strong><p>A Story is born on board 61 in <b>New Idea</b>, moves right through refinement to <b>Ready</b>, and waits in the Ready column. At <b>sprint planning</b> the team adds it to the next sprint; when that sprint starts, the Story leaves board 61 and appears in board 60's <b>Ready</b> column. From there the team moves it to Done. Same work item the whole way; two boards showing different parts of its life.</p></div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Each team has <b>two boards</b>: the readiness <b>Kanban</b> board gets work ready; the sprint <b>Scrum</b> board gets ready work done.</li>
+            <li>Where a Story appears depends on three fields: <b>Team, Status and Sprint</b>.</li>
+            <li>Refinement statuses <b>aren't on the sprint board</b>. Work still being refined only shows on the readiness board.</li>
+            <li>A Ready Story moves to the sprint board <b>when its sprint starts</b>. Until then it waits in board 61's Ready column.</li>
+            <li>Flagged items collect in the <b>Blocked swimlane</b> at the top of the sprint board.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m4-l1">
+          <div class="q"><p class="prompt"><code>CRW-30</code> is Ready and planned into the future sprint <code>SWP-2026.q4.5</code>. Where can you see it today?</p><div class="opts">
+            <button class="opt" type="button" data-right>Board 61's Ready column, and board 60's backlog under q4.5.</button>
+            <button class="opt" type="button" data-hint="The sprint board shows only the active sprint, and q4.5 hasn't started.">Board 60's Ready column, because it already has a sprint.</button>
+            <button class="opt" type="button" data-hint="Planned work stays visible on the readiness board and in the backlog.">Nowhere yet, because planned work stays hidden until its sprint starts.</button>
+          </div><div class="why">Until its sprint starts, a Ready item stays in the Ready buffer on board 61. Board 60's backlog view lists it in the q4.5 box.</div></div>
+          <div class="q"><p class="prompt">You flag a Story that's in Development in the active sprint. What happens to its card on board 60?</p><div class="opts">
+            <button class="opt" type="button" data-right>It moves into the Blocked swimlane at the top of the board.</button>
+            <button class="opt" type="button" data-hint="A flag doesn't change the status. The card moves to the Blocked lane.">It goes back to the Ready column until someone removes the flag.</button>
+            <button class="opt" type="button" data-hint="Board 61 only shows refinement and Ready work outside the active sprint.">It leaves board 60 and appears on the readiness board.</button>
+          </div><div class="why">The Blocked swimlane collects every flagged item, so stand-up sees it first. The status stays Development.</div></div>
+        </div>
       </article>
 
       <article class="lesson" id="l2">
@@ -180,11 +204,39 @@
           </div>
         </div>
         <div class="callout warn"><strong>Three “Ready” items aren't really Ready</strong><p><code>CRW-33</code> (Story), <code>CRW-34</code> (Bug) and <code>CRW-35</code> (Story) sit in the Ready column with no estimate. By the Definition of Ready they belong back in Team Refinement. The reference space isn't covered by the DoR guard; your practice seat is.</p></div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li><b>Ready</b> means the team could start tomorrow <b>without asking anyone anything</b>. The Definition of Ready is the checklist.</li>
+            <li>Ready needs testable AC, a <b>team estimate</b>, Parent and Team set, and dependencies <b>identified and linked</b>.</li>
+            <li>In your seat the <b>DoR guard</b> comments when unestimated work reaches Ready. It <b>reminds; it doesn't block</b>.</li>
+            <li>The <b>order</b> of the Ready column is the plan. The Priority field only signals urgency.</li>
+            <li>Keep <b>2–3 sprints</b> of Ready work: estimated Ready points ÷ velocity. The Swap Squad has 29 ÷ 18.33 ≈ 1.6.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m4-l2">
+          <div class="q"><p class="prompt">Story A tops the Ready column with Priority Medium. Story B sits lower with Priority High. Which does the team plan first?</p><div class="opts">
+            <button class="opt" type="button" data-right>Story A, because the order of the column is the plan.</button>
+            <button class="opt" type="button" data-hint="The Priority field signals urgency. The position in the list is the actual plan.">Story B, because the Priority field outranks position.</button>
+            <button class="opt" type="button" data-hint="Size doesn't set the order. The team ranks the list.">Whichever of the two has more Story Points.</button>
+          </div><div class="why">Top of the list means next. If Story B really is more urgent, the Product Owner moves it up.</div></div>
+          <div class="q"><p class="prompt">Another team has 60 estimated points of Ready work and a velocity of 15. What does the 2–3 sprint guidance say?</p><div class="opts">
+            <button class="opt" type="button" data-right>About 4 sprints: above target; some of it may never be built.</button>
+            <button class="opt" type="button" data-hint="Above 3 sprints, refined work can go stale before anyone builds it.">About 4 sprints: on target, because more Ready work is always safer.</button>
+            <button class="opt" type="button" data-hint="Check the sum: divide the points by the velocity, 60 ÷ 15.">About 2 sprints: on target, so refinement can carry on.</button>
+          </div><div class="why">60 ÷ 15 = 4 sprints, above the 2–3 target. The team may be refining work that won't be built soon.</div></div>
+          <div class="q"><p class="prompt"><code>CRW-33</code> sits in the Ready column with no estimate. The reference space has no DoR guard. What does the Definition of Ready say?</p><div class="opts">
+            <button class="opt" type="button" data-right>It belongs back in Team Refinement until the team estimates it.</button>
+            <button class="opt" type="button" data-hint="The column shows its status, not whether it meets the checklist.">It's Ready, because it's already sitting in the Ready column.</button>
+            <button class="opt" type="button" data-hint="Priority isn't on the checklist. A team estimate is.">It's Ready, provided the Product Owner has already set its Priority.</button>
+          </div><div class="why">A team estimate is on the checklist. Without one, <code>CRW-33</code> is Ready in name only, and it adds nothing to the Ready buffer's points.</div></div>
+        </div>
       </article>
 
       <article class="lesson" id="l3">
         <h2><span class="lesson-code">M4.3</span> Delivery and quality review</h2>
-        <p>Once a sprint starts, work moves right across board 60. Each status has a job and a person who usually moves it on.</p>
+        <p>Once a sprint starts, work moves right across board 60. Each status has a job and an exit criterion: what must be true before the work moves right.</p>
         <div class="table-wrap"><table class="data">
           <thead><tr><th scope="col">Status</th><th scope="col">Means</th><th scope="col">Exit criteria to move right</th><th scope="col">In CRW now</th></tr></thead>
           <tbody>
@@ -204,6 +256,34 @@
         <p>When work can't move, <b>flag it</b> (on the card or the work item: <b>••• → Add flag</b>) and add a comment with the evidence: what's blocking, the link to the blocking item, who is acting and what is needed for the next transition. The flag puts the card in the <b>Blocked</b> swimlane, which every stand-up checks first. Remove the flag when the blocker is gone.</p>
         <pre data-jql data-label="Everything blocked or flagged in CRW (5)">project = CRW AND (Flagged is not EMPTY OR issueLinkType = "is blocked by") AND statusCategory != Done</pre>
         <p class="muted">That returns <code>CRW-4</code>, <code>CRW-25</code>, <code>CRW-46</code>, <code>CRW-58</code> and <code>CRW-73</code>. <code>CRW-58</code> is the Alerts Squad's test of swap-approved notifications: it is blocked by <code>CRW-22</code>, which is still in eQE Testing on the Swap Squad's board. A quality-review queue on one team is a blocker for another.</p>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Each delivery status has an <b>exit criterion</b>. For example, PO Review ends when the <b>Product Owner accepts</b> the work against the AC.</li>
+            <li>Moving to <b>Ready for eQE</b> hands work to testers: add <b>what changed, how to test it and which AC</b> it covers.</li>
+            <li>Jira <b>remembers every move</b>, so a <code>status CHANGED FROM … TO …</code> filter finds work that bounced back.</li>
+            <li>When work can't move, <b>flag it and comment</b>: what blocks it, the link, who's acting. <b>Remove the flag</b> once it's clear.</li>
+            <li>One team's queue can <b>block another team</b>: <code>CRW-22</code> in eQE Testing blocks the Alerts Squad's <code>CRW-58</code>.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m4-l3">
+          <div class="q"><p class="prompt">A developer moves a Story to Ready for eQE with no comment. The tester asks what to test. What was missing?</p><div class="opts">
+            <button class="opt" type="button" data-right>Handoff notes: what changed, how to test it, which AC it covers.</button>
+            <button class="opt" type="button" data-hint="Estimates happen in refinement. The tester needs to know what to check.">A fresh estimate from the tester before testing begins.</button>
+            <button class="opt" type="button" data-hint="PO Review comes after eQE Testing in the flow, not before.">The Product Owner's acceptance, which has to come before any testing.</button>
+          </div><div class="why">Ready for eQE hands the work from developer to tester, so it needs evidence the tester can act on. Without it, testing starts with questions.</div></div>
+          <div class="q"><p class="prompt">The vendor credentials arrive and <code>CRW-25</code> can move again. What should happen to its flag?</p><div class="opts">
+            <button class="opt" type="button" data-right>Remove it, so the card leaves the Blocked lane.</button>
+            <button class="opt" type="button" data-hint="A flag stays until someone removes it, whatever the status.">Nothing; flags clear by themselves when work moves.</button>
+            <button class="opt" type="button" data-hint="A stale flag makes the Blocked lane misleading for everyone at stand-up.">Keep it until sprint end, as a record of the delay.</button>
+          </div><div class="why">The Blocked lane only helps if every card in it is really stuck. Remove the flag as soon as the blocker is gone.</div></div>
+          <div class="q"><p class="prompt">What does <code>project = CRW AND status CHANGED FROM "eQE Testing" TO Development</code> return?</p><div class="opts">
+            <button class="opt" type="button" data-right>Work that failed quality review and went back to Development.</button>
+            <button class="opt" type="button" data-hint="CHANGED looks at past moves, not the current status.">Work that is sitting in eQE Testing right now.</button>
+            <button class="opt" type="button" data-hint="Development comes before eQE Testing, so this move goes backwards.">Work that passed quality review and moved on towards PO Review.</button>
+          </div><div class="why"><code>CHANGED FROM … TO</code> searches the history of moves. In CRW it returns <code>CRW-23</code>, which bounced back once before it passed.</div></div>
+        </div>
       </article>
 
       <article class="lesson" id="l4">
@@ -218,6 +298,29 @@
         </div>
         <h3>From a retro conversation to an Improvement</h3>
         <p>Retro ideas evaporate unless they are written down with an owner. The template records each one as an <b>Improvement</b> work item. Look at <a data-jira="/browse/CRW-45">CRW-45 ↗</a> “Add an eQE pairing slot to sprint planning”: it came from the q4.3 retrospective (label <code>retro-swp-q4.3</code>), it is owned by the Scrum Master, and it sits in <b>Ready</b> so it's <b>considered at the next sprint planning</b> like any other work. The team checks whether it helped at the <b>q4.5 retrospective</b>.</p>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Each ceremony uses a board for one question: <b>stand-up</b> on board 60, Blocked lane first; <b>refinement</b> on board 61.</li>
+            <li><b>Sprint planning</b> pulls the <b>top Ready items</b>, up to what velocity says fits.</li>
+            <li><b>Sprint review</b> shows finished work to stakeholders; the Product Owner accepts or returns it.</li>
+            <li>Record each retro change as an <b>Improvement</b> with an <b>owner</b> and a <b>review date</b>, or it evaporates.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m4-l4">
+          <div class="q"><p class="prompt">Three Stories in Team Refinement still have no estimate. In which ceremony should the team fix that?</p><div class="opts">
+            <button class="opt" type="button" data-right>Refinement, working on board 61.</button>
+            <button class="opt" type="button" data-hint="Stand-up asks what stops sprint work finishing, not how big new work is.">Stand-up, working on board 60.</button>
+            <button class="opt" type="button" data-hint="Sprint review shows finished work to stakeholders.">Sprint review, with stakeholders.</button>
+            <button class="opt" type="button" data-hint="The retro is about how the team works, not about sizing items.">Retrospective, at the sprint's end.</button>
+          </div><div class="why">Refinement is where the team clarifies, splits and estimates work until it meets the Definition of Ready.</div></div>
+          <div class="q"><p class="prompt">At stand-up, where does the team look first on board 60, and why?</p><div class="opts">
+            <button class="opt" type="button" data-right>The Blocked lane, to see what stops the team finishing.</button>
+            <button class="opt" type="button" data-hint="Finishing comes before starting: stand-up reads right to left, Blocked lane first.">The Ready column, to pick up new work before anything else.</button>
+            <button class="opt" type="button" data-hint="Showing finished work is the job of the sprint review.">The Done column, to show stakeholders what was finished.</button>
+          </div><div class="why">Stand-up asks “What stops us finishing?” The Blocked lane answers it; then the team reads the board right to left.</div></div>
+        </div>
       </article>
 
       <div class="callout demo" id="demo"><strong>Instructor demo · 10 min</strong>
@@ -281,37 +384,42 @@
         <div class="mission-foot"><span class="miles-tag">+450 mi</span><button class="complete-btn" type="button">Mark lab complete</button></div>
       </article>
 
+      <section class="recap" id="recap" data-recap>
+        <h2>Module recap</h2>
+        <p class="muted">Every lesson's key takeaways in one place. Read them before the checkpoint.</p>
+      </section>
+
       <section class="quiz" id="check" data-id="m4" data-pass="75" data-miles="200" style="padding:24px">
         <h2 style="margin-top:0">Checkpoint</h2>
         <div class="q"><p class="prompt">1. A Story is in Team Refinement with no sprint. Which Swap Squad board shows it?</p><div class="opts">
           <button class="opt" type="button" data-right>Board 61, Backlog Readiness, in the Team Refinement column.</button>
-          <button class="opt" type="button">Board 60, Sprint Execution, in the Ready column.</button>
-          <button class="opt" type="button">Both boards.</button>
-          <button class="opt" type="button">Neither, until it's estimated.</button></div>
+          <button class="opt" type="button">Board 60, Sprint Execution, in its Ready column waiting for a sprint.</button>
+          <button class="opt" type="button">Both boards, in each board's leftmost column.</button>
+          <button class="opt" type="button">Neither board, until the team has estimated it.</button></div>
           <div class="why">Refinement statuses aren't mapped on the sprint board. The readiness board shows readiness statuses for work not in the active sprint.</div></div>
         <div class="q"><p class="prompt">2. A Story has AC and an estimate, but its description says “depends on the notification service” and nothing is linked. Is it Ready?</p><div class="opts">
           <button class="opt" type="button" data-right>No. Dependencies must be identified and linked before Ready.</button>
-          <button class="opt" type="button">Yes, because it has AC and an estimate.</button>
+          <button class="opt" type="button">Yes, because it already has acceptance criteria and an estimate.</button>
           <button class="opt" type="button">Yes, the team can link it during the sprint.</button>
-          <button class="opt" type="button">It depends on its priority.</button></div>
+          <button class="opt" type="button">Only if its Priority is High or above.</button></div>
           <div class="why">An unlinked dependency is invisible on the boards and in Plans. That's CRW-41 in the reference space and your seat's “Notify both crew members” Story.</div></div>
         <div class="q"><p class="prompt">3. The Swap Squad has 29 estimated points of Ready work and an average velocity of 18.33. Against a 2–3 sprint target, the buffer is…</p><div class="opts">
           <button class="opt" type="button" data-right>About 1.6 sprints: below target, so refinement needs attention.</button>
-          <button class="opt" type="button">About 2.5 sprints: on target.</button>
-          <button class="opt" type="button">About 4 sprints: too much refined work.</button>
-          <button class="opt" type="button">It can't be calculated without Plans.</button></div>
+          <button class="opt" type="button">About 2.5 sprints: on target, so sprint planning is safe for now.</button>
+          <button class="opt" type="button">About 4 sprints: too much refined work is waiting.</button>
+          <button class="opt" type="button">It can't be worked out without Jira Plans.</button></div>
           <div class="why">29 ÷ 18.33 ≈ 1.6. And three items in Ready (CRW-33, CRW-34, CRW-35) have no estimate at all.</div></div>
         <div class="q"><p class="prompt">4. You move an unestimated Story to Ready in your seat. What happens?</p><div class="opts">
-          <button class="opt" type="button" data-right>The move goes through, and within about 20 seconds Automation for Jira comments that Ready needs an estimate.</button>
-          <button class="opt" type="button">Jira blocks the transition with an error.</button>
-          <button class="opt" type="button">Rovo estimates the Story automatically.</button>
-          <button class="opt" type="button">Nothing; Jira doesn't check readiness.</button></div>
+          <button class="opt" type="button" data-right>The move goes through, then an automation comment asks for an estimate.</button>
+          <button class="opt" type="button">Jira blocks the transition with an error until you add Story Points.</button>
+          <button class="opt" type="button">Rovo estimates the Story automatically from similar work items.</button>
+          <button class="opt" type="button">Nothing happens; Jira never checks readiness on its own.</button></div>
           <div class="why">The DoR guard automation reminds rather than blocks. The decision, and the fix, stay with the team.</div></div>
         <div class="q"><p class="prompt">5. In the retrospective the team agrees to add an eQE pairing slot to sprint planning. What makes it actually happen?</p><div class="opts">
-          <button class="opt" type="button" data-right>An Improvement work item with an owner, considered at the next sprint planning and reviewed at the next retro.</button>
-          <button class="opt" type="button">A note in the retro slides.</button>
-          <button class="opt" type="button">A comment on the active sprint's Stories.</button>
-          <button class="opt" type="button">A Risk item with ROAM status Accepted.</button></div>
+          <button class="opt" type="button" data-right>An owned Improvement, considered at the next sprint planning and reviewed at the next retro.</button>
+          <button class="opt" type="button">A note in the retro slides recording that everyone agreed to it, shared after the meeting.</button>
+          <button class="opt" type="button">A comment on each of the active sprint's Stories so the whole team sees it every day.</button>
+          <button class="opt" type="button">A Risk item with ROAM status Accepted, owned by the whole team.</button></div>
           <div class="why">Like CRW-45: visible on the board, owned by the Scrum Master, planned like any other work and checked later.</div></div>
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
@@ -327,8 +435,8 @@
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=1"></script>
-<script src="assets/js/widgets.js?v=1"></script>
+<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/widgets.js?v=2"></script>
 <script>
 (function () {
   "use strict";

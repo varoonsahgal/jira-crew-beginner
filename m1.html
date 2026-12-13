@@ -7,7 +7,7 @@
 <meta name="description" content="Module 1 of Getting to Know Jira and Rovo: find a space, board, backlog and work item, follow a Story to its parent and blocker, and explain the current handoff.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .jmap { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin: 16px 0 10px; }
@@ -73,6 +73,7 @@
         <li><a href="#l3">The service-request handoff</a></li>
         <li><a href="#demo">Instructor demo</a></li>
         <li><a href="#m1-lab">Lab: Find the missing Story</a></li>
+        <li><a href="#recap">Module recap</a></li>
         <li><a href="#check">Checkpoint</a></li>
       </ol>
     </aside>
@@ -117,7 +118,7 @@
             <tr><td><b>Crew Portfolio</b> (64)</td><td>Kanban</td><td>Initiatives and Epics, the big-picture work</td><td><a data-jira="/jira/software/c/projects/CRW/boards/64">Board ↗</a></td></tr>
           </tbody>
         </table></div>
-        <p>Module 4 explains why each team has two boards. For now, remember: <b>the board is not where the work lives</b>. The work lives in the space; a board is a window onto it, chosen by a filter. That is why one work item can appear on two boards, or on none.</p>
+        <p>Module 4 explains why each team has two boards. For now, remember: <b>the board is not where the work lives</b>. The work lives in the space; a board is a window onto it, chosen by a <b>filter</b> (a saved search that picks which items to show). That is why one work item can appear on two boards, or on none.</p>
 
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/jira/software/c/projects/CRW/boards/60/backlog</span></div>
@@ -125,7 +126,30 @@
           <figcaption>The backlog view of board 60. The top box is the active sprint <code>SWP-2026.q4.4</code> with five items; the numbers 5 / 13 / 0 split its 18 story points into not started, in progress and done. Future sprints and unplanned work sit below.</figcaption>
         </figure>
 
-        <div class="callout tip"><strong>Company-managed or team-managed?</strong><p>Look at the address bar. CRW's board address contains <code>/jira/software/<b>c</b>/projects/CRW/</code>. The <code>c</code> means <b>company-managed</b>: Jira administrators configure its work types, fields and workflow, and other spaces can share them. A <b>team-managed</b> space (no <code>/c/</code>) is configured by its own team, so its fields and statuses can differ. Both spaces on this training site are company-managed, which is why they behave the same.</p></div>
+        <div class="callout tip"><strong>Company-managed or team-managed?</strong><p>Look at the address bar. CRW's board address contains <code>/jira/software/<b>c</b>/projects/CRW/</code>. The <code>c</code> means <b>company-managed</b>: Jira administrators configure its work types, fields and workflow, and other spaces can share them. A <b>team-managed</b> space (no <code>/c/</code>) is configured by its own team, so its fields and statuses can differ. Both spaces you use in this course, CRW and CRP, are company-managed, which is why they behave the same.</p></div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>The <b>space</b> holds the work; a <b>board</b> is a filtered window onto it. One item can show on two boards, or none.</li>
+            <li>A key such as <code>CRW-25</code> is the <b>space key plus a number</b>. It never changes, so it's the safest way to point at work.</li>
+            <li>A Scrum board has two views: <b>Board</b> for the active sprint, <b>Backlog</b> for future sprints and unplanned work.</li>
+            <li>The <b>Team</b> field says which team owns an item. One space can hold work for several teams, like CRW's two squads.</li>
+            <li><code>/c/</code> in a board address means <b>company-managed</b>: administrators configure the space, not the team.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m1-l1">
+          <div class="q"><p class="prompt">You open the Crew Portfolio board (64) and Story <code>CRW-25</code> isn't on it. What does that tell you?</p><div class="opts">
+            <button class="opt" type="button" data-right>Nothing's wrong: board 64 only selects Initiatives and Epics.</button>
+            <button class="opt" type="button" data-hint="Work stays in its space whichever board you open. The key still starts with CRW.">CRW-25 has been moved out of the CRW space and into another space.</button>
+            <button class="opt" type="button" data-hint="A board doesn't show everything in the space, only what its filter selects.">CRW-25 was deleted, because every board shows every item in its space.</button>
+          </div><div class="why">Each board shows only what its filter selects. Board 64 is for the big-picture work, so Stories live in CRW without appearing there.</div></div>
+          <div class="q"><p class="prompt">A colleague's board address is <code>…/jira/software/projects/ABC/boards/12</code>, with no <code>/c/</code>. Why might its statuses differ from CRW's?</p><div class="opts">
+            <button class="opt" type="button" data-right>It's team-managed, so its own team configures its fields and statuses.</button>
+            <button class="opt" type="button" data-hint="Both kinds of address contain /projects/. The clue is the missing /c/.">It's an older space, so Jira still calls it a project instead of a space.</button>
+            <button class="opt" type="button" data-hint="Scrum or Kanban is the board type. It doesn't decide who configures the space.">It's a Kanban board, and Kanban boards always use their own statuses.</button>
+          </div><div class="why">No <code>/c/</code> means team-managed: the team sets up its own fields and statuses. CRW and CRP are company-managed, so administrators configure them.</div></div>
+        </div>
       </article>
 
       <article class="lesson" id="l2">
@@ -163,6 +187,29 @@
         </ol>
         <pre data-jql data-label="Find a Story by words in its summary">project = CRW AND summary ~ "trip board"</pre>
         <div class="callout tip"><strong>Why the key beats a screenshot</strong><p>When you share work, share the <b>link</b> (it contains the key, for example <code>…/browse/CRW-25</code>). A link always opens the current state of the work. A screenshot is out of date the moment someone changes the status.</p></div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>The <b>breadcrumb</b> above the summary is the parent. Click it to go up a level.</li>
+            <li>A <b>flag</b> says “stuck”. <b>Linked work items</b> say why: <code>CRW-25</code> is blocked by <code>CRW-46</code>.</li>
+            <li>A link reads <b>both ways</b>: <code>CRW-46</code> blocks <code>CRW-25</code>, so <code>CRW-25</code> shows “is blocked by <code>CRW-46</code>”.</li>
+            <li>Find work by <b>key</b>, by <b>words</b> in the search bar, or with a <b>JQL filter</b> for a precise list.</li>
+            <li>Share the <b>link</b>, not a screenshot. A link always opens the current state of the work.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m1-l2">
+          <div class="q"><p class="prompt">A colleague sends you a screenshot showing <code>CRW-27</code> in Development. What should you do before acting on it?</p><div class="opts">
+            <button class="opt" type="button" data-right>Open the link to CRW-27 and check its current status.</button>
+            <button class="opt" type="button" data-hint="Status changes whenever someone moves the work, not only at sprint end.">Trust it; statuses only change at the end of each sprint.</button>
+            <button class="opt" type="button" data-hint="Any screenshot goes out of date the moment someone moves the work.">Ask the colleague for a newer screenshot of the same item.</button>
+          </div><div class="why">A link always opens the live record. <code>CRW-27</code> is actually in PO Review today, which is exactly how screenshots mislead.</div></div>
+          <div class="q"><p class="prompt">You open <code>CRW-46</code> and see that it <b>blocks</b> <code>CRW-25</code>. What will <code>CRW-25</code> show?</p><div class="opts">
+            <button class="opt" type="button" data-right>Under Linked work items: “is blocked by CRW-46”.</button>
+            <button class="opt" type="button" data-hint="One link appears on both items. Nobody has to add it twice.">Nothing, until someone adds a matching link on CRW-25.</button>
+            <button class="opt" type="button" data-hint="The wording flips: one side blocks, the other side is blocked by.">Under Linked work items: “blocks CRW-46”.</button>
+          </div><div class="why">A link is one relationship seen from both ends. <code>CRW-46</code> <em>blocks</em>; <code>CRW-25</code> <em>is blocked by</em>.</div></div>
+        </div>
       </article>
 
       <article class="lesson" id="l3">
@@ -179,6 +226,27 @@
           <div class="vs"><h4>Delivery work · CRW-29</h4><p>Owned by a delivery team. Planned into a sprint. Moves through Development, quality review and release.</p></div>
         </div>
         <div class="callout warn"><strong>A gap to remember</strong><p>Open <a data-jira="/browse/CRW-29">CRW-29 ↗</a> and look for its <b>Team</b> field. There isn't one set. The item is in the Swap Squad's active sprint, yet the Swap Squad's board never shows it. The handoff happened, but nobody on the team can see it. You will diagnose exactly why in Module 5.</p></div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>A <b>service request</b> (<code>KAN-4</code>) keeps the requester informed. The <b>delivery work item</b> (<code>CRW-29</code>) is what the team builds.</li>
+            <li>A handoff is <b>two records, two owners, one link</b>. The service request stays open until the requester's problem is solved.</li>
+            <li>A handoff only works if the team can see it: <code>CRW-29</code> has <b>no Team</b>, so the Swap Squad's board never shows it.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m1-l3">
+          <div class="q"><p class="prompt"><code>CRW-29</code> is in the Swap Squad's active sprint, but the team says they've never seen it. What's the most likely reason?</p><div class="opts">
+            <button class="opt" type="button" data-right>Its Team field is empty, so the Swap Squad's board doesn't select it.</button>
+            <button class="opt" type="button" data-hint="The service request's state doesn't control what the team's board shows.">Handed-off items stay off team boards until the service request KAN-4 is closed.</button>
+            <button class="opt" type="button" data-hint="Read the key: CRW-29 lives in the CRW space.">It still lives in the service desk's KAN space, not in CRW.</button>
+          </div><div class="why">Team boards select items by Team. With the field empty, <code>CRW-29</code> sits in the sprint but on nobody's board. Module 5 digs into it.</div></div>
+          <div class="q"><p class="prompt">The developer finishes the fix for <code>CRW-29</code>. Who tells the scheduler their problem is solved?</p><div class="opts">
+            <button class="opt" type="button" data-right>The service desk, on KAN-4, which closes once it's solved.</button>
+            <button class="opt" type="button" data-hint="The scheduler follows the service request, not the team's work item.">The developer, in a comment on CRW-29, which the scheduler follows.</button>
+            <button class="opt" type="button" data-hint="KAN-4 stays open after the handoff so the requester stays informed.">Nobody: KAN-4 closed automatically when CRW-29 was created.</button>
+          </div><div class="why">The service desk owns the conversation with the requester. The link lets the agent see when the delivery work is done.</div></div>
+        </div>
       </article>
 
       <div class="callout demo" id="demo"><strong>Instructor demo · 10 min</strong>
@@ -202,7 +270,7 @@
           <div class="brief"><b>Brief</b> A colleague covering crew-app requests left you the note below. It has no key, no link and no names. Find the Story, read its record and tell them who needs to act next. <b>CRW is read-only:</b> look, don't touch. You make no Jira changes in this lab.</div>
 
           <div class="note" role="note">
-            <span class="from">HANDOFF NOTE · MON 22 NOV</span>
+            <span class="from">HANDOFF NOTE · 22 NOV</span>
             <p>Hi! I'm covering the crew app requests this week. Schedulers keep asking about the story that lets crew members <b>submit a swap request straight from their trip board</b>. Someone said it's “stuck”.</p>
             <p>Can you find it and tell me which bigger piece of work it belongs to, which team has it, where it is right now and what it's waiting for? And who do I chase? Thanks!</p>
           </div>
@@ -257,11 +325,16 @@
         <div class="mission-foot"><span class="miles-tag">+300 mi</span><button class="complete-btn" type="button">Mark lab complete</button></div>
       </article>
 
+      <section class="recap" id="recap" data-recap>
+        <h2>Module recap</h2>
+        <p class="muted">Every lesson's key takeaways in one place. Read them before the checkpoint.</p>
+      </section>
+
       <section class="quiz" id="check" data-id="m1" data-pass="75" data-miles="200" style="padding:24px">
         <h2 style="margin-top:0">Checkpoint</h2>
         <div class="q"><p class="prompt">1. What is the difference between a space and a board?</p><div class="opts">
           <button class="opt" type="button" data-right>A space holds the work items; a board is a view that shows the items its filter selects.</button>
-          <button class="opt" type="button">They are the same thing with two names.</button>
+          <button class="opt" type="button">They are the same container; older screens just call it a project instead of a board.</button>
           <button class="opt" type="button">A board holds the work items; a space is a dashboard of several boards.</button>
           <button class="opt" type="button">A space is for business partners and a board is for developers.</button></div>
           <div class="why">The work lives in the space (CRW). Boards 60 to 64 are windows onto it, each chosen by a filter. That's why an item can sit in the space and still be missing from a board, like CRW-29.</div></div>
@@ -279,15 +352,15 @@
           <div class="why">The flag says “stuck” and the link says why: CRW-25 is blocked by Impediment CRW-46, the missing vendor credentials.</div></div>
         <div class="q"><p class="prompt">4. On a Scrum board, where do you see work planned for the next sprints?</p><div class="opts">
           <button class="opt" type="button" data-right>The Backlog view of the same board.</button>
-          <button class="opt" type="button">The Done column.</button>
-          <button class="opt" type="button">A different space.</button>
-          <button class="opt" type="button">Only in Reports.</button></div>
+          <button class="opt" type="button">The Done column of the board.</button>
+          <button class="opt" type="button">A separate planning space.</button>
+          <button class="opt" type="button">Only in the board's Reports.</button></div>
           <div class="why">Board view shows the active sprint moving across columns. Backlog view of the same board shows the active sprint box, future sprints such as SWP-2026.q4.5, and unplanned work.</div></div>
         <div class="q"><p class="prompt">5. Service request KAN-4 was handed off to delivery work item CRW-29. What does the handoff mean?</p><div class="opts">
-          <button class="opt" type="button" data-right>The service desk keeps KAN-4 and the requester informed; a delivery team does the work in CRW-29; a link connects the two.</button>
-          <button class="opt" type="button">KAN-4 was moved into the CRW space and renamed CRW-29.</button>
-          <button class="opt" type="button">The scheduler now has to follow CRW-29 on the team's board.</button>
-          <button class="opt" type="button">KAN-4 should be closed as soon as CRW-29 exists.</button></div>
+          <button class="opt" type="button" data-right>Service desk keeps KAN-4 for the requester; a team does the work in linked CRW-29.</button>
+          <button class="opt" type="button">KAN-4 was moved into the CRW space and renamed CRW-29, so only one record remains.</button>
+          <button class="opt" type="button">The scheduler now follows CRW-29 on the Swap Squad's board instead of KAN-4.</button>
+          <button class="opt" type="button">KAN-4 should be closed as soon as CRW-29 exists, since the team owns it now.</button></div>
           <div class="why">Two records, two owners. The requester follows the service request; the team follows the delivery item. The link is what lets each side see the other.</div></div>
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
@@ -303,8 +376,8 @@
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=1"></script>
-<script src="assets/js/widgets.js?v=1"></script>
+<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/widgets.js?v=2"></script>
 <script>
 (function () {
   "use strict";

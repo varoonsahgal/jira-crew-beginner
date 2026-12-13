@@ -7,7 +7,7 @@
 <meta name="description" content="Module 8 of Getting to Know Jira and Rovo: the capstone. Turn a fresh request into linked Jira work, find the related blocker with Rovo, verify it, and hand over evidence for the completion record.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .handoff-eg { background: var(--white); border: 1px solid var(--line); border-left: 6px solid var(--go); border-radius: 12px; padding: 16px 18px; margin: 14px 0 20px; }
@@ -67,6 +67,7 @@
         <li><a href="#l2">How the instructor checks it</a></li>
         <li><a href="#demo">Instructor demo</a></li>
         <li><a href="#m8-lab">Capstone: Hand over the work</a></li>
+        <li><a href="#recap">Module recap</a></li>
         <li><a href="#check">Checkpoint</a></li>
       </ol>
     </aside>
@@ -94,11 +95,38 @@
           </dl>
         </div>
         <div class="callout tip"><strong>What makes it complete</strong><p>Every fact has a key. Every AI result was opened in Jira. The status decision cites criteria, not feelings. And the one thing nobody knows is written as a question, not dressed up as an answer.</p></div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>A <b>handoff</b> lets the next person <b>act without asking you anything</b>.</li>
+            <li><b>Every fact has a key</b>, and every AI result was <b>opened and confirmed in Jira</b>.</li>
+            <li>The status decision <b>cites criteria, not feelings</b>.</li>
+            <li>What nobody knows is written as <b>an open question</b>, not dressed up as an answer.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m8-l1">
+          <div class="q"><p class="prompt">A handoff says: “<code>CRW-29</code> and <code>CRW-62</code> have the same cause, so I linked them.” What's wrong with it?</p><div class="opts">
+            <button class="opt" type="button" data-right>Nobody recorded a shared cause: it should be an open question.</button>
+            <button class="opt" type="button" data-hint="Similar wording isn't evidence. The cause isn't recorded anywhere.">Nothing: both summaries mention the wrong home base, so they match.</button>
+            <button class="opt" type="button" data-hint="A softer word on a guess is still a guess. Ask both teams first.">It should say “probably the same cause” and keep the link.</button>
+          </div><div class="why">Nobody has recorded a shared cause, so the worked example writes it as an open question. Ask both teams before linking.</div></div>
+          <div class="q"><p class="prompt">Your handoff uses facts from a Rovo answer. When can you call them “checked”?</p><div class="opts">
+            <button class="opt" type="button" data-hint="A link points to the evidence. Opening it is the check.">When Rovo shows a source link next to each of the facts.</button>
+            <button class="opt" type="button" data-right>When you've opened each record and confirmed it in Jira.</button>
+            <button class="opt" type="button" data-hint="Repeating an answer doesn't make it true. The record is the evidence.">When Rovo gives the same answer twice when you ask again.</button>
+          </div><div class="why">In the worked example, the <code>KAN-4</code> → <code>CRW-29</code> link was confirmed in Jira, not taken from the AI answer.</div></div>
+          <div class="q"><p class="prompt">Which “next status” line for <code>CRW-29</code> would the instructor accept?</p><div class="opts">
+            <button class="opt" type="button" data-hint="“Nearly finished” is a feeling. Name the criteria instead.">Move it to Ready for eQE: it feels nearly finished.</button>
+            <button class="opt" type="button" data-hint="It doesn't say what must happen before the item can move.">Status to be decided; we'll see after stand-up.</button>
+            <button class="opt" type="button" data-right>No change yet: first set Team and an assignee.</button>
+          </div><div class="why">A status decision cites criteria. <code>CRW-29</code> can't move on until someone owns it: Team = Swap Squad, an assignee, then finished development.</div></div>
+        </div>
       </article>
 
       <article class="lesson" id="l2">
         <h2><span class="lesson-code">M8.2</span> How the instructor checks it</h2>
-        <p>Your instructor checks each criterion and records any access limitation. These match the course completion evidence.</p>
+        <p>Your instructor checks each criterion below and records any access limitation. The criteria match the course completion evidence, so use them as your checklist before you submit.</p>
         <div class="table-wrap"><table class="data rubric">
           <thead><tr><th scope="col">Criterion</th><th scope="col">Complete when</th><th scope="col">Course evidence</th></tr></thead>
           <tbody>
@@ -110,6 +138,28 @@
             <tr><td>6 · Access</td><td>Each module marked practiced or observed; any access gap named.</td><td>Instructor record of practiced vs observed</td></tr>
           </tbody>
         </table></div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Use the <b>six criteria as your checklist</b>: work item, link, status, Rovo, handoff, access.</li>
+            <li>A link needs <b>its reason in a comment</b>. A transition needs <b>the exit criteria it meets</b>.</li>
+            <li>The handoff is <b>posted as a comment</b> on your work item: facts with keys, plus one open question.</li>
+            <li>Mark each module <b>practiced or observed</b>, and <b>name any access gap</b>.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m8-l2">
+          <div class="q"><p class="prompt">Rovo Chat wasn't enabled for you, so you watched the instructor's walkthrough instead. What do you record?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Practiced means you did it yourself. Watching counts as observed.">Mark it “practiced”, since you saw every step done.</button>
+            <button class="opt" type="button" data-right>Mark it “observed”, and name the access gap.</button>
+            <button class="opt" type="button" data-hint="The rubric asks you to name any access gap, not hide it.">Leave the access field empty to keep the record tidy.</button>
+          </div><div class="why">Criterion 6: each module is marked practiced or observed, and any access gap is named. That keeps the completion record accurate.</div></div>
+          <div class="q"><p class="prompt">Your new Story has a <em>relates to</em> link to a seat item, but no comment saying why. Which criterion isn't met yet?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Row 1 covers the item's own fields. The link has its own row.">1 · Work item: the link belongs in the description.</button>
+            <button class="opt" type="button" data-right>2 · Link: it needs the reason in a comment.</button>
+            <button class="opt" type="button" data-hint="Row 3 is about one transition and its exit criteria, not links.">3 · Status: every link needs a transition too.</button>
+          </div><div class="why">Row 2 is complete when the link exists and a comment says why. Without the reason, the next person has to guess.</div></div>
+        </div>
       </article>
 
       <div class="callout demo" id="demo"><strong>Instructor demo · 8 min</strong>
@@ -129,7 +179,7 @@
         </div>
         <div class="mission-body">
           <div class="brief"><b>Brief</b> A new request has arrived. Turn it into work the right team can pick up, find the related blocker with Rovo, check it in Jira, and hand over. <b>All Jira changes happen in your seat. CRW is read-only:</b> mention CRW keys in text, don't link to them.</div>
-          <div class="note" role="note"><span class="from">NEW REQUEST · CREW SCHEDULER, ORD · MON 22 NOV 16:30</span>
+          <div class="note" role="note"><span class="from">NEW REQUEST · CREW SCHEDULER, ORD · 22 NOV 16:30</span>
             <p>Crew keep missing the swap deadline. A pending swap just expires and nobody tells them until it's gone. Can the app warn them before it's too late? We're not sure yet how much notice is right; we'd like to talk about it.</p>
           </div>
           <ol class="steps">
@@ -195,26 +245,31 @@
         <div class="mission-foot"><span class="miles-tag">+600 mi</span><button class="complete-btn" type="button">Mark capstone complete</button></div>
       </article>
 
+      <section class="recap" id="recap" data-recap>
+        <h2>Module recap</h2>
+        <p class="muted">Every lesson's key takeaways in one place. Read them before the checkpoint.</p>
+      </section>
+
       <section class="quiz" id="check" data-id="m8" data-pass="75" data-miles="200" style="padding:24px">
         <h2 style="margin-top:0">Checkpoint</h2>
         <div class="q"><p class="prompt">1. The scheduler hasn't said how much notice crew need before the swap deadline. What goes in your Story?</p><div class="opts">
-          <button class="opt" type="button" data-right>An open question, with who can answer it. The Story stays in refinement until it's answered.</button>
+          <button class="opt" type="button" data-right>An open question, and who can answer it, instead of a number.</button>
           <button class="opt" type="button">A sensible number, such as 6 hours, so the AC is testable.</button>
-          <button class="opt" type="button">Whatever Rovo suggests.</button>
-          <button class="opt" type="button">Nothing; leave the AC empty.</button></div>
-          <div class="why">Inventing a fact is worse than admitting it's missing. An open question tells the PO exactly what to resolve.</div></div>
+          <button class="opt" type="button">Whatever notice period Rovo suggests when you ask it.</button>
+          <button class="opt" type="button">Nothing yet; leave the acceptance criteria empty for now.</button></div>
+          <div class="why">Inventing a fact is worse than admitting it's missing. An open question tells the PO exactly what to resolve, and the Story stays in refinement until it's answered.</div></div>
         <div class="q"><p class="prompt">2. Which team should own “warn crew before a pending swap expires”?</p><div class="opts">
           <button class="opt" type="button" data-right>Alerts Squad: it's a message to crew, the notifications capability.</button>
           <button class="opt" type="button">Swap Squad, because it mentions swaps.</button>
-          <button class="opt" type="button">The service desk.</button>
-          <button class="opt" type="button">No team until it's Ready.</button></div>
+          <button class="opt" type="button">The service desk, because the request came from a scheduler.</button>
+          <button class="opt" type="button">No team yet; set the Team once the item is Ready.</button></div>
           <div class="why">Like CRW-73 “Alert crew when a pending swap passes its deadline”, owned by the Alerts Squad. And without a Team, no board shows it.</div></div>
         <div class="q"><p class="prompt">3. Rovo says “CRW-31 blocks CRW-73”. How do you verify it?</p><div class="opts">
-          <button class="opt" type="button" data-right>Open CRW-31's Linked work items, or run <code>issue in linkedIssues(CRW-31, "blocks")</code>.</button>
-          <button class="opt" type="button">Ask Rovo whether it's sure.</button>
-          <button class="opt" type="button">Check the Velocity chart.</button>
-          <button class="opt" type="button">It's from Rovo, so no check is needed.</button></div>
-          <div class="why">The link lives on the work items. Jira is the source; Rovo pointed you to it.</div></div>
+          <button class="opt" type="button" data-right>Open CRW-31 in Jira and read its Linked work items.</button>
+          <button class="opt" type="button">Ask Rovo whether it's sure, and keep the claim if it says yes.</button>
+          <button class="opt" type="button">Check the Alerts Squad's Velocity chart for CRW-73.</button>
+          <button class="opt" type="button">Nothing: Rovo found it, so no further check is needed.</button></div>
+          <div class="why">The link lives on the work items. Jira is the source; Rovo pointed you to it. You can also run <code>issue in linkedIssues(CRW-31, "blocks")</code>.</div></div>
         <div class="q"><p class="prompt">4. Your new Story has a need, outcome and draft AC, plus one open question. Which transition can you justify?</p><div class="opts">
           <button class="opt" type="button" data-right>New Idea → Product Refinement.</button>
           <button class="opt" type="button">New Idea → Ready.</button>
@@ -222,10 +277,10 @@
           <button class="opt" type="button">None; new items must stay in New Idea.</button></div>
           <div class="why">The need, requester, parent and team are set, so the PO can work on it. Ready needs no open questions and a team estimate.</div></div>
         <div class="q"><p class="prompt">5. Which handoff would a colleague act on without asking you anything?</p><div class="opts">
-          <button class="opt" type="button" data-right>Work-item link, facts with keys, the Rovo answer you verified, and one clearly stated open question.</button>
-          <button class="opt" type="button">A screenshot of the board and “see above”.</button>
-          <button class="opt" type="button">Rovo's answer pasted as-is.</button>
-          <button class="opt" type="button">“All done, ping me if anything's unclear.”</button></div>
+          <button class="opt" type="button" data-right>Item link, facts with keys, verified Rovo answer, one open question.</button>
+          <button class="opt" type="button">A screenshot of the board with your item circled and “see above”.</button>
+          <button class="opt" type="button">Rovo's full answer pasted as it is, with its source links.</button>
+          <button class="opt" type="button">A short note: “All done, ping me if anything's unclear.”</button></div>
           <div class="why">Links stay current, keys can be checked, and the open question tells the next person exactly what's left.</div></div>
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
@@ -246,8 +301,8 @@
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=1"></script>
-<script src="assets/js/widgets.js?v=1"></script>
+<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/widgets.js?v=2"></script>
 <script>
 (function () {
   "use strict";

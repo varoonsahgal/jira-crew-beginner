@@ -478,3 +478,160 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 30px; fl
 
 /* Small screens: let long workflow status chips wrap instead of being clipped */
 @media (max-width: 640px) { .flow .st { white-space: normal; max-width: 100%; } }
+
+/* ==========================================================================
+   Learning aids (Dec 2026): key takeaways, quick checks, module recap,
+   reading progress, back-to-top, lettered answer options, module route.
+   Behaviour lives at the end of assets/js/site.js.
+   ========================================================================== */
+:focus-visible { outline: 3px solid var(--sky-400); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* ---------- Key takeaways (end of every lesson) ---------- */
+.takeaways {
+  position: relative; overflow: hidden;
+  margin: 30px 0 18px; padding: 20px 24px 18px;
+  color: #d6e3f8; border-radius: var(--radius);
+  background:
+    radial-gradient(420px 180px at 100% 0%, rgba(74,144,226,.35), transparent 70%),
+    linear-gradient(135deg, var(--navy-900), var(--navy-800));
+  box-shadow: var(--shadow-2);
+}
+.takeaways::after {
+  content: "✈"; position: absolute; right: 18px; top: 10px;
+  font-size: 2.6rem; color: rgba(255,255,255,.06); transform: rotate(-12deg); pointer-events: none;
+}
+.takeaways h3, .takeaways > strong:first-child {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 12px; font-family: var(--font-display); font-size: .95rem; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--beacon);
+}
+.takeaways h3::before, .takeaways > strong:first-child::before {
+  content: "★"; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--beacon); color: var(--navy-950); font-size: .85rem; letter-spacing: 0;
+}
+.takeaways ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.takeaways li { position: relative; padding-left: 30px; line-height: 1.5; }
+.takeaways li::before {
+  content: "✓"; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center; font-size: .72rem; font-weight: 700;
+  background: rgba(255,184,28,.16); color: var(--beacon); border: 1px solid rgba(255,184,28,.4);
+}
+.takeaways b, .takeaways strong:not(:first-child) { color: var(--white); }
+.takeaways a { color: var(--sky-300); }
+.takeaways :not(pre) > code { background: rgba(255,255,255,.1); color: var(--white); }
+
+/* ---------- Quick check (1–3 short questions after a lesson) ---------- */
+.quick-check {
+  position: relative; margin: 18px 0 30px; background: var(--white);
+  border: 1px solid #c8d9fb; border-radius: var(--radius); box-shadow: var(--shadow-1); overflow: hidden;
+}
+.qc-head {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 12px 18px; background: linear-gradient(90deg, var(--sky-100), #f6f9ff); border-bottom: 1px solid #d3e2fb;
+}
+.qc-head .qc-title { font-family: var(--font-display); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-600); font-size: .95rem; display: flex; align-items: center; gap: 9px; }
+.qc-head .qc-title::before {
+  content: ""; width: 20px; height: 20px; border-radius: 50%;
+  background: radial-gradient(circle, var(--blue-500) 0 3px, transparent 3.5px), radial-gradient(circle, transparent 0 6px, var(--blue-500) 6.5px 7.5px, transparent 8px), radial-gradient(circle, transparent 0 9px, var(--blue-500) 9.5px 10px, transparent 10.5px);
+}
+.qc-head .qc-sub { color: var(--ink-3); font-size: .88rem; }
+.qc-head .qc-count { margin-left: auto; font-family: var(--font-mono); font-size: .8rem; color: var(--ink-2); background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+.quick-check.all-done .qc-count { color: var(--go); border-color: #9bd8bd; background: var(--go-bg); }
+.qc-head .qc-reset { font: inherit; font-size: .85rem; background: none; border: 0; color: var(--blue-500); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; }
+.quick-check .q { padding: 16px 20px; margin: 0; }
+.quick-check .q:last-child { border-bottom: 0; }
+.quick-check .q .why { display: none; }
+.quick-check .q.solved .why { display: block; background: var(--go-bg); color: #0d4a33; border-left: 3px solid var(--go); }
+.quick-check .q.solved .why::before { content: "Correct. "; font-weight: 700; }
+.quick-check .q.solved.later .why::before { content: "Got it. "; }
+.qc-feedback { margin-top: 10px; font-size: .94rem; border-radius: 8px; padding: 10px 14px; background: var(--alert-bg); color: #7a1424; border-left: 3px solid var(--alert); }
+.qc-feedback:empty { display: none; }
+.quick-check .q.solved .qc-feedback { display: none; }
+
+/* Lettered options for quick checks and checkpoints */
+.q .opts { counter-reset: opt; }
+.q button.opt { position: relative; padding-left: 50px; min-height: 44px; transition: border-color .15s, background .15s, transform .1s; }
+.q button.opt::before {
+  counter-increment: opt; content: counter(opt, upper-alpha);
+  position: absolute; left: 12px; top: 9px; width: 26px; height: 26px; border-radius: 7px;
+  display: grid; place-items: center; font-family: var(--font-mono); font-size: .78rem; font-weight: 600;
+  background: var(--white); border: 1px solid var(--line); color: var(--ink-2);
+}
+.q button.opt:active:not([disabled]) { transform: scale(.995); }
+.q button.opt.right::before { content: "✓"; background: var(--go); border-color: var(--go); color: var(--white); }
+.q button.opt.wrong::before { content: "✗"; background: var(--alert); border-color: var(--alert); color: var(--white); }
+.q button.opt[disabled]:not(.right):not(.wrong) { opacity: .62; cursor: default; }
+
+/* ---------- Module recap (auto-filled from the takeaways) ---------- */
+.recap { margin: 44px 0 30px; scroll-margin-top: 80px; }
+.recap > h2 { margin-bottom: 6px; }
+.recap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 18px; }
+.recap-card { background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--beacon); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow-1); }
+.recap-card h3 { font-size: 1.08rem; margin: 0 0 10px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.recap-card h3 a { color: inherit; text-decoration: none; }
+.recap-card h3 a:hover { color: var(--blue-500); }
+.recap-card .lesson-code { font-size: .72rem; padding: 2px 7px; }
+.recap-card ul { margin: 0; padding-left: 18px; font-size: .94rem; color: var(--ink-2); display: grid; gap: 5px; }
+.recap-card li::marker { color: var(--beacon); }
+.recap-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+
+/* ---------- TOC progress ---------- */
+.toc-progress { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: var(--ice-50); border: 1px solid var(--line); }
+.toc-progress .tp-row { display: flex; justify-content: space-between; align-items: baseline; font-size: .82rem; color: var(--ink-2); font-weight: 600; }
+.toc-progress .tp-row b { font-family: var(--font-mono); color: var(--navy-900); }
+.toc-progress .tp-bar { height: 6px; border-radius: 99px; background: #dfe8f6; overflow: hidden; margin-top: 7px; }
+.toc-progress .tp-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--sky-400), var(--go)); transition: width .4s ease; }
+.toc a.qc-done { position: relative; padding-right: 24px; }
+.toc a.qc-done::after { content: "✓"; position: absolute; right: 8px; top: 5px; color: var(--go); font-weight: 700; }
+
+/* ---------- Reading progress + back to top ---------- */
+.read-progress { position: fixed; left: 0; top: 62px; height: 3px; width: 100%; z-index: 49; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--beacon), #ffd36b); pointer-events: none; }
+.to-top {
+  position: fixed; right: 20px; bottom: 22px; z-index: 60; width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.2); background: var(--navy-900); color: var(--beacon); font-size: 1.15rem; cursor: pointer;
+  box-shadow: var(--shadow-2); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .2s, transform .2s;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { background: var(--blue-600); }
+
+/* ---------- Module route (course module heroes) ---------- */
+.mod-route { display: flex; align-items: center; gap: 0; margin-top: 22px; flex-wrap: wrap; row-gap: 8px; }
+.mod-route a { position: relative; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-decoration: none; color: #c9d8f2; border: 1.5px solid rgba(201,216,242,.45); background: rgba(6,26,64,.5); }
+.mod-route a + a { margin-left: 26px; }
+.mod-route a + a::before { content: ""; position: absolute; right: 100%; top: 50%; width: 26px; border-top: 1.5px dashed rgba(201,216,242,.35); }
+.mod-route a.done { background: var(--go); border-color: var(--go); color: var(--white); }
+.mod-route a.here { background: var(--beacon); border-color: var(--beacon); color: var(--navy-950); box-shadow: 0 0 0 5px rgba(255,184,28,.18); }
+.mod-route a:hover { color: var(--white); border-color: var(--white); }
+.mod-route a.here:hover { color: var(--navy-950); }
+@media (max-width: 520px) { .mod-route a + a { margin-left: 12px; } .mod-route a + a::before { width: 12px; } }
+
+@media print {
+  .quick-check, .read-progress, .to-top, .mod-route, .toc-progress { display: none !important; }
+  .takeaways { background: #fff !important; color: #000 !important; border: 1px solid #999; box-shadow: none; }
+  .takeaways h3, .takeaways li::before { color: #000 !important; }
+}
+@media (prefers-reduced-motion: reduce) { .to-top, .toc-progress .tp-bar i, .q button.opt { transition: none; } }
+
+/* ---------- "How each module works" flow strip (home pages) ---------- */
+.how-flow-head { margin: 40px 0 4px; }
+.how-flow-head h3 { margin: 0 0 4px; font-size: 1.5rem; }
+.how-flow-head p { color: var(--ink-2); margin: 0; }
+.how-flow { list-style: none; padding: 0; margin: 22px 0 0; display: grid; align-items: stretch; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; counter-reset: flow; }
+.how-flow li { position: relative; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px 16px; box-shadow: var(--shadow-1); }
+.how-flow li::before { counter-increment: flow; content: counter(flow); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; margin-bottom: 10px; background: var(--navy-900); color: var(--beacon); font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+.how-flow li + li::after { content: "✈"; position: absolute; left: -13px; top: 24px; font-size: .8rem; color: var(--sky-400); width: 14px; text-align: center; }
+.how-flow li b { display: block; font-family: var(--font-display); font-size: 1.15rem; color: var(--navy-900); margin-bottom: 4px; }
+.how-flow li p { margin: 0; font-size: .92rem; color: var(--ink-2); line-height: 1.45; }
+.how-flow li.hl { border-color: #c8d9fb; background: linear-gradient(180deg, var(--sky-100), var(--white) 60%); }
+.how-flow li.hl::before { background: var(--blue-500); color: var(--white); }
+@media (max-width: 900px) { .how-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .how-flow li + li::after { display: none; } }
+@media (max-width: 520px) { .how-flow { grid-template-columns: minmax(0, 1fr); } }
+.qc-table tfoot th { background: var(--sky-100); color: var(--navy-900); border-top: 1px solid var(--line); }
+.how-flow li { margin: 0; }
+@media (max-width: 520px) { .how-flow { gap: 10px; } .how-flow li { padding: 14px 14px 14px 62px; } .how-flow li::before { position: absolute; left: 14px; top: 14px; margin: 0; } .qc-head .qc-sub { flex-basis: 100%; order: 3; } }
+
+/* ---------- Checkpoint info bar ---------- */
+.quiz-meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
+.quiz-meta span { font-family: var(--font-mono); font-size: .76rem; color: var(--ink-2); background: var(--ice-50); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; }
+.quiz-meta span.gold { color: var(--beacon-ink); background: var(--warn-bg); border-color: #f4d48b; }

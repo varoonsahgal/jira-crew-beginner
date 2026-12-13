@@ -7,7 +7,7 @@
 <meta name="description" content="Module 3 of Getting to Know Jira and Rovo: create a Story another person can act on, repair a Bug report, and update work with comments, links and an allowed transition.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .bad-good { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; margin: 14px 0 20px; }
@@ -84,6 +84,7 @@
         <li><a href="#l5">What Rovo can and can't fix</a></li>
         <li><a href="#demo">Instructor demo</a></li>
         <li><a href="#m3-lab">Lab: Repair an unusable request</a></li>
+        <li><a href="#recap">Module recap</a></li>
         <li><a href="#check">Checkpoint</a></li>
       </ol>
     </aside>
@@ -126,11 +127,33 @@
           <li>Avoid words a tester can't check: <em>asap, fast, easy, simple, user-friendly, intuitive, better, properly, works</em>. The Story builder in the lab flags them for you.</li>
         </ul>
         <div class="callout tip"><strong>Search before you create</strong><p>Before you create anything, search for it. The reference space already has <code>CRW-26</code> “Show why a swap is not eligible”, very close to the repaired Story above. On a real team you would add your facts to that item or link to it, not create a duplicate. In this course CRW is read-only, so you create your practice copy in your seat and mention <code>CRW-26</code> in the description.</p></div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>The test of a usable item: <b>could a colleague pick it up tomorrow without messaging you?</b></li>
+            <li>A usable Story has three parts: <b>user need</b>, <b>business outcome</b> and <b>acceptance criteria</b>.</li>
+            <li>An acceptance criterion is testable when it names something a tester can <b>observe</b>: shown, sent, saved or blocked. Use Given / When / Then.</li>
+            <li><b>Search before you create.</b> Add to or link the existing item instead of creating a duplicate.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m3-l1">
+          <div class="q"><p class="prompt">Which acceptance criterion can a tester check and answer yes or no?</p><div class="opts">
+            <button class="opt" type="button" data-right>When a swap mixes fleets, the screen shows “Not accepted: both trips must be on the same fleet”.</button>
+            <button class="opt" type="button" data-hint="“User-friendly” and “easy” are opinions. Two testers could disagree.">When a crew member opens the swap screen, it is user-friendly, clear and easy to understand.</button>
+            <button class="opt" type="button" data-hint="“Properly” doesn't say what a tester should see on screen.">When any crew member submits a swap from the trip board, the swap works properly and quickly every time.</button>
+          </div><div class="why">It names the situation, the action and an exact message a tester can look for on screen. The other two use words nobody can test.</div></div>
+          <div class="q"><p class="prompt">You're about to create a Story and find <code>CRW-26</code> already describes almost the same need. What should you do on a real team?</p><div class="opts">
+            <button class="opt" type="button" data-right>Add your facts to CRW-26 or link to it instead of creating a duplicate.</button>
+            <button class="opt" type="button" data-hint="Two items for the same need split the discussion and the history.">Create your own Story anyway, so it's clear the work and the credit are yours.</button>
+            <button class="opt" type="button" data-hint="Closing someone else's item loses their context and history.">Close CRW-26 and create a fresh, better-written Story to replace it.</button>
+          </div><div class="why">Duplicates split comments, estimates and history across two records. Search first, then add to or link the existing item.</div></div>
+        </div>
       </article>
 
       <article class="lesson" id="l2">
         <h2><span class="lesson-code">M3.2</span> Fields that travel with the work</h2>
-        <p>Jira only insists on a few fields (they carry a red asterisk in the Create dialog: space, work type, summary). Your team's conventions ask for more, because the next person needs them. In the Create dialog, less common fields hide under <b>More fields</b>.</p>
+        <p>Jira only insists on three fields, marked with a red asterisk in the Create dialog: space, work type and summary. Your team's conventions ask for more, because the next person needs them. Less common fields hide under <b>More fields</b> in the Create dialog.</p>
         <div class="table-wrap"><table class="data">
           <thead><tr><th scope="col">Field</th><th scope="col">What to put in it</th><th scope="col">In your lab Story</th></tr></thead>
           <tbody>
@@ -149,7 +172,29 @@
             <tr><td><b>Linked work items</b></td><td>Dependencies (<em>is blocked by</em>) and context (<em>relates to</em>).</td><td>Blocked by your seat's Bug; relates to the original Task</td></tr>
           </tbody>
         </table></div>
-        <div class="callout warn"><strong>Labels are spelled, not chosen</strong><p>Your seat board shows only items labelled exactly <code>lab-{SEAT}</code>. Type <code>lab-{SEAT}-swaps</code> or <code>Lab-{SEAT}</code> and the item vanishes from your board. One of your 16 seat items already has that problem; you'll find it in Module 5.</p></div>
+        <div class="callout warn"><strong>Labels are spelled, not chosen</strong><p>Your seat board shows only items labelled exactly <code>lab-{SEAT}</code>. Capital letters don't matter (Jira matches labels regardless of case), but spelling does: type <code>lab-{SEAT}-swaps</code> or <code>lab{SEAT}</code> and the item vanishes from your board. One of your 16 seat items already has that problem; you'll find it in Module 5.</p></div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Jira requires only <b>space, work type and summary</b>. Your team asks for more because the next person relies on them.</li>
+            <li><b>Labels are spelled, not chosen.</b> Misspell it (capitals don't matter, characters do) and the item vanishes from any board that filters on that label.</li>
+            <li><b>Priority</b> carries the urgency; the <b>facts</b> go in the description.</li>
+            <li>Use <b>Due date</b> only for a real external deadline. Leave <b>Story Points</b> for the team to set in refinement.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m3-l2">
+          <div class="q"><p class="prompt">Your seat board filters on the label <code>lab-07</code>. You created a Story labelled <code>lab-07-swaps</code> and it isn't on the board. Why?</p><div class="opts">
+            <button class="opt" type="button" data-right>The label doesn't match the filter exactly, so it's skipped.</button>
+            <button class="opt" type="button" data-hint="Boards show matching items straight away. Check what the filter matches.">New items take a few hours to appear on a seat board.</button>
+            <button class="opt" type="button" data-hint="Boards don't hide unestimated work. The label decides what this board shows.">Stories without Story Points stay hidden until the team estimates them.</button>
+          </div><div class="why">Labels are free text. <code>lab-07-swaps</code> is a different label from <code>lab-07</code>, so the seat board's filter skips it. In Module 5 you'll find an item like this in your own seat.</div></div>
+          <div class="q"><p class="prompt">A requester sets Priority to Highest and writes “URGENT!! do this first” in the description. What's the better repair?</p><div class="opts">
+            <button class="opt" type="button" data-right>Swap the shouting for facts; the Product Owner adjusts the priority.</button>
+            <button class="opt" type="button" data-hint="Capitals add noise, not facts the team can act on.">Keep both, since Highest plus capital letters shows the urgency is real.</button>
+            <button class="opt" type="button" data-hint="Due date is for a real external deadline, not a wish.">Add today as the due date, so the urgency becomes official.</button>
+          </div><div class="why">Facts go in the description; Priority carries the urgency, and the Product Owner adjusts it against the team's other work.</div></div>
+        </div>
       </article>
 
       <article class="lesson" id="l3">
@@ -174,12 +219,34 @@
           </div>
         </div>
         <div class="callout captain"><strong>Report facts, not theories</strong><p>If you suspect a cause, write it under <b>Open questions</b>, clearly marked as unconfirmed. A confident wrong guess in the description sends a developer down the wrong path for hours.</p></div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>A Bug report is a <b>recipe for making the problem appear</b>. If a developer can't reproduce it, they can't fix it.</li>
+            <li>Include all seven parts: summary, numbered <b>steps</b>, <b>expected</b> and <b>actual</b> results, <b>environment</b>, frequency and evidence.</li>
+            <li><b>Report facts, not theories.</b> A suspected cause goes under <b>Open questions</b>, marked unconfirmed.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m3-l3">
+          <div class="q"><p class="prompt">A tester writes: “Actual result: swaps fail because the departure-time rule is broken.” What's wrong with it?</p><div class="opts">
+            <button class="opt" type="button" data-right>It presents an unconfirmed guess as fact; guesses go in Open questions.</button>
+            <button class="opt" type="button" data-hint="Steps have their own section. The actual result says what you saw.">It's too short; the actual result should also repeat all of the steps taken.</button>
+            <button class="opt" type="button" data-hint="What should happen is the expected result. Actual is what you observed.">An actual result should describe what was supposed to happen instead.</button>
+          </div><div class="why">Nobody has confirmed the rule is the cause. Write what you saw, for example “nothing happens when I tap Swap”, and put the guess under Open questions.</div></div>
+          <div class="q"><p class="prompt">A developer can't make your Bug happen on their own device. Which part of your report most likely needs more detail?</p><div class="opts">
+            <button class="opt" type="button" data-right>Environment: the app, build, device, OS and test account.</button>
+            <button class="opt" type="button" data-hint="Priority sets urgency. It doesn't help anyone reproduce the problem.">Priority: raise it so the developer looks harder.</button>
+            <button class="opt" type="button" data-hint="A business outcome belongs in a Story. It doesn't help anyone reproduce a Bug.">Business outcome: explain why the fix matters to crew and schedulers.</button>
+          </div><div class="why">If it happens on your device and not theirs, the difference is usually in the environment. That's why the tester's notes in the lab name the build, the iPhone and iOS 18.</div></div>
+        </div>
       </article>
 
       <article class="lesson" id="l4">
         <h2><span class="lesson-code">M3.4</span> Comments, activity and transitions</h2>
+        <p>After you create work, you keep it current: comments add facts, Activity shows what changed, and transitions move the work on.</p>
         <h3>A useful comment</h3>
-        <p>A comment is a dated note on the work item that everyone following it receives. Use <b>@name</b> to notify a specific person. A useful comment carries a <b>fact</b>, a <b>source</b>, and the <b>next step</b>.</p>
+        <p>A comment is a dated note on the work item; everyone following the item is notified. Use <b>@name</b> to notify a specific person. A useful comment carries a <b>fact</b>, a <b>source</b>, and the <b>next step</b>.</p>
         <div class="split">
           <div class="vs"><h4>✗ Noise</h4><p>“+1” · “any update?” · “see chat” · “fixed?”</p></div>
           <div class="vs"><h4>✓ Signal</h4><p>“Clarified with the scheduler on 22 Nov: the swap was refused by the same-fleet rule, working as designed. The real need is to show the reason. Created <i>CRP-…</i> for it. Next: PO to prioritise.”</p></div>
@@ -201,6 +268,33 @@
           <div><b>Ready → Development</b>It is in the active sprint and someone has picked it up as Assignee.</div>
         </div>
         <p class="muted">These exit criteria come from the Crew example template; your organization's template owner confirms the final wording. The full card is in the <a href="reference.html#status">reference sheets</a>.</p>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>A useful comment carries a <b>fact</b>, its <b>source</b> and the <b>next step</b>. Use <b>@name</b> to notify a specific person.</li>
+            <li>To answer “who changed this?”, open <b>Activity → History</b>: every field change, by whom and when.</li>
+            <li>A <b>transition</b> moves work to its next status. The first four statuses are <b>readiness</b>; the rest are <b>delivery</b>.</li>
+            <li>A transition is <b>allowed</b> when the next stage's <b>exit criteria</b> are met, not just because Jira lets you click it.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m3-l4">
+          <div class="q"><p class="prompt">A Story moved from Ready back to Team Refinement overnight. Your lead asks who moved it. Where do you look?</p><div class="opts">
+            <button class="opt" type="button" data-right>Activity → History on that work item.</button>
+            <button class="opt" type="button" data-hint="Comments hold notes people write. Field changes are recorded in History.">Activity → Comments on that work item.</button>
+            <button class="opt" type="button" data-hint="Reporter is who raised the item, not who last changed it.">The Reporter field in the details panel.</button>
+          </div><div class="why">History records every field change, including status, with who made it and when.</div></div>
+          <div class="q"><p class="prompt">A Story is Ready and in the active sprint. You want to start building it. What makes Ready → Development allowed?</p><div class="opts">
+            <button class="opt" type="button" data-right>You pick it up as Assignee, then move it to Development.</button>
+            <button class="opt" type="button" data-hint="Value and priority were agreed long ago, before Team Refinement.">The Product Owner re-approves its value and priority first.</button>
+            <button class="opt" type="button" data-hint="It was estimated before Ready. Starting needs an owner, not a new estimate.">The team estimates it again at the start of the sprint.</button>
+          </div><div class="why">The exit criteria for Ready → Development: it's in the active sprint and someone has picked it up as Assignee.</div></div>
+          <div class="q"><p class="prompt">You need the Product Owner to prioritise a Story today. How do you make sure they see your comment?</p><div class="opts">
+            <button class="opt" type="button" data-right>Mention them with @name in the comment.</button>
+            <button class="opt" type="button" data-hint="Reporter records who raised the item. Changing it doesn't ask anyone anything.">Change the Reporter to the Product Owner.</button>
+            <button class="opt" type="button" data-hint="Priority signals urgency against other work. It doesn't notify anyone.">Raise the Story's Priority to Highest.</button>
+          </div><div class="why">An @name mention notifies that person directly. Followers see the comment too, but the mention makes sure the right person knows it's for them.</div></div>
+        </div>
       </article>
 
       <article class="lesson" id="l5">
@@ -218,6 +312,28 @@
           <figcaption>Tidy headings, and an acceptance criterion that says “Fix the swap issue as soon as possible”. That can't be tested. The suggestion was cancelled, not saved.</figcaption>
         </figure>
         <div class="callout rovo"><strong>AI can't invent missing facts</strong><p>Rovo can only rearrange what's in the record. The request never said which swap, what happened or what should happen, so neither can Rovo. Get the facts from a person first. Then Rovo is genuinely useful for formatting, spotting gaps and drafting. Always read the suggestion before you accept it, and press <b>Discard</b> if it isn't better.</p></div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Rovo can only <b>rearrange what's in the record</b>. It can't invent facts nobody wrote down.</li>
+            <li><b>Get the facts from a person first</b>, then use Rovo for formatting, spotting gaps and drafting.</li>
+            <li><b>Read every suggestion</b> before you accept it, and press <b>Discard</b> if it isn't better.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="m3-l5">
+          <div class="q"><p class="prompt">Suppose Improve description turns the vague Bug into neat sections, but its steps just say “Reproduce the issue.” What do you do?</p><div class="opts">
+            <button class="opt" type="button" data-right>Discard it, get the real steps from the tester, then try again.</button>
+            <button class="opt" type="button" data-hint="Headings without facts still leave a developer unable to reproduce it.">Accept it, because the new sections make the report complete.</button>
+            <button class="opt" type="button" data-hint="A summary rearranges what's there. It can't add steps nobody recorded.">Accept it, then run Summarize work item to fill in the missing steps.</button>
+          </div><div class="why">The steps were never in the record, so Rovo can't produce them. Get them from the tester first; then Rovo is useful for tidying them up.</div></div>
+          <div class="q"><p class="prompt">You join a team today and one Story already has 40 comments. Which Improve action helps you catch up fastest?</p><div class="opts">
+            <button class="opt" type="button" data-right>Summarize comments</button>
+            <button class="opt" type="button" data-hint="That rewrites the description. It doesn't digest the discussion.">Improve description</button>
+            <button class="opt" type="button" data-hint="That proposes smaller items to split the work into.">Suggest child work items</button>
+            <button class="opt" type="button" data-hint="That looks for related work items, not what people said.">Link similar work items</button>
+          </div><div class="why">Summarize comments condenses the discussion. Treat the summary as a starting point, and read the comments it relies on before you act.</div></div>
+        </div>
       </article>
 
       <div class="callout demo" id="demo"><strong>Instructor demo · 10 min</strong>
@@ -239,7 +355,7 @@
         <div class="mission-body">
           <div class="brief"><b>Brief</b> Two vague items from the scheduler sit in your seat: the Task <code>L{SEAT} · swap thing broken again??</code> (<a data-seat-key="0"></a>) and the Bug <code>L{SEAT} · Swap button does nothing</code> (<a data-seat-key="1"></a>). The instructor called the scheduler and a tester back; their notes are below. Repair both so a colleague can act. <b>All changes happen in your seat only. CRW is read-only.</b></div>
 
-          <div class="note" role="note"><span class="from">CALL NOTES · SCHEDULER · MON 22 NOV</span>
+          <div class="note" role="note"><span class="from">CALL NOTES · SCHEDULER · 22 NOV</span>
             <ul>
               <li>The flight attendant is based at ORD. On Sunday she tried to swap a trip with a colleague from the trip board in Crew Mobile.</li>
               <li>The app said “Swap request not accepted”. No reason was shown.</li>
@@ -297,7 +413,7 @@
                 <li><b>Transition the new Story</b> from New Idea to <b>Product Refinement</b>. Add a one-line comment naming the exit criteria you met (need stated, requester known, parent and team set).</li>
                 <li><b>Repair the Bug</b> <a data-seat-key="1"></a> with the tester's notes and the Bug checker below. Make the summary specific (keep the prefix), paste the new description, and record your suspicion only as an open question. Optional: try <b>Improve description</b> on the result and compare.</li>
               </ul>
-              <div class="note" role="note"><span class="from">TESTER'S NOTES · MON 22 NOV</span>
+              <div class="note" role="note"><span class="from">TESTER'S NOTES · 22 NOV</span>
                 <ul>
                   <li>Crew Mobile, training build, on an iPhone with iOS 18. Test account: flight attendant based at ORD.</li>
                   <li>Trip board → open tomorrow morning's trip → tap <b>Swap</b>. Nothing happens: no form, no spinner, no message.</li>
@@ -370,25 +486,30 @@
         <div class="mission-foot"><span class="miles-tag">+500 mi</span><button class="complete-btn" type="button">Mark lab complete</button></div>
       </article>
 
+      <section class="recap" id="recap" data-recap>
+        <h2>Module recap</h2>
+        <p class="muted">Every lesson's key takeaways in one place. Read them before the checkpoint.</p>
+      </section>
+
       <section class="quiz" id="check" data-id="m3" data-pass="75" data-miles="200" style="padding:24px">
         <h2 style="margin-top:0">Checkpoint</h2>
         <div class="q"><p class="prompt">1. Which acceptance criterion can a tester check?</p><div class="opts">
-          <button class="opt" type="button" data-right>Given a refused swap, when the crew member opens it, then the screen shows the rule that refused it.</button>
-          <button class="opt" type="button">The swap screen is user-friendly and fast.</button>
-          <button class="opt" type="button">Swaps work properly.</button>
-          <button class="opt" type="button">Fix the swap issue as soon as possible.</button></div>
-          <div class="why">It names a situation, an action and an observable result. The others use words nobody can test: user-friendly, fast, properly, as soon as possible.</div></div>
+          <button class="opt" type="button" data-right>Given a refused swap, when crew open it, then the screen shows the rule that refused it.</button>
+          <button class="opt" type="button">Given any crew member, when they open the swap screen, then it is user-friendly and fast.</button>
+          <button class="opt" type="button">Given any swap, when it is submitted from the trip board, then the swap works properly.</button>
+          <button class="opt" type="button">Fix the swap issue as soon as possible so crew stop calling scheduling.</button></div>
+          <div class="why">It names a situation, an action and an observable result. Given / When / Then alone isn't enough: the others use words nobody can test, such as user-friendly, fast, properly and as soon as possible.</div></div>
         <div class="q"><p class="prompt">2. Rovo's Improve description turned the vague request into neat headings, but its acceptance criterion was “Fix the swap issue as soon as possible”. Why?</p><div class="opts">
-          <button class="opt" type="button" data-right>The facts weren't in the record, and AI can't invent them. Get them from the requester first.</button>
-          <button class="opt" type="button">Rovo needs a longer prompt to write good criteria.</button>
-          <button class="opt" type="button">Improve description only works on Stories, not Tasks.</button>
-          <button class="opt" type="button">You need an approved agent to write acceptance criteria.</button></div>
-          <div class="why">Rovo rearranges what's there. The request never said what happened or what should happen, so no tool can produce testable criteria from it.</div></div>
+          <button class="opt" type="button" data-right>The facts weren't in the record, and AI can't invent them.</button>
+          <button class="opt" type="button">Rovo needs a longer, more detailed prompt before it can write good criteria.</button>
+          <button class="opt" type="button">Improve description only works properly on Stories, not on Tasks.</button>
+          <button class="opt" type="button">You need an approved Rovo agent to write acceptance criteria for you.</button></div>
+          <div class="why">Rovo rearranges what's there. The request never said what happened or what should happen, so no tool can produce testable criteria from it. Get the facts from the requester first.</div></div>
         <div class="q"><p class="prompt">3. What is the Bug “Swap button does nothing / Doesn't work.” missing most?</p><div class="opts">
           <button class="opt" type="button" data-right>Steps to reproduce, expected and actual results, and the environment.</button>
-          <button class="opt" type="button">A higher priority.</button>
-          <button class="opt" type="button">Story Points.</button>
-          <button class="opt" type="button">A due date.</button></div>
+          <button class="opt" type="button">A higher priority, so a developer picks it up sooner than other work.</button>
+          <button class="opt" type="button">Story Points, so the team knows how big the fix is before starting.</button>
+          <button class="opt" type="button">A due date, so everyone knows exactly when it must be fixed by.</button></div>
           <div class="why">A developer has to make the problem happen before fixing it. Priority, points and dates don't help anyone reproduce it.</div></div>
         <div class="q"><p class="prompt">4. Your new Story has a user need, an outcome and two AC, but no estimate. Which transition is supported by the exit criteria?</p><div class="opts">
           <button class="opt" type="button" data-right>New Idea → Product Refinement</button>
@@ -397,10 +518,10 @@
           <button class="opt" type="button">New Idea → Done</button></div>
           <div class="why">The need is stated and parent and team are set, so it can go to the Product Owner. Ready needs a team estimate and linked dependencies first. Jira on this site would let you click Ready; the exit criteria say no.</div></div>
         <div class="q"><p class="prompt">5. Which comment is most useful on the original vague Task?</p><div class="opts">
-          <button class="opt" type="button" data-right>“Clarified with the scheduler on 22 Nov: the same-fleet rule refused the swap correctly; the need is to show the reason. Created CRP-… for it. Next: PO to prioritise.”</button>
-          <button class="opt" type="button">“Any update on this?”</button>
-          <button class="opt" type="button">“See chat.”</button>
-          <button class="opt" type="button">“+1, also seeing this.”</button></div>
+          <button class="opt" type="button" data-right>“22 Nov, per the scheduler: same-fleet rule refused it correctly. Created CRP-… to show the reason. Next: PO to prioritise.”</button>
+          <button class="opt" type="button">“Any update on this? The scheduler is asking again and wants to know when it will be fixed. Can someone let me know today?”</button>
+          <button class="opt" type="button">“See chat with the scheduler from this morning, all the details are in there. Can someone pick this up and fix it?”</button>
+          <button class="opt" type="button">“+1, also seeing this on my side. Please fix asap, it keeps coming up with the schedulers every single week.”</button></div>
           <div class="why">Fact, source, date, link and next step. Anyone opening the Task later knows exactly what happened without asking.</div></div>
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
@@ -416,8 +537,8 @@
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=1"></script>
-<script src="assets/js/widgets.js?v=1"></script>
+<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/widgets.js?v=2"></script>
 <script>
 (function () {
   "use strict";

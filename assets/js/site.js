@@ -143,7 +143,7 @@
     return true;
   }
   function awardOnce(id, amt, label) { if (!store.get("done", {})[id]) award(id, amt, label); }
-  window.CA.award = award; window.CA.awardOnce = awardOnce;
+  window.CA.award = award; window.CA.awardOnce = awardOnce; window.CA.renderMiles = renderMiles;
   $$("[data-miles-pill]").forEach(p => p.addEventListener("click", () => location.href = "index.html#logbook"));
 
   /* ---------------- Missions / labs ---------------- */
@@ -314,4 +314,223 @@
   });
 
   renderMiles();
+})();
+
+/* ==========================================================================
+   Learning aids (Dec 2026): quick checks, module recap, TOC progress,
+   reading progress, back-to-top, module route. Works on the Flight School
+   site (window.JFS) and the Crew Academy sites (window.CA).
+
+   Quick check markup (1–3 questions, right after a lesson's takeaways):
+   <div class="quick-check" data-id="m3-l1">
+     <div class="q"><p class="prompt">Question?</p><div class="opts">
+       <button class="opt" type="button" data-right>Right answer</button>
+       <button class="opt" type="button" data-hint="Why this one is wrong">Distractor</button>
+     </div><div class="why">Why the right answer is right.</div></div>
+   </div>
+   Recap: <section class="recap" id="recap" data-recap><h2>Module recap</h2></section>
+   ========================================================================== */
+(function () {
+  "use strict";
+  const A = window.CA || window.JFS;
+  if (!A || !A.store) return;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const QC_MILES = 10;
+
+  function giveMiles(id, amt) {
+    const done = A.store.get("done", {});
+    if (done[id]) return;
+    done[id] = amt; A.store.set("done", done);
+    if (A.renderMiles) A.renderMiles();
+  }
+
+  /* ---------------- Quick checks ---------------- */
+  const blocks = $$(".quick-check");
+  const qcState = () => A.store.get("qc", {});
+  const anchorOf = el => { const host = el.closest(".lesson[id], section[id], article[id]"); return host ? host.id : ""; };
+
+  blocks.forEach((box, bi) => {
+    const bid = page + ":" + (box.dataset.id || anchorOf(box) || "qc" + bi);
+    const qs = $$(".q", box);
+    if (!qs.length) return;
+    const head = document.createElement("div");
+    head.className = "qc-head";
+    head.innerHTML = '<span class="qc-title">Quick check</span><span class="qc-sub">' + (qs.length === 1 ? "One question" : qs.length + " questions") +
+      ' · not scored, just making sure it landed</span><span class="qc-count" aria-live="polite"></span>';
+    box.insertBefore(head, box.firstChild);
+    const count = $(".qc-count", head);
+    const reset = document.createElement("button");
+    reset.type = "button"; reset.className = "qc-reset"; reset.textContent = "Try again"; reset.hidden = true;
+    head.appendChild(reset);
+
+    const refresh = () => {
+      const n = qs.filter(q => q.classList.contains("solved")).length;
+      count.textContent = n + " / " + qs.length + (n === qs.length ? " ✓" : "");
+      box.classList.toggle("all-done", n === qs.length);
+      reset.hidden = n === 0;
+      updateProgress();
+    };
+
+    qs.forEach((q, qi) => {
+      const key = bid + ":" + qi;
+      const optsBox = $(".opts", q);
+      if (optsBox) {
+        const kids = $$("button.opt", optsBox);
+        for (let i = kids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [kids[i], kids[j]] = [kids[j], kids[i]]; }
+        kids.forEach(k => optsBox.appendChild(k));
+      }
+      const opts = $$("button.opt", q);
+      opts.forEach(o => { o.type = "button"; });
+      let fb = $(".qc-feedback", q);
+      if (!fb) { fb = document.createElement("div"); fb.className = "qc-feedback"; fb.setAttribute("role", "status"); fb.setAttribute("aria-live", "polite"); (optsBox || q).insertAdjacentElement("afterend", fb); }
+      let tries = 0;
+      const solve = (silent) => {
+        q.classList.add("solved");
+        opts.forEach(x => { x.disabled = true; if (x.hasAttribute("data-right")) x.classList.add("right"); });
+        fb.textContent = "";
+        if (!silent) {
+          const first = tries === 0;
+          q.classList.toggle("later", !first);
+          const s = qcState(); if (!s[key]) { s[key] = first ? 1 : 2; A.store.set("qc", s); }
+          if (first) { giveMiles("qc:" + key, QC_MILES); A.toast && A.toast("+" + QC_MILES + " mi · Spot on ✓"); }
+        } else { q.classList.toggle("later", qcState()[key] === 2); }
+      };
+      opts.forEach(o => o.addEventListener("click", () => {
+        if (q.classList.contains("solved") || o.disabled) return;
+        if (o.hasAttribute("data-right")) { o.classList.add("right"); solve(false); refresh(); return; }
+        tries++;
+        o.classList.add("wrong"); o.disabled = true;
+        fb.textContent = "Not quite. " + (o.dataset.hint ? o.dataset.hint + " " : "") + "Try another answer.";
+      }));
+      q._reset = () => { q.classList.remove("solved", "later"); tries = 0; fb.textContent = ""; opts.forEach(x => { x.disabled = false; x.classList.remove("right", "wrong"); }); };
+      if (qcState()[key]) solve(true);
+    });
+    reset.addEventListener("click", () => { qs.forEach(q => q._reset && q._reset()); refresh(); const f = $(".q button.opt", box); f && f.focus(); });
+    box._refresh = refresh;
+  });
+
+  /* TOC: a progress meter for the page's quick checks, and a tick on each lesson whose checks are all solved */
+  const toc = $(".toc");
+  let meter = null;
+  if (toc && blocks.length) {
+    meter = document.createElement("div");
+    meter.className = "toc-progress";
+    meter.innerHTML = '<div class="tp-row"><span>Quick checks</span><b>0 / 0</b></div><div class="tp-bar"><i></i></div>';
+    const h = $("h4", toc);
+    h ? h.insertAdjacentElement("afterend", meter) : toc.insertBefore(meter, toc.firstChild);
+  }
+  function updateProgress() {
+    const all = $$(".quick-check .q"), solved = all.filter(q => q.classList.contains("solved"));
+    if (meter) {
+      $("b", meter).textContent = solved.length + " / " + all.length;
+      $(".tp-bar i", meter).style.width = (all.length ? (solved.length / all.length) * 100 : 0) + "%";
+    }
+    if (toc) {
+      const byAnchor = {};
+      blocks.forEach(b => { const a = anchorOf(b); if (!a) return; (byAnchor[a] = byAnchor[a] || []).push(...$$(".q", b)); });
+      Object.keys(byAnchor).forEach(a => { const link = $('.toc a[href="#' + a + '"]'); if (link) link.classList.toggle("qc-done", byAnchor[a].every(q => q.classList.contains("solved"))); });
+    }
+  }
+  blocks.forEach(b => b._refresh && b._refresh());
+
+  /* Remember how many questions each page has, for the completion record */
+  if (blocks.length) { const tot = A.store.get("qcTotal", {}); const n = $$(".quick-check .q").length; if (tot[page] !== n) { tot[page] = n; A.store.set("qcTotal", tot); } }
+  function qcStats(pg) {
+    const s = qcState(), keys = Object.keys(s).filter(k => k.indexOf(pg + ":") === 0);
+    return { solved: keys.length, first: keys.filter(k => s[k] === 1).length, total: A.store.get("qcTotal", {})[pg] || 0 };
+  }
+  A.qcStats = qcStats;
+  /* <div data-qc-summary></div> on a completion-record page: quick-check results per module */
+  $$("[data-qc-summary]").forEach(el => {
+    const mods = (A.config && A.config.modules) || [];
+    if (!mods.length) return;
+    let S = 0, F = 0, T = 0;
+    const rows = mods.map((m, i) => {
+      const pg = m.href.replace(/\.html$/, ""), st = qcStats(pg); S += st.solved; F += st.first; T += st.total;
+      const tot = st.total ? st.total : "?";
+      return "<tr><td><a href=\"" + m.href + "\">M" + (i + 1) + " · " + A.esc(m.title) + "</a></td><td>" + st.solved + " / " + tot + "</td><td>" + st.first + "</td></tr>";
+    }).join("");
+    el.innerHTML = '<div class="table-wrap"><table class="data qc-table"><thead><tr><th>Module</th><th>Quick checks solved</th><th>Right first time</th></tr></thead><tbody>' + rows +
+      "</tbody><tfoot><tr><th>All modules</th><th>" + S + (T ? " / " + T : "") + "</th><th>" + F + "</th></tr></tfoot></table></div>" +
+      '<p class="muted" style="font-size:.9rem;margin-top:8px">A “?” means you haven’t opened that module yet. Quick checks aren’t graded; they show which lessons to revisit before the checkpoint.</p>';
+  });
+
+  /* ---------------- Recap: collect every lesson's takeaways ---------------- */
+  $$("[data-recap]").forEach(recap => {
+    const cards = [];
+    $$(".takeaways").forEach(t => {
+      if (recap.contains(t)) return;
+      const host = t.closest(".lesson, article, section");
+      const h = host && $("h2", host);
+      const codeEl = h && $(".lesson-code", h);
+      const title = h ? Array.from(h.childNodes).filter(n => !(n.classList && n.classList.contains("lesson-code"))).map(n => n.textContent).join("").trim() : "";
+      const items = $$("li", t).map(li => "<li>" + li.innerHTML + "</li>").join("");
+      if (!items) return;
+      const link = host && host.id ? '<a href="#' + host.id + '">' : "<span>";
+      const close = host && host.id ? "</a>" : "</span>";
+      cards.push('<div class="recap-card"><h3>' + (codeEl ? '<span class="lesson-code">' + codeEl.textContent + "</span>" : "") + link + (title || "Lesson") + close + "</h3><ul>" + items + "</ul></div>");
+    });
+    if (!cards.length) { recap.hidden = true; return; }
+    const grid = document.createElement("div"); grid.className = "recap-grid"; grid.innerHTML = cards.join("");
+    recap.appendChild(grid);
+    const qcs = $$(".quick-check .q");
+    if (qcs.length) {
+      const act = document.createElement("div"); act.className = "recap-actions";
+      const missed = () => qcs.filter(q => !q.classList.contains("solved"));
+      act.innerHTML = '<span class="muted" data-recap-status></span>';
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-sm btn-ghost"; btn.textContent = "Jump to the next unsolved quick check";
+      btn.addEventListener("click", () => { const q = missed()[0]; if (q) { q.closest(".quick-check").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); } });
+      act.appendChild(btn); recap.appendChild(act);
+      const status = $("[data-recap-status]", act);
+      const upd = () => { const m = missed().length; status.textContent = m ? m + " quick check question" + (m === 1 ? "" : "s") + " still open on this page." : "Every quick check on this page is solved. You're ready for the checkpoint."; btn.hidden = !m; };
+      upd(); document.addEventListener("click", e => { if (e.target.closest && e.target.closest(".quick-check")) setTimeout(upd, 0); });
+    }
+  });
+
+  /* ---------------- Checkpoint / checkride info bar ---------------- */
+  $$(".quiz[data-id]").forEach(quiz => {
+    if ($(".quiz-meta", quiz)) return;
+    const n = $$(".q", quiz).length; if (!n) return;
+    const meta = document.createElement("div"); meta.className = "quiz-meta";
+    meta.innerHTML = "<span>" + n + " questions</span><span>Pass mark " + (quiz.dataset.pass || 80) + "%</span>" +
+      (quiz.dataset.miles ? "<span class=\"gold\">+" + quiz.dataset.miles + " mi when you pass</span>" : "") + "<span>One try per question · Retake any time</span>";
+    const h = $("h2", quiz);
+    h ? h.insertAdjacentElement("afterend", meta) : quiz.insertBefore(meta, quiz.firstChild);
+  });
+
+  /* ---------------- Reading progress + back to top ---------------- */
+  const main = $("main");
+  if (main && document.body.scrollHeight > window.innerHeight * 2.2) {
+    const bar = document.createElement("div"); bar.className = "read-progress"; bar.setAttribute("aria-hidden", "true"); document.body.appendChild(bar);
+    const top = document.createElement("button"); top.type = "button"; top.className = "to-top"; top.setAttribute("aria-label", "Back to top"); top.textContent = "↑"; document.body.appendChild(top);
+    top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }));
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ")";
+        top.classList.toggle("show", window.scrollY > 900);
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  }
+
+  /* ---------------- Module route in course module heroes ---------------- */
+  const mods = A.config && A.config.modules;
+  const hero = $(".module-hero .wrap");
+  if (hero && mods && mods.length) {
+    const done = A.store.get("done", {});
+    const route = document.createElement("nav"); route.className = "mod-route"; route.setAttribute("aria-label", "Course modules");
+    route.innerHTML = mods.map((m, i) => {
+      const here = m.href === page + ".html";
+      const fin = done[m.id + "-lab"] && done["quiz:" + m.id];
+      return '<a href="' + m.href + '" title="M' + (i + 1) + " · " + A.esc(m.title) + (fin ? " (done)" : "") + '"' + (here ? ' class="here" aria-current="page"' : fin ? ' class="done"' : "") + ">" + (fin && !here ? "✓" : "M" + (i + 1)) + "</a>";
+    }).join("");
+    hero.appendChild(route);
+  }
 })();
