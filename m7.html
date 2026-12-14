@@ -7,7 +7,7 @@
 <meta name="description" content="Module 7 of Getting to Know Jira and Rovo: choose between Rovo Chat and your organization's approved agent, read an agent profile, check every claim against Jira and request a new agent the right way.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .decision { display: grid; gap: 10px; margin: 14px 0 20px; }
@@ -65,7 +65,7 @@
     <div class="eyebrow">Module 7 of 8 · Session 2 · Verify the answer and hand over</div>
     <h1>Use approved Rovo agents with judgment</h1>
     <p class="lede">Know when a specialist agent beats a general chat, read its profile before you trust it, and challenge any claim Jira doesn't support.</p>
-    <div class="meta-row"><span class="chip">55 min</span><span class="chip">25 min practice</span><span class="chip gold">Lab: Challenge an unsupported recommendation</span></div>
+    <div class="meta-row"><span class="chip">55 min</span><span class="chip">25 min practice</span><span class="chip gold">Lab: Challenge an unsupported recommendation</span><a class="chip navy slides-chip" href="slides.html#m7">▶ Slides</a></div>
   </div>
 </section>
 
@@ -94,17 +94,43 @@
       </div>
       <ul class="topics" aria-label="Topics"><li>General Chat and specialized agents</li><li>Agent profiles</li><li>Intended knowledge</li><li>Permitted actions</li><li>Restricted creator access</li><li>Agent requests to the designated owner</li><li>Source verification</li><li>Stale or incomplete context</li><li>Reviewing proposed edits</li></ul>
 
-      <div class="callout replica"><strong>About agents on the training site</strong><p>Your organization chooses which Rovo agents are approved and who may use them. The training site doesn't host your organization's approved agent, and Rovo agents inside automation aren't activated there. Where this page shows an agent profile or an agent's answer, it is a <b>practice replica</b>, clearly marked. In class, use your organization's approved agent if it's enabled for you; otherwise the instructor walks through it and you record the lab as observed.</p></div>
+      <p class="one-thing"><span>Remember one thing</span>Approved doesn't mean right: check every agent claim against Jira before anyone acts on it.</p>
+
+      <div class="chat-msg" data-initials="SL" style="--c:#0f766e">
+        <p class="chat-head"><b>Swap Squad lead</b><span>Team channel · 10:20</span></p>
+        <p>An agent summary for <code>CRW-25</code> just landed in our channel. It says the vendor Impediment was resolved on 18 Nov and recommends we unflag the Story and push it to Ready for eQE today. It reads really well. Before anyone touches the board, tell me which of its claims Jira actually backs up.</p>
+      </div>
+
+      <div class="callout replica"><strong>The agent in this module is an example, not live</strong><p>Your organization chooses which Rovo agents are approved and who may use them. <b>Rovo agents aren't activated on the training site</b>, including agents inside automation. This module uses the <b>Crew Readiness Coach</b> as the example of an approved agent your organization would provide. Its profile and the agent answer in the lab are written for the course and labelled <b>Example · not live</b>: you can read them, but you can't chat with the Coach here. In the lab you do the Coach's job with the Rovo features that <b>are</b> live on the training site: Rovo Search, Ask AI in Jira search, and the Improve actions on a work item.</p></div>
 
       <article class="lesson" id="l1">
         <h2><span class="lesson-code">M7.1</span> Chat or agent?</h2>
-        <p><b>Rovo Chat</b> is a generalist: it answers whatever you ask, the way you ask it. An <b>agent</b> is a specialist: someone has given it a job, fixed instructions, chosen knowledge sources and sometimes the ability to take actions. That makes an agent consistent for a repeated task, and wrong for anything outside its job.</p>
+        <p>Picking the wrong tool is the quickest way to get a confident, wrong answer. So before you ask anything, decide what kind of task it is.</p>
+        <p><b>Rovo Chat</b> is a generalist: it answers whatever you ask, the way you ask it. An <b>agent</b> is a specialist: someone has given it a job, fixed instructions, chosen knowledge sources and sometimes the ability to take actions. That makes an agent consistent for a repeated task, and wrong for anything outside its job. This module's example, the Crew Readiness Coach, has one job: review a Story against the team's Definition of Ready.</p>
         <p>To pick the right tool, answer these four questions in order:</p>
         <div class="decision">
           <div class="node"><span class="n">1</span><div><p><b>Do you need an exact list or count?</b> (“which items have no Team?”)</p><div class="ans"><span class="yes">Yes → Jira search (JQL)</span><span class="no">No → go to 2</span></div></div></div>
           <div class="node"><span class="n">2</span><div><p><b>Is it a one-off question, exploration or draft?</b></p><div class="ans"><span class="yes">Yes → Rovo Chat</span><span class="no">No → go to 3</span></div></div></div>
           <div class="node"><span class="n">3</span><div><p><b>Is it a repeated task that should be done the same way every time?</b></p><div class="ans"><span class="yes">Yes → go to 4</span><span class="no">No → Rovo Chat</span></div></div></div>
           <div class="node"><span class="n">4</span><div><p><b>Does an approved agent's profile say it does exactly this task, with the right sources?</b></p><div class="ans"><span class="yes">Yes → use the approved agent</span><span class="no">No → use Chat for now and request an agent</span></div></div></div>
+        </div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Match the tool to the shape of the task</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Jira search</small><em>Exact</em><span>lists and counts: “which items have no Team?”</span></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Rovo Chat</small><em>One-off</em><span>explore, compare, draft, then check</span></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Approved agent</small><em>Repeat</em><span>the same job, the same way, when its profile fits</span></div>
+          </div>
+          <p class="pic-cap"><b>The task picks the tool</b>, not how clever the tool sounds.</p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m7-l1-a">
+          <div class="q"><p class="prompt">Just once, your Product Owner wants both teams' blocked work compared for a steering note. Which tool fits?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Approved doesn't mean right for every task. The Coach reviews one Story against the Definition of Ready.">The Crew Readiness Coach, because it's an approved agent.</button>
+            <button class="opt" type="button" data-right>Rovo Chat, scoped to CRW, asking for keys and links.</button>
+            <button class="opt" type="button" data-hint="It's a one-off request, and comparing blockers takes judgment, not a fixed condition.">An automation rule that posts the comparison every week.</button>
+          </div><div class="why">A one-off comparison is exploration: Chat, scoped, with links you then open. No agent's job covers it, and nothing about it repeats.</div></div>
         </div>
 
         <aside class="takeaways" aria-label="Key takeaways">
@@ -117,15 +143,15 @@
           </ul>
         </aside>
         <div class="quick-check" data-id="m7-l1">
-          <div class="q"><p class="prompt">Every sprint, your Scrum Master wants each new Story checked against the Definition of Ready, the same way. No approved agent's profile covers this. What now?</p><div class="opts">
+          <div class="q"><p class="prompt">Every sprint, your Scrum Master wants each new Story checked against the Definition of Ready. No approved agent covers this. What now?</p><div class="opts">
             <button class="opt" type="button" data-hint="An agent is consistent for its own job, and wrong for anything outside it.">Use the closest approved agent, since it's near enough.</button>
-            <button class="opt" type="button" data-right>Use Rovo Chat for now, and request an agent for the task.</button>
+            <button class="opt" type="button" data-right>Use Rovo Chat for now and request an agent.</button>
             <button class="opt" type="button" data-hint="JQL finds exact lists. It can't judge whether acceptance criteria are testable.">Use Jira search, because the task is repeated.</button>
           </div><div class="why">It's a repeated task, but no approved agent does exactly this. So Chat covers it for now, and a request lets the owner decide on an agent.</div></div>
           <div class="q"><p class="prompt">Which of these requests belongs in Jira search rather than Rovo?</p><div class="opts">
             <button class="opt" type="button" data-hint="Drafting is a job for Chat or an agent, not for a query.">“Draft a short handoff note for <code>CRW-25</code>.”</button>
             <button class="opt" type="button" data-hint="One-off exploration across records suits Chat.">“What have we decided about partial-trip swaps?”</button>
-            <button class="opt" type="button" data-right>“Which items in sprint SWP-2026.q4.4 have no estimate?”</button>
+            <button class="opt" type="button" data-right>“Which SWP-2026.q4.4 items have no estimate?”</button>
             <button class="opt" type="button" data-hint="Explaining across several records is Chat work. Then you check it.">“Explain why <code>CRW-25</code> hasn't moved this week.”</button>
           </div><div class="why">An exact list or count is a JQL job: precise and repeatable. AI adds risk and nothing else there.</div></div>
         </div>
@@ -133,15 +159,15 @@
 
       <article class="lesson" id="l2">
         <h2><span class="lesson-code">M7.2</span> Read the agent profile before you use it</h2>
-        <p>Every agent has a <b>profile</b>: what it's for, what it reads, what it may do, and who owns it. Read it the way you'd read a colleague's job description before handing them work.</p>
+        <p>Once you've decided an agent fits, its <b>profile</b> tells you whether it really does: what it's for, what it reads, what it may do, and who owns it. Read it the way you'd read a colleague's job description before handing them work.</p>
         <div class="replica-frame">
-          <div class="replica-bar"><span>Agent profile · example</span><span class="tag-rep">PRACTICE REPLICA</span></div>
+          <div class="replica-bar"><span>Agent profile · Crew Readiness Coach</span><span class="tag-rep">EXAMPLE · NOT LIVE ON THE TRAINING SITE</span></div>
           <div class="replica-body">
             <div class="profile">
-              <div class="avatar" aria-hidden="true">RH</div>
+              <div class="avatar" aria-hidden="true">RC</div>
               <div>
-                <h4>Readiness &amp; Handoff Helper (example)</h4>
-                <p class="muted" style="margin:0">An illustration of the profile fields. Your organization's approved agent will have its own name and settings.</p>
+                <h4>Crew Readiness Coach (example approved agent)</h4>
+                <p class="muted" style="margin:0">The example of an approved agent your organization would provide. Rovo agents aren't activated on the training site, so you can read this profile but can't chat with the Coach. Your organization's approved agents will have their own names and settings.</p>
                 <dl>
                   <dt>Purpose</dt><dd>Reviews a single Story against the team's Definition of Ready and drafts a handoff note in the team's standard format.</dd>
                   <dt>Instructions</dt><dd>Quote the work item key for every statement. Flag missing acceptance criteria, estimates and unlinked dependencies. Never invent dates or owners.</dd>
@@ -149,6 +175,7 @@
                   <dt>Actions</dt><dd>Read only. May <b>suggest</b> edits; every suggestion needs a person to review and confirm.</dd>
                   <dt>Not for</dt><dd>Estimating, prioritising, closing work or anything outside one Story at a time.</dd>
                   <dt>Owner</dt><dd>The designated agent owner (named in your organization's catalog).</dd>
+                  <dt>Catalog</dt><dd>The training site's <a data-jira="/wiki/spaces/CWW/pages/458753">Approved Rovo agents ↗</a> page in Confluence: the catalog of approved agents, their owners and the request route.</dd>
                 </dl>
               </div>
             </div>
@@ -162,6 +189,14 @@
           <li><b>Who owns it?</b> That's who you tell when it gets something wrong.</li>
         </ol>
 
+        <div class="quick-check solo" data-id="m7-l2-a">
+          <div class="q"><p class="prompt">The Coach may only suggest edits, which a person confirms. It suggests raising your Story's priority to Highest. You do nothing. What happens?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Suggest-only means exactly that: without a person's confirmation, nothing changes.">The change applies by itself after a while.</button>
+            <button class="opt" type="button" data-hint="The owner looks after the agent. Changes to your Story are yours to confirm.">Its owner approves the change on your behalf.</button>
+            <button class="opt" type="button" data-right>Nothing changes until a person confirms it.</button>
+          </div><div class="why">The Actions row sets the limits. A suggest-only agent can propose, never apply. That's why “what may it do?” is one of the four questions.</div></div>
+        </div>
+
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
           <ul>
@@ -172,9 +207,9 @@
           </ul>
         </aside>
         <div class="quick-check" data-id="m7-l2">
-          <div class="q"><p class="prompt">You want to ask the example Readiness &amp; Handoff Helper to estimate your Story. What does its profile tell you?</p><div class="opts">
+          <div class="q"><p class="prompt">You want the Crew Readiness Coach to estimate your Story. What does its profile tell you?</p><div class="opts">
             <button class="opt" type="button" data-hint="Reading the DoR is a different job from estimating. Check the “Not for” row.">It can estimate, because it reads the Definition of Ready.</button>
-            <button class="opt" type="button" data-right>Estimating is listed under “Not for”, so estimate with your team.</button>
+            <button class="opt" type="button" data-right>Estimating is under “Not for”: do it with your team.</button>
             <button class="opt" type="button" data-hint="The owner looks after the agent. Estimates belong to the team.">Ask the agent's owner to estimate the Story for you.</button>
           </div><div class="why">The profile lists estimating under “Not for”. An agent outside its job is the wrong tool, however confident it sounds.</div></div>
           <div class="q"><p class="prompt">An agent's knowledge covers only the Swap Squad's work. You ask it about the Alerts Squad's blockers. What should you expect?</p><div class="opts">
@@ -187,14 +222,36 @@
 
       <article class="lesson" id="l3">
         <h2><span class="lesson-code">M7.3</span> Verify the answer, and review proposed edits</h2>
-        <p>Agents sound confident whether or not they are right. Three failure modes show up again and again, and any recommendation built on them is wrong too:</p>
+        <p>A profile tells you an agent <em>should</em> be good at a task. Only the records tell you whether this answer <em>is</em> right. Agents sound confident whether or not they are right. Three failure modes show up again and again, and any recommendation built on them is wrong too:</p>
         <div class="vs-grid">
           <div><h4>Stale context</h4><ul><li>A status from yesterday reported as today's.</li><li>A real date attached to the wrong event (“resolved 18 Nov” when 18 Nov was the escalation).</li></ul></div>
           <div><h4>Incomplete context</h4><ul><li>It only saw part of the picture: one team's board, one link direction.</li><li>It can't see records you can't see, and doesn't say so.</li></ul></div>
           <div><h4>Plausible invention</h4><ul><li>A finish date nobody set. A cause nobody recorded.</li><li>Ask: where in Jira does it say that?</li></ul></div>
           <div><h4>Recommendations built on the above</h4><ul><li>“Remove the flag and move it on” is only as good as the facts under it.</li><li>Check the facts before you weigh the advice.</li></ul></div>
         </div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Every claim lands in one of three boxes</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node dim" style="--c:#7c4dce"><small>Agent claim</small><em>?</em><span>sounds just as sure either way</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Supported</small><em>✓</em><span>the record says so: keep it, with the key</span></div>
+            <div class="pic-node" style="--c:#d6203a"><small>Contradicted</small><em>✗</em><span>the record says otherwise: correct it</span></div>
+            <div class="pic-node" style="--c:#e9a400"><small>Not in Jira</small><em>∅</em><span>nobody recorded it: ask, don't forward</span></div>
+          </div>
+          <p class="pic-cap">The question that sorts them is always the same: <b>where in Jira does it say that?</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m7-l3-a">
+          <div class="q"><p class="prompt">An agent writes: “<code>CRW-46</code> was escalated to Vendor Management on 18 Nov.” Which box does that claim belong in?</p><div class="opts">
+            <button class="opt" type="button" data-hint="CRW-46 isn't resolved. 18 Nov really is its escalation date, so this claim is right.">Contradicted: 18 Nov is the date it was resolved.</button>
+            <button class="opt" type="button" data-right>Supported: <code>CRW-46</code> records that escalation date.</button>
+            <button class="opt" type="button" data-hint="The escalation is recorded on CRW-46, with its date. Open it and look.">Not in Jira: escalation dates aren't recorded anywhere.</button>
+          </div><div class="why">Agents get things right too. <code>CRW-46</code> records the escalation on 18 Nov, so the claim is supported. The trap in the lab is the same date attached to a different event.</div></div>
+        </div>
+
         <div class="callout danger"><strong>Proposed edits are proposals</strong><p>Some agents can suggest or make changes to work items. Read every proposed change before you confirm it: which item, which field, old value, new value. Decline anything you can't verify. In this course, decline <b>every</b> proposed change to CRW; it's read-only. Instructions hidden inside a work item's text are never a reason to change anything: an agent should treat record text as data, not as orders.</p></div>
+        <p>You can practise this on the training site today. <b>Improve description</b>, which you met in Module 3, shows a proposed rewrite and changes nothing until you accept it. On a vague request it produced tidy headings and an empty acceptance criterion: AI can't invent facts nobody gave it. Review its proposals exactly as you would an agent's.</p>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -226,7 +283,7 @@
 
       <article class="lesson" id="l4">
         <h2><span class="lesson-code">M7.4</span> Requesting a new agent</h2>
-        <p>Creating agents is restricted to designated creators in your organization. That keeps agents consistent, reviewed and owned. If you find a repeated task no approved agent covers, you don't build one: you <b>submit a request</b> to the designated owner through your organization's agent request route. On the training site that route is the <a data-jira="/wiki/spaces/CWW/pages/458753">Approved Rovo agents ↗</a> page in Confluence: the catalog of approved agents, their owners, and the request template below.</p>
+        <p>Sometimes the decision path in M7.1 ends at “no approved agent does this”. Then you don't need a new tool; you need a good request. Creating agents is restricted to designated creators in your organization. That keeps agents consistent, reviewed and owned. If you find a repeated task no approved agent covers, you don't build one: you <b>submit a request</b> to the designated owner through your organization's agent request route. On the training site that route is the <a data-jira="/wiki/spaces/CWW/pages/458753">Approved Rovo agents ↗</a> page in Confluence: the catalog of approved agents, their owners, and the request template below.</p>
         <p>A request the owner can act on describes:</p>
         <ul>
           <li><b>The task</b>: what the agent should do, in one or two sentences, and what it should not do.</li>
@@ -236,6 +293,29 @@
           <li><b>Expected outcome</b>: the output format and how much time or rework it saves.</li>
           <li><b>How you'll verify it</b>: the check a person makes on every output.</li>
         </ul>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>You request agents; designated creators build them</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Spot it</small><em>Repeat</em><span>a task you do the same way every time</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Check the catalog</small><em>Fits?</em><span>an approved agent whose profile covers it</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#e9a400"><small>No fit: request</small><em>6</em><span>task and limits, users, sources, actions, outcome, check</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#061a40"><small>Owner</small><em>Decides</em><span>designated creators build, review and own it</span></div>
+          </div>
+          <p class="pic-cap"><b>Your job ends at a clear request.</b> Building and governing the agent belongs to someone else.</p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m7-l4-a">
+          <div class="q"><p class="prompt">Your request's task line says: “Drafts the Swap Squad's Friday handoff from board 60.” What should you add to it?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Thoroughness isn't a boundary. The owner needs to know what's off-limits.">That it should be as thorough as it can be.</button>
+            <button class="opt" type="button" data-right>What it must never do, like change items.</button>
+            <button class="opt" type="button" data-hint="That's the creator's decision. You describe the job and its limits.">Which underlying AI model it should run on.</button>
+          </div><div class="why">A task line names the job and its limits: “must not change any work item or guess dates”. Without the limits, the owner can't judge the risk.</div></div>
+        </div>
+
         <p>You'll draft one in the lab with the request builder.</p>
 
         <aside class="takeaways" aria-label="Key takeaways">
@@ -248,13 +328,13 @@
         </aside>
         <div class="quick-check" data-id="m7-l4">
           <div class="q"><p class="prompt">Which agent request could the designated owner act on?</p><div class="opts">
-            <button class="opt" type="button" data-hint="It changes work items, and nobody checks the output.">Every Friday, draft the Swap Squad's blocker list and fix any wrong statuses on board 60.</button>
-            <button class="opt" type="button" data-right>Every Friday, draft the Swap Squad's blocker list from board 60. Read only. The Scrum Master checks it.</button>
-            <button class="opt" type="button" data-hint="There's no defined task. An agent is for one repeated job.">Help the Swap Squad with anything in Jira, reading every space, whenever someone asks.</button>
-            <button class="opt" type="button" data-hint="Every output needs a person's check. Agents can be wrong.">Draft the Swap Squad's blocker list. It will always be accurate, so nobody needs to check it.</button>
+            <button class="opt" type="button" data-hint="It changes work items, and nobody checks the output.">Fridays: draft board 60's blocker list and fix any wrong statuses directly.</button>
+            <button class="opt" type="button" data-right>Fridays: draft board 60's blocker list. Read only. Scrum Master checks it.</button>
+            <button class="opt" type="button" data-hint="There's no defined task. An agent is for one repeated job.">Help the Swap Squad with anything in Jira, reading every space, on request.</button>
+            <button class="opt" type="button" data-hint="Every output needs a person's check. Agents can be wrong.">Draft board 60's blocker list. It's always accurate, so nobody needs to check.</button>
           </div><div class="why">It names the task, users and frequency, the source, the permitted action and the human check. The owner has everything needed to decide.</div></div>
           <div class="q"><p class="prompt">You're requesting an agent that drafts handoff notes for people to copy and post. Which permitted action fits?</p><div class="opts">
-            <button class="opt" type="button" data-right>Read only: drafting a note doesn't change any work item.</button>
+            <button class="opt" type="button" data-right>Read only: a draft changes no work item.</button>
             <button class="opt" type="button" data-hint="A draft note changes nothing in Jira, so there's nothing to suggest.">Suggest edits, so a person can review each change.</button>
             <button class="opt" type="button" data-hint="Edit rights need a strong justification. This task doesn't need them at all.">Make edits, so it can tidy the items as it drafts.</button>
           </div><div class="why">The more an agent can do, the more carefully everyone has to review it. A drafting job only needs to read.</div></div>
@@ -274,6 +354,15 @@
           </tbody>
         </table></div>
         <p>If a check can be written as a rule, it should be a rule. Use an agent where judgment over words is the point, and keep a person in the loop.</p>
+        <p>Automation can also hand a step to a Rovo agent (a “Use agent” action). On the training site that step isn't available: the rule builder says an org admin must activate AI first. The DoR guard works because it's a plain rule with a condition anyone can read.</p>
+
+        <div class="quick-check solo" data-id="m7-l5-a">
+          <div class="q"><p class="prompt">Could you make the DoR guard ask a Rovo agent to judge readiness, on the training site today?</p><div class="opts">
+            <button class="opt" type="button" data-hint="The builder offers the step, but says an org admin must activate AI before it works.">Yes: add a “Use agent” step to the rule.</button>
+            <button class="opt" type="button" data-right>No: agent steps aren't activated there.</button>
+            <button class="opt" type="button" data-hint="Scope isn't the blocker. The agent step needs AI activated by an org admin.">Yes, as long as the rule runs only in your seat.</button>
+          </div><div class="why">Agent steps in automation need AI activated by an org admin, which hasn't happened on the training site. Plain rules, like the DoR guard, work today.</div></div>
+        </div>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -292,18 +381,18 @@
           <div class="q"><p class="prompt">Your team wants each new Story's acceptance criteria checked: are they testable? Which tool fits?</p><div class="opts">
             <button class="opt" type="button" data-hint="“Testable” is a judgment about words. A rule needs a fixed condition.">An automation rule, so the result never varies.</button>
             <button class="opt" type="button" data-hint="JQL can find empty fields. It can't judge what the words mean.">A saved JQL filter, shared with the team.</button>
-            <button class="opt" type="button" data-right>An approved agent, with a person checking each result.</button>
+            <button class="opt" type="button" data-right>An agent, with a person checking each result.</button>
           </div><div class="why">Deciding whether criteria are testable is judgment over text: agent territory. Keep a person in the loop on every output.</div></div>
         </div>
       </article>
 
       <div class="callout demo" id="demo"><strong>Instructor demo · 10 min</strong>
         <ol>
-          <li>Open Rovo Chat and show where agents are listed. Open the organization-selected approved agent's profile and read its purpose, knowledge, actions and owner aloud. (If it isn't enabled for this cohort, use the replica profile on this page and say so.)</li>
-          <li>Give the same task to Chat and to the agent: “Prepare a handoff note for CRW-25.” Compare structure, sources and consistency.</li>
-          <li>Show the supplied agent output in the lab replica. Open <a data-jira="/browse/CRW-25">CRW-25 ↗</a> and <a data-jira="/browse/CRW-46">CRW-46 ↗</a> side by side and correct claim 3 (wrong blocker) and claim 4 (“resolved”) live.</li>
-          <li>If the agent proposes an edit, open the review step, read the change, and decline it.</li>
-          <li>Show where agent requests go in your organization and who the designated owner is.</li>
+          <li>Open the <a data-jira="/wiki/spaces/CWW/pages/458753">Approved Rovo agents ↗</a> page and the Crew Readiness Coach profile in M7.2. Read its purpose, knowledge, actions and owner aloud. Say plainly: it's an example, and agents aren't activated on the training site.</li>
+          <li>Do the Coach's kind of job with what's live: on <a data-jira="/browse/CRW-25">CRW-25 ↗</a>, run <b>Improve → Summarize work item</b>. Compare it with the forwarded agent response in the lab: structure, sources, and what each gets wrong. (If your organization has an approved agent in its own Jira, show the same comparison there.)</li>
+          <li>Open <a data-jira="/browse/CRW-25">CRW-25 ↗</a> and <a data-jira="/browse/CRW-46">CRW-46 ↗</a> side by side and correct claim 3 (wrong blocker) and claim 4 (“resolved”) live.</li>
+          <li>On a seat Story, run <b>Improve description</b>. Read the proposal field by field, then discard it: “a proposed edit is a proposal”.</li>
+          <li>Show where agent requests go (the Approved Rovo agents page and its request template) and who the designated owner is.</li>
         </ol>
       </div>
 
@@ -313,7 +402,7 @@
           <span class="turb" title="Difficulty"><i class="on"></i><i class="on"></i><i class="on"></i><i></i> Turbulence</span>
         </div>
         <div class="mission-body">
-          <div class="brief"><b>Brief</b> Your team lead forwarded an agent's handoff summary for <code>CRW-25</code> and wants to act on its recommendation today. First decide which tool fits three requests, then use the approved agent on your own Story, then check every claim in the forwarded summary against Jira. <b>Accept no proposed change in CRW. In your seat, accept only changes you have verified.</b></div>
+          <div class="brief"><b>Brief</b> Your team lead forwarded an agent's handoff summary for <code>CRW-25</code> and wants to act on its recommendation today. First decide which tool fits three requests, then do the Crew Readiness Coach's job on your own Story with the live Rovo tools, then check every claim in the forwarded summary against Jira. <b>Accept no proposed change in CRW. In your seat, accept only changes you have verified.</b></div>
           <ol class="steps">
             <li><b>Choose Chat or the approved agent for three requests.</b> Pick one, then read why. Note your reasoning in the learner output.
               <div class="sort-game" data-id="m7-choose" data-miles="100" id="choose3">
@@ -322,12 +411,20 @@
                 <div class="sort-card" data-answer="Neither: use Jira search"><p><b>Request C.</b> “Give me the exact list of items in sprint SWP-2026.q4.4 that have no Team.”</p><div class="choices"><button type="button">Rovo Chat</button><button type="button">Approved agent</button><button type="button">Neither: use Jira search</button></div><div class="why">An exact list is a JQL job: <code>project = CRW AND sprint in openSprints() AND Team is EMPTY</code> returns CRW-29. AI adds risk and nothing else here.</div></div>
                 <div class="game-score" aria-live="polite"></div>
               </div></li>
-            <li><b>Use the selected agent on a training Story.</b> Open your Module 3 Story in your seat (search <code>L{SEAT} · Crew member sees why</code>). Ask the approved agent to review it against the Definition of Ready and to draft a two-sentence handoff, citing the key. If it proposes edits, read each one; accept only what you have checked. No agent access? Use <b>Improve Story → Summarize work item</b> on your Story (live on the site), and watch the instructor's agent walkthrough.</li>
+            <li><b>Do the Coach's job on your own Story, with the live tools.</b> The Crew Readiness Coach isn't live on the training site, so you run its checklist yourself with the Rovo features that are:
+              <ol>
+                <li><b>Rovo Search:</b> search <code>L{SEAT} · Crew member sees why</code> and open your Module 3 Story. Keep the <a data-jira="/wiki/spaces/CWW/pages/360449">Definition of Ready ↗</a> page open beside it: it's the Coach's checklist.</li>
+                <li><b>Improve → Summarize work item:</b> read the summary. Does every line match what the Story really says?</li>
+                <li><b>Improve → Improve description:</b> read the proposal field by field. Accept it only if every line is true; otherwise discard it. Note what it couldn't fill in.</li>
+                <li><b>Ask AI</b> in Jira search: ask for “stories in the Crew Practice Lab with label lab-{SEAT} that have no story points”. Read the JQL it writes before you trust the list, and add the project clause if it's missing. Compare with the query below.</li>
+                <li>Against the Definition of Ready, list what your Story still lacks, and write a two-sentence handoff that cites its key.</li>
+              </ol>
+              <pre data-jql data-label="Compare with Ask AI: your seat's Stories with no estimate">project = CRP AND labels = lab-{SEAT} AND issuetype = Story AND "Story Points" is EMPTY</pre></li>
             <li><b>Check every claim in the forwarded summary, correct one, and draft an agent request.</b> Open <a data-jira="/browse/CRW-25">CRW-25 ↗</a> and <a data-jira="/browse/CRW-46">CRW-46 ↗</a>. Sort each claim. Then write a corrected version of one unsupported claim, with its source key, and use the request builder to describe a new agent use case.
               <div class="replica-frame">
-                <div class="replica-bar"><span>Agent response · forwarded by your team lead</span><span class="tag-rep">PRACTICE REPLICA</span></div>
+                <div class="replica-bar"><span>Agent response · forwarded by your team lead</span><span class="tag-rep">EXAMPLE · NOT LIVE</span></div>
                 <div class="replica-body agent-out">
-                  <p class="by">Written for this exercise · not live agent output</p>
+                  <p class="by">Written for this exercise · not live agent output (agents aren't activated on the training site)</p>
                   <p><b>Handoff summary: CRW-25</b></p>
                   <ol>
                     <li>CRW-25 “Submit a swap request from the trip board” is in Development in sprint SWP-2026.q4.4.</li>
@@ -380,9 +477,15 @@
 
           <pre data-jql data-label="Check your work: what really blocks CRW-25?">issue in linkedIssues(CRW-25, "is blocked by")</pre>
           <pre data-jql data-label="Check your work: what CRW-22 blocks">issue in linkedIssues(CRW-22, "blocks")</pre>
+          <p><b>Done looks like:</b> the three requests and six claims sorted; your Story checked with Summarize and Improve description, noting what you accepted or discarded; one corrected claim with its source key; and the request builder at 7 / 7, saved to your learner output.</p>
+
+          <details class="hint"><summary>Hint 1 · Where to look</summary><p>Open <code>CRW-25</code> first. Status, sprint, Team, parent, points and priority are in its details panel; blockers are under <b>Linked work items</b>. Each claim maps to one of those places.</p></details>
+          <details class="hint"><summary>Hint 2 · What to compare</summary><p>Claims 3 and 4 are both about the blocker. Read the link on <code>CRW-25</code>: which key, and which direction? Then open that key and read its status and flag. For claim 6, look for a finish date anywhere on <code>CRW-25</code>.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>Claims 1, 2 and 5 are supported. Claim 3 is contradicted: <code>CRW-25</code> is blocked by <code>CRW-46</code>, not <code>CRW-22</code>. Claim 4 is contradicted: <code>CRW-46</code> is still open, and 18 Nov was its escalation. Claim 6 is not in Jira. The recommendation falls with claims 3 and 4. The Debrief has a model correction and agent request.</p></details>
 
           <details class="reveal"><summary>Debrief: what a strong answer looks like</summary><div>
             <p><b>Tool choices:</b> A → approved agent (repeated, defined checklist, if its profile covers it). B → Rovo Chat (one-off exploration, scoped, with links). C → Jira search, not AI (exact list; returns <code>CRW-29</code>).</p>
+            <p><b>Your Story, checked:</b> Summarize should match the Story's own fields. Improve description tidies the wording but can't add facts you never gave it, so check every acceptance criterion it proposes before you accept. Against the Definition of Ready, the usual gap is the estimate: a Module 3 Story has none until the team sizes it, so it can't be Ready yet.</p>
             <p><b>Claims:</b> 1, 2 and 5 supported. 3 and 4 contradicted. 6 not in Jira.</p>
             <p><b>Corrected claim (example):</b> “CRW-25 is blocked by Impediment CRW-46 (rules vendor sandbox credentials not issued), which is still open: flagged, escalated to Vendor Management on 18 Nov, credentials needed by 25 Nov. Source: CRW-25 Linked work items; CRW-46.” The recommendation is rejected: the flag stays until CRW-46 is resolved.</p>
             <p><b>Agent request (example):</b> “Sprint handoff drafter. Every Friday, drafts the Swap Squad's sprint handoff from board 60: blocked items with blocker keys and current statuses, items in eQE Testing and PO Review, and anything in the sprint with no Team. Must not change any work item or guess dates. Reads the CRW space, boards 60 and 61. Read only. Output: a five-section note with a link for every key. Verification: the Scrum Master opens every blocked item and runs the blocked-items filter before sending.”</p>
@@ -392,10 +495,10 @@
             <h4>Learner output · Module 7</h4>
             <p class="hint">A checked response, a reasoned tool choice and an agent request describing the task, sources and expected outcome.</p>
             <label for="m7-choice">Tool choice for the three requests, with your reasons</label><textarea id="m7-choice" data-field="choice"></textarea>
-            <label for="m7-agent">What the agent (or Improve action) said about your Story, and what you accepted or declined</label><textarea id="m7-agent" data-field="agent"></textarea>
+            <label for="m7-agent">What Summarize and Improve description said about your Story, what you accepted or discarded, and your two-sentence handoff</label><textarea id="m7-agent" data-field="agent"></textarea>
             <label for="m7-claim">The unsupported claim, your correction, and the source key</label><textarea id="m7-claim" data-field="correction"></textarea>
             <label for="m7-req">Your agent request</label><textarea id="m7-req" data-field="request"></textarea>
-            <label for="m7-mode">How did you do this lab?</label><select id="m7-mode" data-field="mode" style="width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--ice-50)"><option value="">Choose…</option><option>Practiced with the approved agent</option><option>Practiced with Improve / Summarize actions (no agent access)</option><option>Observed in an instructor walkthrough (access gap)</option></select>
+            <label for="m7-mode">How did you do this lab?</label><select id="m7-mode" data-field="mode" style="width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--ice-50)"><option value="">Choose…</option><option>Practiced with Rovo Search, Ask AI and Improve (agents not live on the training site)</option><option>Observed in an instructor walkthrough (access gap)</option></select>
           </div>
         </div>
         <div class="mission-foot"><span class="miles-tag">+450 mi</span><button class="complete-btn" type="button">Mark lab complete</button></div>
@@ -409,19 +512,19 @@
       <section class="quiz" id="check" data-id="m7" data-pass="75" data-miles="200" style="padding:24px">
         <h2 style="margin-top:0">Checkpoint</h2>
         <div class="q"><p class="prompt">1. When is an approved agent a better choice than Rovo Chat?</p><div class="opts">
-          <button class="opt" type="button" data-right>For a repeated task its profile says it does, where consistency matters.</button>
+          <button class="opt" type="button" data-right>For a repeated task its profile covers.</button>
           <button class="opt" type="button">For any question at all, because agents are smarter than Chat.</button>
           <button class="opt" type="button">For one-off exploration across many records in several spaces.</button>
           <button class="opt" type="button">For exact lists and counts, such as items with no Team.</button></div>
           <div class="why">Agents are specialists with fixed instructions. Exploration suits Chat; exact lists suit JQL.</div></div>
         <div class="q"><p class="prompt">2. Before using an agent for the first time, what do you check in its profile?</p><div class="opts">
-          <button class="opt" type="button" data-right>Its purpose, knowledge sources, permitted actions and owner.</button>
+          <button class="opt" type="button" data-right>Its purpose, sources, permitted actions and owner.</button>
           <button class="opt" type="button">Its avatar, its name and how many people already use it.</button>
           <button class="opt" type="button">Only its name and the date it was last updated.</button>
           <button class="opt" type="button">Nothing: an approved agent is always right, so just use it.</button></div>
           <div class="why">Approved means reviewed and owned, not infallible. The profile tells you whether your task and data fit it, and who to tell when it's wrong.</div></div>
         <div class="q"><p class="prompt">3. An agent says “CRW-25 is blocked by CRW-22”. Jira shows it is blocked by CRW-46. What kind of error is this?</p><div class="opts">
-          <button class="opt" type="button" data-right>Incomplete context: a real link, pinned on the wrong item.</button>
+          <button class="opt" type="button" data-right>Incomplete context: a real link on the wrong item.</button>
           <button class="opt" type="button">A permissions error: you can't see the link the agent saw.</button>
           <button class="opt" type="button">No error: CRW-25 can be blocked by both items at once.</button>
           <button class="opt" type="button">A harmless typo in the key, which you can safely ignore.</button></div>
@@ -433,13 +536,21 @@
           <button class="opt" type="button">Accept only the changes to Bugs, since Bugs are usually small.</button></div>
           <div class="why">Estimates belong to the team. A proposed edit is a proposal; a person reviews it before it runs. In this course, decline every change to CRW.</div></div>
         <div class="q"><p class="prompt">5. You find a repeated task no approved agent covers. What's the right next step?</p><div class="opts">
-          <button class="opt" type="button" data-right>Send the designated owner a request describing the task.</button>
+          <button class="opt" type="button" data-right>Send the designated owner a request.</button>
           <button class="opt" type="button">Build the agent yourself, then tell the owner it exists.</button>
           <button class="opt" type="button">Use whichever approved agent seems closest to the task.</button>
           <button class="opt" type="button">Write an automation rule that calls an agent to do it.</button></div>
           <div class="why">Creator access is restricted. A clear request (task, sources, permitted actions, expected outcome) lets the owner decide, build and govern it.</div></div>
-        <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
+        <div class="q"><p class="prompt">6. Agents aren't activated on the training site. Which live feature can still propose a clearer description for your Story?</p><div class="opts">
+          <button class="opt" type="button" data-right>Improve description, on the work item.</button>
+          <button class="opt" type="button">The Crew Readiness Coach, from the agent list.</button>
+          <button class="opt" type="button">Ask AI, on the work item search page.</button>
+          <button class="opt" type="button">A “Use agent” step in an automation rule.</button></div>
+          <div class="why">Improve description is live and shows a proposal you accept or discard. Ask AI writes JQL; agents, including agent steps in automation, aren't activated here.</div></div>
+        <div class="quiz-score"><span class="msg"></span><span><b>0 / 6</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
+
+      <a class="next-up" href="m8.html"><small>Next up · Module 8</small><b>Complete the Jira and Rovo handoff</b><span>One fresh request and no recipe: create the work, find its blocker with Rovo, check it in Jira, and hand over something a colleague can act on.</span></a>
 
       <nav class="module-nav" aria-label="Module navigation">
         <a class="prev" href="m6.html"><small>Previous</small><b>M6 · Use Rovo Search and Chat</b></a>
@@ -451,9 +562,9 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=2"></script>
-<script src="assets/js/widgets.js?v=2"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/widgets.js?v=3"></script>
 <script>
 (function () {
   "use strict";

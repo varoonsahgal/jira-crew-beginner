@@ -7,7 +7,7 @@
 <meta name="description" content="Instructor kit for Getting to Know Jira and Rovo: environment map, seat table, demo checklists, rehearsal, room-watching JQL, permissions, reset between cohorts, access fallbacks and what's live versus replica.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .seat-table td, .seat-table th { white-space: nowrap; font-size: .88rem; }
@@ -42,7 +42,7 @@
         <li><a href="#env">Environment map</a></li>
         <li><a href="#seats">Seat table</a></li>
         <li><a href="#demos">Demo checklists</a></li>
-        <li><a href="#quickchecks">Quick checks</a></li>
+        <li><a href="#slides">Present the slides</a></li><li><a href="#quickchecks">Quick checks</a></li>
         <li><a href="#rehearsal">Rehearsal</a></li>
         <li><a href="#watch">Room-watching JQL</a></li>
         <li><a href="#perms">Permissions</a></li>
@@ -159,10 +159,24 @@
         </div>
       </article>
 
+      <article class="lesson" id="slides">
+        <h2>Present the slides</h2>
+        <p>The course deck is <a href="slides.html">slides.html</a>: one opening section, eight modules and a close. It runs in any browser, with no app or login.</p>
+        <ul>
+          <li><b>Move:</b> <kbd>→</kbd> or <kbd>Space</kbd> for the next step (steps appear one by one, then a poll's answer is revealed), <kbd>←</kbd> to go back. Clicking the right of a slide also advances.</li>
+          <li><kbd>G</kbd> shows every slide grouped by module, so you can jump anywhere. <kbd>N</kbd> opens speaker notes with the demo clicks, an elapsed-time counter and the next slide's title. <kbd>F</kbd> goes full screen.</li>
+          <li><b>Polls:</b> ask for a show of hands, then press <kbd>→</kbd> (or click an answer) to reveal it with the reason.</li>
+          <li><b>Handouts:</b> <kbd>P</kbd> prints one slide per page; choose <i>Save as PDF</i> to share a copy.</li>
+          <li><b>Jump to a module:</b> <a href="slides.html#m1">slides.html#m1</a> … <code>#m8</code>. Each module page links to its own section.</li>
+        </ul>
+        <p>After class, point learners to the <a href="cheatsheet.html">cheat sheet</a> and the <a href="study-guide.html">study guide</a> (practice exam, module review and flashcards).</p>
+      </article>
+
       <article class="lesson" id="quickchecks">
         <h2>Running the quick checks</h2>
-        <p>Every lesson ends with key takeaways and a short quick check (usually two questions). They take about two minutes and tell you, before the lab, whether the idea landed.</p>
+        <p>Each big idea is followed by a <b>picture to remember</b> and a 30-second <b>inline quick check</b> (one question). Every lesson then ends with key takeaways and a short quick check (usually two questions). Together they tell you, before the lab, whether the idea landed.</p>
         <ul>
+          <li><b>Use the inline checks as pulse checks.</b> When you reach one, read the question aloud and give the room 30 seconds before anyone clicks. If hands split, re-teach with the picture just above it.</li>
           <li><b>Pause after each lesson.</b> Give the room two minutes. Ask for a show of hands on any question that took more than one try, and re-teach that point using the lesson's screenshot or example.</li>
           <li><b>Wrong answers teach.</b> A wrong pick explains the misconception and lets the learner try again. Nothing is graded. Ask learners to read the hint before guessing again.</li>
           <li><b>Recap before the checkpoint.</b> Each module ends with a recap card per lesson. Give learners a minute with it, then run the checkpoint (pass mark 75%).</li>
@@ -272,8 +286,8 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
 <script>
 (function () {
   "use strict";

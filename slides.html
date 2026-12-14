@@ -1,0 +1,1705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Getting to Know Jira and Rovo · Crew Academy 101</title>
+<meta name="description" content="Instructor slide deck for Crew Academy 101. Use the arrow keys; press G for all slides, N for speaker notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck/deck.css?v=2">
+<link rel="icon" href="assets/img/favicon.svg">
+</head>
+<body>
+<main class="deck" data-brand="Crew Academy 101" data-home="index.html">
+
+  <!-- ===================================================== OPENING -->
+
+  <section class="slide cover" data-nofoot data-section="Welcome aboard">
+    <div class="cover-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0033a0"/><path fill="#ffb81c" d="M50 28.5 36 26 27 12h-4l4.5 14.5L17 25l-4-5h-3l2.5 9-2.5 9h3l4-5 10.5-1.5L23 46h4l9-14 14-2.5c2-.4 2-2.6 0-3z" transform="rotate(-8 32 32)"/></svg>CREW ACADEMY 101</div>
+    <div class="plane-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path fill="#ffb81c" d="M50 28.5 36 26 27 12h-4l4.5 14.5L17 25l-4-5h-3l2.5 9-2.5 9h3l4-5 10.5-1.5L23 46h4l9-14 14-2.5c2-.4 2-2.6 0-3z" transform="rotate(-18 32 32)"/></svg></div>
+    <h1>Getting to Know <span>Jira and Rovo</span></h1>
+    <p class="lede">Turn an unclear request into Jira work a colleague can act on.</p>
+    <div class="tags"><span>8 modules</span><span>6 hours</span><span>2 sessions · 09:00–12:30</span><span>Hands-on in your own lab seat</span></div>
+    <div class="runway" aria-hidden="true"></div>
+    <aside class="notes"><p>Welcome. Introduce yourself, the two 3½-hour sessions and their breaks. Ask the room: who opened Jira this week, and who has tried Rovo? Keep this to two minutes. Press G at any time to jump to a module, N for these notes.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Session 1 · 09:00–12:30</p>
+    <h2>Session 1: find, create and follow the work</h2>
+    <div class="body top">
+      <ol class="agenda">
+        <li><time>09:00</time><b>M1 · Navigate Jira <small>Find the missing Story</small></b><span>35 min</span></li>
+        <li><time>09:35</time><b>M2 · Work types and ownership <small>Choose the record</small></b><span>40 min</span></li>
+        <li class="brk"><time>10:15</time><b>Break</b><span>15 min</span></li>
+        <li><time>10:30</time><b>M3 · Create and update work <small>Repair a vague request</small></b><span>55 min</span></li>
+        <li class="brk"><time>11:25</time><b>Break</b><span>15 min</span></li>
+        <li><time>11:40</time><b>M4 · Follow the team boards <small>Decide what is Ready</small></b><span>50 min</span></li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Times assume a 09:00 start; shift them for the cohort's time zones. Session 1 ends at 12:30. Every module has a demo on the reference space and a lab in the learner's own seat. The same modules also run as one eight-hour day, with lunch at 12:30 and Session 2 from 13:30.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Session 2 · 09:00–12:30</p>
+    <h2>Session 2: find evidence, check Rovo, hand over</h2>
+    <div class="body top">
+      <ol class="agenda">
+        <li><time>09:00</time><b>M5 · Find work and read progress <small>Why the board hides it</small></b><span>40 min</span></li>
+        <li><time>09:40</time><b>M6 · Rovo Search and Chat <small>Check a blocker summary</small></b><span>40 min</span></li>
+        <li class="brk"><time>10:20</time><b>Break</b><span>15 min</span></li>
+        <li><time>10:35</time><b>M7 · Approved Rovo agents <small>Challenge a claim</small></b><span>55 min</span></li>
+        <li class="brk"><time>11:30</time><b>Break</b><span>15 min</span></li>
+        <li><time>11:45</time><b>M8 · The handoff capstone <small>Hand over the work</small></b><span>45 min</span></li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Session 2 is about evidence: Jira's own search and reports first, then Rovo, then a capstone that uses everything. 190 of the 360 minutes are hands-on. End of course is 12:30.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">By 12:30 on day two</p>
+    <h2>Five things you'll do on your own</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Find any work item, its parent and its blocker.</li>
+        <li>Create a Story or Bug others can act on.</li>
+        <li>Move work by exit criteria; flag blockers.</li>
+        <li>Answer team questions with filters and reports.</li>
+        <li>Check Rovo's answers in Jira before handing over.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>These are the six course objectives, condensed. The last one combines choosing Search, Chat or an approved agent with a verified handoff. Ask: which of these feels hardest today? Come back to the answers in the closing.</p></aside>
+  </section>
+
+  <section class="slide amber" data-title="The scenario: a swap that went missing">
+    <p class="kicker">The scenario</p>
+    <div class="body">
+      <div class="quote" data-initials="CS" style="--c:#0f766e"><span class="who"><b>Crew scheduler</b>ORD crew base · 22 Nov · 08:10</span>"A crew member at ORD can't complete a shift swap. Two more crew reported the same thing this week."</div>
+      <p class="lede">Two squads share one Jira space. Today you follow this request through it.</p>
+    </div>
+    <aside class="notes"><p>The course follows a fictional Crew Scheduling department. The Swap Squad (SWP) builds shift-swap self-service; the Alerts Squad (ALR) builds the notifications. A shift swap is two crew members trading trips; a scheduler approves and fixes crew schedules. Ask: what would a developer need to know before they could fix this?</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Four real records</p>
+    <h2>One request, four records, one tangled morning</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>KAN-4</b><p>The scheduler's problem, logged by the service desk.</p></div>
+        <div class="card" style="--c:var(--alert)"><b>CRW-29</b><p>Handed to delivery. In the sprint, on nobody's board.</p></div>
+        <div class="card" style="--c:var(--beacon)"><b>CRW-25</b><p>The Story everyone asks about. Blocked by CRW-46.</p></div>
+        <div class="card" style="--c:var(--go)"><b>Your seat</b><p>“swap thing broken again??” Nobody can act on it yet.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Every key exists on the training site and learners open each one. KAN-4 lives in My IT Team, the service space; CRW-29 and CRW-25 are in the reference space CRW. The vague Task sits in each learner's own seat (seat 01: CRP-21). Don't explain why CRW-29 is invisible yet; Module 5 does.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Your training aircraft</p>
+    <h2>CRW is read-only. Your seat is yours.</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>CRW</b><p>Reference. Look, search, ask Rovo. Never change.</p></div>
+        <div class="card" style="--c:var(--go)"><b>CRP seat</b><p>Your board, epic and 16 items. Change only yours.</p></div>
+        <div class="card" style="--c:var(--sky-300)"><b>KAN</b><p>Service desk. Read KAN-4 only.</p></div>
+      </div>
+      <div class="why warn"><b>The one rule</b><p>Seat rules are a convention, not a permission: never edit another seat.</p></div>
+    </div>
+    <aside class="notes"><p>Twenty people share one reference space, so CRW is browse-only: never create, edit, move, flag, link or comment there. Seat discipline works by prefix and label, not permissions: every learner can technically edit any CRP item, so say it plainly now. Hand out seat numbers (lab-01 to lab-20); learners pick their seat in the site's top bar.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Your lab seat</p>
+    <h2>Everything you create starts with LNN ·</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/projects/CRP/boards/65/backlog</span></div>
+          <div class="img"><img src="assets/img/crp-lab-backlog.jpg" alt="Lab 01 - Practice Board backlog in the Crew Practice Lab, listing items such as L01 · swap thing broken again?? and L01 · Swap button does nothing, each tagged with the L01 · Shift Swap Practice epic"><b class="pin" style="left:9%;top:14%">1</b><b class="pin" style="left:15%;top:34%">2</b><b class="pin" style="left:20%;top:45%">3</b><b class="pin" style="left:69%;top:45%">4</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>Lab NN board</b>: id 64 + your seat</li>
+          <li>Your open items, in priority order</li>
+          <li>The vague request you repair in M3</li>
+          <li>Your seat epic: LNN · Shift Swap Practice</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Seat 01 is shown: board 65, epic CRP-1, the Task CRP-21 and the Bug CRP-22. Every seat item carries the label lab-NN and the summary prefix LNN ·, and the board's filter is project = CRP AND labels = lab-NN. One seat item doesn't show on the board at all; don't spoil it, Module 5 finds it.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Same rhythm, eight times</p>
+    <h2>Learn, check, practice, prove</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Learn</b>Short lessons on real records</li>
+        <li class="frag"><b>Quick check</b>30-second questions; wrong answers explain why</li>
+        <li class="frag"><b>Demo</b>The instructor, on the reference space</li>
+        <li class="frag"><b>Lab</b>Hands-on in your seat; save a learner output</li>
+        <li class="frag hl"><b>Checkpoint</b>Recap, then five questions; pass at 75%</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Each lesson ends with key takeaways and quick checks; nothing is graded, so encourage guessing and reading the hint. Every lab ends with a learner-output card that collects on My completion record. Miles are for fun; the completion record is what counts.</p></aside>
+  </section>
+
+  <!-- ===================================================== M1 -->
+
+  <section class="slide divider" id="m1" data-section="M1 · Navigate Jira">
+    <div class="num" aria-hidden="true">M1</div>
+    <p class="kicker">Module 1 of 8 · Session 1</p>
+    <h2>Navigate Jira</h2>
+    <p class="lede">Find the Story everyone is asking about, follow it to its parent and its blocker, and say who acts next.</p>
+    <div class="chips"><span>35 min</span><span>15 min practice</span><span class="gold">Lab: Find the missing Story</span></div>
+    <div class="remember"><small>Remember one thing</small>When work seems to be missing, open it by its key: a board only shows what its filter selects.</div>
+    <aside class="notes"><p>35 minutes: about 10 teaching, 10 demo, 15 lab. Nothing is created in this module, so nobody can break anything. Goal: by 09:35 everyone can find CRW-25 from a vague note and name who acts next.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Four building blocks</p>
+    <h2>Four words explain every Jira screen</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>Space</b><p>CRW. Holds the work. Older screens say project.</p></div>
+        <div class="card" style="--c:var(--beacon)"><b>Board</b><p>60. Cards in columns, chosen by a filter.</p></div>
+        <div class="card" style="--c:var(--go)"><b>Backlog</b><p>Board 60's planning view: future sprints, unplanned work.</p></div>
+        <div class="card" style="--c:var(--violet)"><b>Work item</b><p>CRW-25. One piece of work. Its key never changes.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>On the site: sidebar → Spaces → Crew Scheduling (Training). Point at /c/ in the board address: company-managed, so administrators configure work types, fields and workflow; CRW and CRP both are. A team-managed space (no /c/) is configured by its own team. Ask: what's the difference between a space and a board?</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">The idea to keep</p>
+    <h2>A board is a window onto the space</h2>
+    <div class="body">
+      <p class="lede">Each board shows only what its filter selects. One work item can appear on two boards, or on none.</p>
+      <div class="why"><b>Why it matters</b><p>CRW-29 sits in the Swap Squad's active sprint, yet no team board shows it. Module 5 explains why.</p></div>
+    </div>
+    <aside class="notes"><p>A filter is a saved search that picks which items to show. CRW has five boards: 60 and 61 for the Swap Squad, 62 and 63 for the Alerts Squad, and 64 Crew Portfolio for Initiatives and Epics. Ask: CRW-25 isn't on board 64. Is something wrong? (No: board 64 only selects Initiatives and Epics.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Scrum board, two views</p>
+    <h2>Board shows the sprint; Backlog shows what's next</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/projects/CRW/boards/60/backlog</span></div>
+          <div class="img"><img src="assets/img/crw-backlog.jpg" alt="Backlog view of SWP - Sprint Execution: active sprint SWP-2026.q4.4 with five work items, CRW-22 and CRW-25 to CRW-28, totals 5, 13 and 0, and the next sprint SWP-2026.q4.5 below"><b class="pin" style="left:20%;top:19%">1</b><b class="pin" style="left:11%;top:34%">2</b><b class="pin" style="left:82%;top:34%">3</b><b class="pin" style="left:11%;top:80%">4</b></div>
+        </figure>
+        <ol class="points">
+          <li>The <b>Backlog</b> view of board 60</li>
+          <li>Active sprint <b>SWP-2026.q4.4</b>: 5 items</li>
+          <li><b>5 / 13 / 0</b>: 18 points not started, in progress, done</li>
+          <li>Next sprint <b>SWP-2026.q4.5</b> below</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Switch between Board and Backlog live on board 60. The numbers split the sprint's 18 story points: 5 not started, 13 in progress, 0 done. Sprint names read team, year, quarter, sprint: SWP-2026.q4.4 is the Swap Squad's fourth sprint of Q4 2026, active 22 Nov – 4 Dec.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Reading a work item</p>
+    <h2>What on the left; who and when on the right</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/browse/CRW-25</span></div>
+          <div class="img"><img src="assets/img/crw-25-story.jpg" alt="Work item CRW-25 Submit a swap request from the trip board: breadcrumb CRW-3, status Development, a red flag, acceptance criteria in the description, and a details panel with Story Points 5, Sprint SWP-2026.q4.4, Team Swap Squad and Fix versions Crew App 4.2"><b class="pin" style="left:22%;top:11%">1</b><b class="pin" style="left:69%;top:18%">2</b><b class="pin" style="left:78%;top:18%">3</b><b class="pin" style="left:15%;top:39%">4</b><b class="pin" style="left:83%;top:80%">5</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>Breadcrumb</b>: the parent, Epic CRW-3</li>
+          <li><b>Status</b>: Development; the button offers moves</li>
+          <li><b>Flag</b>: “this is stuck”</li>
+          <li><b>Acceptance criteria</b>: how we'll know it's done</li>
+          <li><b>Team</b>: Swap Squad owns it</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Open CRW-25 live. Read the breadcrumb, click up to CRW-3 Shift Swap Self-Service and again to Initiative CRW-1 Crew Self-Service 2027. Point at Sprint SWP-2026.q4.4, Fix versions Crew App 4.2, Priority High and Story Points 5. Ask: is it stuck, and how do you know?</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Linked work items</p>
+    <h2>The flag says stuck. The link says why.</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/browse/CRW-25 · Linked work items</span></div>
+          <div class="img"><img src="assets/img/crw-25-linked.jpg" alt="CRW-25 scrolled to Linked work items: is blocked by CRW-46 Rules vendor sandbox credentials not issued, with the red flag beside the Development status and the Activity tabs All, Comments, History, Work log below"><b class="pin" style="left:20%;top:60%">1</b><b class="pin" style="left:78%;top:18%">2</b><b class="pin" style="left:15%;top:73%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>is blocked by CRW-46</b>: vendor credentials not issued</li>
+          <li>The flag puts CRW-25 in the <b>Blocked</b> lane</li>
+          <li><b>Activity → History</b>: every change, who and when</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>A link is one relationship seen from both ends: CRW-46 blocks CRW-25, so CRW-25 shows is blocked by CRW-46. Open CRW-46: an Impediment, flagged, label escalated. Then Activity → History on CRW-25 to show that Jira records every change.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Three ways to find it</p>
+    <h2>Find by key, by words, or with JQL</h2>
+    <div class="body">
+      <p class="lede">Know the key? Type CRW-25. Know some words? Type trip board.</p>
+      <pre class="code"><span class="cap">JQL · a precise, reusable list</span><span class="kw">project</span> = CRW <span class="kw">AND</span> summary ~ <span class="str">"trip board"</span></pre>
+      <div class="why"><b>Share the link, not a screenshot</b><p>A link opens today's state. A screenshot is stale once the status moves.</p></div>
+    </div>
+    <aside class="notes"><p>Demonstrate all three in the top search bar. JQL (Jira Query Language) gets proper time in Module 5; this is a taste. Example: a screenshot might show CRW-27 in Development, but Jira shows PO Review today.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Service-request handoff</p>
+    <h2>A handoff is two records, two owners, one link</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/browse/KAN-4</span></div>
+          <div class="img"><img src="assets/img/kan-4-service-request.jpg" alt="Service request KAN-4 Scheduler cannot complete a shift swap for crew based at ORD, in the My IT Team space, status To Do, with a description ending Handoff: sent to the Crew Scheduling delivery team, tracked in CRW-29"><b class="pin" style="left:11%;top:11%">1</b><b class="pin" style="left:67%;top:18%">2</b><b class="pin" style="left:35%;top:52%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>KAN-4</b> lives in the service space, My IT Team</li>
+          <li>The service desk keeps it open for the scheduler</li>
+          <li>The delivery work is <b>CRW-29</b>, in the team's space</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>A service request is raised by a requester and handled by service agents in Jira Service Management. When the fix needs a delivery team, the agent creates or links a work item there and keeps the request open so the requester stays informed. Ask: which team owns CRW-29? Leave it open for Module 5.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Quick check: one item on two boards">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">You see the same work item on two different boards. What does that mean?</p>
+        <ol>
+          <li>Someone copied it; delete the duplicate so the boards agree.</li>
+          <li data-right>One record, one space: both boards' filters select it.</li>
+          <li>It belongs to two spaces, one for each board.</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> Boards don't hold work; their filters pick it. The record lives once, in its space.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Give 20 seconds, take a show of hands for A, B and C, then reveal. If many chose A, go back to the window slide. Bridge: now watch the whole path in the demo.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Instructor demo · 10 min</p>
+    <h2>Follow CRW-25 from board to blocker</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Space</b>CRW, company-managed (/c/)</li>
+        <li class="frag"><b>Board 60</b>The Blocked lane holds CRW-25</li>
+        <li class="frag"><b>Backlog</b>q4.4: 5 items, 18 points</li>
+        <li class="frag hl"><b>Up the tree</b>CRW-25 → CRW-3 → CRW-1</li>
+        <li class="frag"><b>Handoff</b>KAN-4 → CRW-29: who owns it?</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>1) Sidebar → Spaces → Crew Scheduling (Training); point out the key CRW and /c/ in the address. 2) Open board 60, walk the columns left to right, point to the red Blocked lane holding CRW-25. 3) Switch to Backlog: SWP-2026.q4.4 (5 items, 18 points), future sprints below. 4) Open CRW-25, click the breadcrumb up to CRW-3 and CRW-1; back on CRW-25 show the flag, Team Swap Squad, Linked work items → CRW-46 (Impediment, escalated), then Activity → History. 5) Open KAN-4 in My IT Team, follow its link to CRW-29 and ask “Which team owns CRW-29?”</p></aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Lab · 15 min · read-only in CRW</p>
+    <h2>Find the missing Story</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue"><li>Find the “trip board” Story from the note</li><li>Read parent, Team, status, flag, blocker</li><li>Copy the link; write one sentence</li><li>Open your own seat backlog</li></ol>
+        <div class="why go"><b>Done looks like</b><p>Story and parent links, and a sentence: what, where, waiting for, who acts.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>The note has no key, no link and no names, on purpose. Expected answer: CRW-25, parent CRW-3, Swap Squad, Development, flagged, blocked by CRW-46. Watch for “chase the assignee”: the team can't test without the vendor sandbox. Nobody changes anything in Jira in this lab.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Debrief: who acts next on CRW-25?">
+    <p class="kicker">Lab debrief</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">The trip-board Story is “stuck”. Who has to act next to unblock it?</p>
+        <ol>
+          <li>The assignee, by finishing the code faster.</li>
+          <li>The service desk, by closing KAN-4.</li>
+          <li data-right>Vendor Management, who hold the CRW-46 escalation.</li>
+        </ol>
+        <p class="poll-why"><b>C.</b> CRW-25 waits for the rules vendor's sandbox credentials. CRW-46 went to Vendor Management on 18 Nov; it's needed by 25 Nov.</p>
+      </div>
+      <p class="poll-hint">Vote, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Run this as the lab debrief. Ask one learner to read their one-sentence handoff aloud and compare it with the debrief on the M1 page. Point out the need-by date in CRW-46's description.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Module 1 · Key takeaways</p>
+    <h2>Five things to keep from Module 1</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>The space holds the work; a board is a window.</li>
+        <li>A key like CRW-25 never changes.</li>
+        <li>Breadcrumb = parent. Flag = stuck.</li>
+        <li>Links say why, and read both ways.</li>
+        <li>Share the link, not a screenshot.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Bridge to Module 2: you can find work; next you decide what kind of record new work should be. CRW-29's missing Team comes back in Module 5. M2 starts at 09:35.</p></aside>
+  </section>
+
+  <!-- ===================================================== M2 -->
+
+  <section class="slide divider" id="m2" data-section="M2 · Work types and ownership">
+    <div class="num" aria-hidden="true">M2</div>
+    <p class="kicker">Module 2 of 8 · Session 1</p>
+    <h2>Choose work types and understand ownership</h2>
+    <p class="lede">Pick the right kind of record before you create it, and know which parent and team it belongs to.</p>
+    <div class="chips"><span>40 min</span><span>20 min practice</span><span class="gold">Lab: Choose the record before creating it</span></div>
+    <div class="remember"><small>Remember one thing</small>Choose the work type, the parent and the Team before you press Create.</div>
+    <aside class="notes"><p>40 minutes: 10 teaching, 10 demo, 20 lab. Learners still change nothing: this module is reading and sorting. The Golden Template's standard fields start here.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">The hierarchy</p>
+    <h2>Every item points one level up</h2>
+    <div class="body">
+      <div class="flowline"><span class="done">Initiative · CRW-1</span><span class="done">Epic · CRW-3</span><span class="hl">Story · CRW-25</span><span>Sub-task</span></div>
+      <pre class="code"><span class="cap">Direct children, then the whole tree</span><span class="kw">parent</span> = CRW-3 <span class="kw">ORDER BY</span> status ASC
+<span class="kw">issue in</span> <span class="fn">portfolioChildIssuesOf</span>(<span class="str">"CRW-1"</span>) <span class="kw">AND</span> issuetype = Epic</pre>
+      <p class="small">The second query returns 6 Epics: CRW-3, 4, 5, 6, 9 and 11.</p>
+    </div>
+    <aside class="notes"><p>Initiative is level 2, Epic level 1, Story, Task, Bug, Spike, Risk, Impediment and Improvement level 0, Sub-task level −1. Administrators set the levels once for the whole site. portfolioChildIssuesOf is a Premium function that walks the whole tree; parent = stops at direct children. Initiatives are created by designated portfolio roles: raise ideas with your Product Owner.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Level 0, everyday types</p>
+    <h2>Story, Task or Bug: who notices it?</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>Story</b><p>A user notices and values it. CRW-25.</p></div>
+        <div class="card" style="--c:var(--beacon)"><b>Task</b><p>Needed work no user sees. Rotate a test certificate.</p></div>
+        <div class="card" style="--c:var(--alert)"><b>Bug</b><p>Behaves differently from what was expected. CRW-21.</p></div>
+      </div>
+      <p class="small">Logged as a Task, a crash disappears from every Bug count.</p>
+    </div>
+    <aside class="notes"><p>Choosing the work type chooses which reports, boards and filters count the item. A Story reads “As a…, I can…, so that…”. The example Bug is CRW-21 “Swap list shows cancelled swaps”. Ask: a server operating-system upgrade before support ends: Story or Task?</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">The three people mix up</p>
+    <h2>Spike, Risk, Impediment: who can remove it?</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card" style="--c:var(--violet)"><b>Spike</b><p>We don't know. The team finds out, time-boxed. CRW-44, 2 days.</p></div>
+        <div class="card" style="--c:var(--beacon)"><b>Risk</b><p>It might happen. Someone owns watching it. CRW-69, Owned.</p></div>
+        <div class="card" style="--c:var(--alert)"><b>Impediment</b><p>It's happening and we're stuck. Escalate it. CRW-46.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>The one-question test: who can remove this? The team, by learning: Spike. Nobody needs to act yet: Risk, with an owner and a ROAM treatment (Resolved, Owned, Accepted, Mitigated). Someone outside the team, now: Impediment. An Improvement (CRW-45) is different again: a change to how the team works, agreed in a retro.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Ownership</p>
+    <h2>Three fields answer “whose is this?”</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Field</th><th>Answers</th><th>On CRW-25</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><b>Team</b></td><td>Which team owns it? Boards select by it.</td><td>Swap Squad</td></tr>
+          <tr><td><b>Assignee</b></td><td>Who's doing it right now?</td><td>The instructor's account</td></tr>
+          <tr><td><b>Reporter</b></td><td>Who raised it? Ask them what they meant.</td><td>Set automatically</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>A new Story usually takes the team of its Epic: CRW-3 belongs to the Swap Squad, CRW-4 Swap Notifications to the Alerts Squad. No Team, no board: that's CRW-29's problem. Links point sideways: blocks / is blocked by (waiting), relates to (context, no waiting), duplicates (keep one, link and close the other).</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Escalation path</p>
+    <h2>One record carries the whole escalation</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/browse/CRW-46</span></div>
+          <div class="img"><img src="assets/img/crw-46-impediment.jpg" alt="Impediment CRW-46 Rules vendor sandbox credentials not issued: description says escalated to Vendor Management on 18 Nov and needed by 25 Nov, a blocks link to CRW-25, label escalated, priority Highest, Team Swap Squad and a red flag"><b class="pin" style="left:27%;top:31%">1</b><b class="pin" style="left:38%;top:36%">2</b><b class="pin" style="left:17%;top:64%">3</b><b class="pin" style="left:69%;top:53%">4</b><b class="pin" style="left:89%;top:14%">5</b></div>
+        </figure>
+        <ol class="points">
+          <li>Escalated to <b>Vendor Management</b>, 18 Nov</li>
+          <li><b>Needed by</b> 25 Nov</li>
+          <li><b>blocks CRW-25</b></li>
+          <li>Label <b>escalated</b>; priority Highest</li>
+          <li><b>Flagged</b>, so it's in the Blocked lane</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>The path: the team hits something it can't remove; someone records an Impediment, sets priority and links it as blocking; both items are flagged; the Scrum Master escalates to people who can act and records who and by when; stand-up checks the Blocked lane daily until the flags come off.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">A standard work item</p>
+    <h2>Set the Team at create; points come later</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Field</th><th>When</th><th>Who</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>Work type, summary, parent, Team</td><td>At create</td><td>Creator</td></tr>
+          <tr><td>Acceptance criteria</td><td>Before Team Refinement ends</td><td>PO and team</td></tr>
+          <tr><td>Story Points</td><td>Before Ready</td><td>The team</td></tr>
+          <tr><td>Sprint</td><td>At sprint planning</td><td>The team</td></tr>
+          <tr><td>Assignee</td><td>When work starts</td><td>Whoever starts it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>This is Golden Template orientation: the standard team setup your organization starts from. The training site uses the Crew example template; your organization confirms whether it matches. The printable required-field checklist is in the reference sheets. Ask: a colleague says “put 5 points on it so it looks ready”. What do you say?</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Quick check: which one is an Impediment?">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">Which situation should be recorded as an Impediment?</p>
+        <ol>
+          <li>Nobody knows if the vendor API stays fast at peak load.</li>
+          <li>The vendor might rate-limit swap calls in the holidays.</li>
+          <li data-right>The vendor hasn't issued credentials, and testing has stopped.</li>
+        </ol>
+        <p class="poll-why"><b>C.</b> It's happening now and only someone outside the team can fix it. A is a Spike (CRW-44); B is a Risk (CRW-69).</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Ask two learners to justify their pick with the one-question test: who can remove it? Bridge to the demo: you'll see all three records side by side.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Instructor demo · 10 min</p>
+    <h2>Trace CRW-1 to CRW-25, then meet the blockers</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>CRW-1</b>Child Epics and portfolio fields</li>
+        <li class="frag"><b>CRW-3 → CRW-25</b>Team Swap Squad, flagged</li>
+        <li class="frag hl"><b>CRW-46</b>Impediment, Highest, escalated</li>
+        <li class="frag"><b>CRW-69, CRW-44</b>Risk Owned; Spike, 2 days</li>
+        <li class="frag"><b>CRW-45</b>A retro Improvement with an owner</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Open CRW-1: child Epics, their stages and the portfolio fields; say who creates Initiatives. Click into CRW-3 (Swap Squad) and CRW-25: the flag, then Linked work items → CRW-46: Impediment, Highest, label escalated, Vendor Management on 18 Nov, need-by 25 Nov. Contrast Risk CRW-69 (Owned) and Spike CRW-44 (2-day time box) and ask “Who can remove each one?”; then Improvement CRW-45 (label retro-swp-q4.3, owner the Scrum Master, reviewed at the q4.5 retro). Finish in a CRP seat: + Create, show the work-type list, cancel.</p></aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Lab · 20 min · read-only</p>
+    <h2>Choose the record before creating it</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue"><li>Sort eight requests by work type</li><li>Pick parent and Team for two Stories</li><li>Explain Spike CRW-44 vs Impediment CRW-46</li><li>Check your seat's two scheduler items</li></ol>
+        <div class="why go"><b>Done looks like</b><p>A completed sort, each Story's parent and team, the escalation path.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Six or more right in the sort earns bonus miles; the score saves to the learner output. In the seat, “Swap button does nothing” is rightly a Bug; “swap thing broken again??” can't be typed yet because nobody knows what happened. That sets up Module 3.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Debrief: parent and team for a swap email Story">
+    <p class="kicker">Lab debrief</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">A new Story: crew get an email when a swap is approved. Which parent and Team?</p>
+        <ol>
+          <li>CRW-3 Shift Swap Self-Service, Swap Squad</li>
+          <li data-right>CRW-4 Swap Notifications, Alerts Squad</li>
+          <li>CRW-5 Swap Request Status Tracking, Swap Squad</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> Messages to crew are the notifications capability. CRW-5 is Monitored: delivered in Crew App 4.1, so new work doesn't go there.</p>
+      </div>
+      <p class="poll-hint">Vote, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Debrief poll. Ask why the Team matters at create (boards select by it), then open CRW-4 to show its Team field: Alerts Squad.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Module 2 · Key takeaways</p>
+    <h2>Four things to keep from Module 2</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>The work type decides which reports count the item.</li>
+        <li>Who can remove it? Spike, Risk or Impediment.</li>
+        <li>Team owns, Assignee does, Reporter raised.</li>
+        <li>Set the Team at create; the team sets points.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Bridge: you can choose the record; next you write one a colleague can act on. Break at 10:15 for 15 minutes; M3 starts at 10:30.</p></aside>
+  </section>
+
+  <!-- ===================================================== M3 -->
+
+  <section class="slide divider" id="m3" data-section="M3 · Create and update work">
+    <div class="num" aria-hidden="true">M3</div>
+    <p class="kicker">Module 3 of 8 · Session 1</p>
+    <h2>Create and update everyday work</h2>
+    <p class="lede">Turn “swap thing broken again??” into a Story a colleague can pick up without asking you a single question.</p>
+    <div class="chips"><span>55 min</span><span>30 min practice</span><span class="gold">Lab: Repair an unusable request</span></div>
+    <div class="remember"><small>Remember one thing</small>If a tester can't answer yes or no, it isn't an acceptance criterion.</div>
+    <aside class="notes"><p>55 minutes, the longest module of Session 1: 15 teaching, 10 demo, 30 lab. First module where learners change Jira, in their own seat only. Remind them: prefix LNN · and label lab-NN on everything.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">The test of a usable item</p>
+    <h2>Could a colleague act without messaging you?</h2>
+    <div class="body">
+      <div class="vs">
+        <div class="bad"><b>What arrived</b><p>“swap thing broken again??”</p><p>“…swap didnt work for one of the FAs. pls fix asap thx”</p></div>
+        <div class="good"><b>What the team can act on</b><p>“Crew member sees why a swap request was not accepted”, with two testable criteria.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>FA means flight attendant. Ask: which swap? Didn't work how? What should happen instead? “asap” isn't a date. The repaired version comes from the lab's call notes: the same-fleet rule refused the swap correctly, but no reason was shown. Search before you create: CRW-26 “Show why a swap is not eligible” already covers most of it, so on a real team you would add to it or link it.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Anatomy of a usable Story</p>
+    <h2>A usable Story answers three questions</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>User need</b><p>Who wants what, and why? As a…, I can…, so that…</p></div>
+        <div class="card" style="--c:var(--go)"><b>Business outcome</b><p>What changes for the organization? The PO prioritises on it.</p></div>
+        <div class="card" style="--c:var(--beacon)"><b>Acceptance criteria</b><p>How will we know it's done? Two or more, testable.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Read the repaired need aloud: “As a crew member, I can see why my swap request was not accepted, so that I can fix it without calling scheduling.” Outcome: fewer “why was my swap refused?” calls, so schedulers spend that time on approvals. Ask the room to suggest one acceptance criterion before the next slide.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Acceptance criteria</p>
+    <h2>Testable beats friendly</h2>
+    <div class="body">
+      <div class="vs">
+        <div class="bad"><b>Can't test</b><p>“The swap screen is user-friendly and works properly.”</p></div>
+        <div class="good"><b>Can test</b><p>“Given two trips on different fleets, when crew submit the swap, then the screen shows ‘Not accepted: both trips must be on the same fleet’.”</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>A criterion is testable when a tester can answer yes or no. Name something observable: shown, sent, saved or blocked. Use numbers and names instead of adjectives: “within 2 seconds”, not “fast”. Words a tester can't check: asap, fast, easy, simple, user-friendly, intuitive, better, properly, works.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Fields that travel with the work</p>
+    <h2>Jira needs three fields; your team needs more</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Field</th><th>What to put in it</th></tr></thead>
+        <tbody>
+          <tr><td><b>Summary</b></td><td>The outcome, not the complaint</td></tr>
+          <tr><td><b>Priority</b></td><td>Urgency; facts go in the description</td></tr>
+          <tr class="hl"><td><b>Team</b></td><td>The owning team, or team boards miss it</td></tr>
+          <tr class="hl"><td><b>Labels</b></td><td>Spelled exactly: lab-NN</td></tr>
+          <tr><td><b>Story Points</b></td><td>Empty: the team estimates later</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>Jira's red asterisks ask only for space, work type and summary. Less common fields hide under More fields: Story Points, Components, Due date. Due date is only for a real external deadline. Labels are free text: lab-NN-swaps or labNN is a different label and the item vanishes from the seat board.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">A Bug someone can reproduce</p>
+    <h2>A Bug report is a recipe to make it happen</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>Steps</b><p>Numbered, from sign-in to the failure.</p></div>
+        <div class="card" style="--c:var(--alert)"><b>Expected vs actual</b><p>What should happen; what did.</p></div>
+        <div class="card" style="--c:var(--beacon)"><b>Environment</b><p>App, build, device, OS, account. How often.</p></div>
+        <div class="card" style="--c:var(--go)"><b>Evidence</b><p>Recording, screenshot or log attached.</p></div>
+      </div>
+      <p class="small">Guesses go under Open questions, marked unconfirmed.</p>
+    </div>
+    <aside class="notes"><p>Seven parts in all: specific summary, numbered steps, expected result, actual result, environment, frequency and evidence. Your seat's Bug says only “Doesn't work.”: which app, which device, every time? If it happens on your device and not the developer's, the difference is usually the environment. Report facts, not theories: a confident wrong guess costs a developer hours.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Comments, activity, transitions</p>
+    <h2>A transition is allowed when exit criteria are met</h2>
+    <div class="body">
+      <div class="flowline"><span class="done">New Idea</span><span class="hl">Product Refinement</span><span>Team Refinement</span><span class="gate">Ready</span></div>
+      <p class="lede">Leaving New Idea: need stated, requester known, parent and Team set.</p>
+      <div class="why warn"><b>Watch out</b><p>Every status is clickable on this training site. Allowed means the exit criteria are met.</p></div>
+    </div>
+    <aside class="notes"><p>The Crew Delivery Workflow has four readiness stages (New Idea → Product Refinement → Team Refinement → Ready), then delivery (Development → Ready for eQE → eQE Testing → PO Review → Ready for Release → Done). A useful comment carries a fact, its source and the next step; @name notifies a person. Activity → History answers “who moved it?” in seconds.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">What Rovo can and can't fix</p>
+    <h2>Rovo rearranges facts. It can't invent them.</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/browse/CRP-21 · Improve description</span></div>
+          <div class="img"><img src="assets/img/rovo-improve-description.jpg" alt="Rovo Improve description on the vague task L01 · swap thing broken again??: tidy Summary, Context and Acceptance criteria headings, with the only criterion reading Fix the swap issue as soon as possible, and Save and Cancel buttons below"><b class="pin" style="left:10%;top:35%">1</b><b class="pin" style="left:26%;top:70%">2</b><b class="pin" style="left:9%;top:94%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>Improve description</b> on the vague Task</li>
+          <li>Tidy headings, but the AC: <b>“Fix the swap issue as soon as possible”</b></li>
+          <li><b>Cancel</b>: read first; discard if it isn't better</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Rovo is Atlassian's AI assistant. The Improve button (Improve Task, Improve Story) offers Improve description, Suggest child work items, Link similar work items, Summarize work item and Summarize comments. The request never said which swap or what should happen, so neither can Rovo. Get the facts from a person first; this suggestion was cancelled, not saved.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Quick check: where does a guess go?">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">A tester adds: “My guess: trips close to departure?” Where does that go in the Bug?</p>
+        <ol>
+          <li data-right>Under Open questions, marked unconfirmed.</li>
+          <li>In the summary, so developers see the cause first.</li>
+          <li>Under Actual result, since the tester saw it happen.</li>
+        </ol>
+        <p class="poll-why"><b>A.</b> Nobody has confirmed the cause. Write what you saw as the actual result; keep the theory where the team can check it.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>This is the exact line learners meet in the tester's notes in the lab. If many chose B, show how a confident summary sends a developer down the wrong path. Bridge to the demo.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Instructor demo · 10 min</p>
+    <h2>Create, link, compare, improve, move</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Create</b>A Story in a spare seat: label, parent, Team</li>
+        <li class="frag"><b>Link</b>is blocked by the seat Bug</li>
+        <li class="frag hl"><b>Compare</b>“Doesn't work.” vs the seven-part Bug</li>
+        <li class="frag"><b>Improve</b>Run it on the vague Task; Discard</li>
+        <li class="frag"><b>Move</b>Comment, then New Idea → Product Refinement</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>In a spare seat open + Create: point out the red asterisks, then More fields; fill Space Crew Practice Lab, Story, a prefixed summary, label lab-NN, Parent = the seat epic, Team = Swap Squad, and paste a need, outcome and two AC. On the new Story add is blocked by → the seat Bug “Swap button does nothing” (no reason can show if Submit does nothing). Open that Bug beside the seven-part card and ask what a developer would need. On the vague Task run Improve → Improve description, read the AC aloud, press Discard. Add a signal comment, move the Story to Product Refinement naming the exit criteria, and reset the seat before it's handed out.</p></aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Lab · 30 min · in your seat</p>
+    <h2>Repair an unusable request</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue"><li>Search, then build need, outcome, two AC</li><li>Create: prefix, label, parent, Team</li><li>Link the Bug and the Task</li><li>Comment; move to Product Refinement</li><li>Repair the Bug; partner check</li></ol>
+        <div class="why go"><b>Done looks like</b><p>A testable Story, a reproducible Bug, a sourced comment.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>The call notes show nothing is broken: the same-fleet rule worked, but the reason was invisible, so it's a Story, not a Bug. Story Points stay empty. Partners look but never edit another seat. Room-watching JQL: project = CRP AND issueLinkType = "is blocked by" ORDER BY updated DESC.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Quick check: do capitals matter in labels?">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">You type the label LAB-07 on a seat 07 Story. Does the lab-07 board show it?</p>
+        <ol>
+          <li>No: labels must match the filter's capitals exactly.</li>
+          <li>Only after Jira re-indexes the seat overnight.</li>
+          <li data-right>Yes: label matching ignores capitals; spelling still counts.</li>
+        </ol>
+        <p class="poll-why"><b>C.</b> labels = lab-07 finds LAB-07. But lab-07-swaps or lab07 is a different label, and the item vanishes.</p>
+      </div>
+      <p class="poll-hint">Vote, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Verified on the training site: JQL label matching ignores case. Spelling is what bites, and one item in every seat already has that problem; Module 5 finds it.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Module 3 · Key takeaways</p>
+    <h2>Five things to keep from Module 3</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Search before you create.</li>
+        <li>Need, outcome, and yes-or-no acceptance criteria.</li>
+        <li>A Bug is a recipe: steps, expected, actual, environment.</li>
+        <li>Rovo can't invent facts; read before you accept.</li>
+        <li>Move only when exit criteria are met.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Bridge: your Story is in Product Refinement. Next: how work becomes Ready and moves across the team boards. Break at 11:25; M4 starts at 11:40.</p></aside>
+  </section>
+
+  <!-- ===================================================== M4 -->
+
+  <section class="slide divider" id="m4" data-section="M4 · Follow the team boards">
+    <div class="num" aria-hidden="true">M4</div>
+    <p class="kicker">Module 4 of 8 · Session 1</p>
+    <h2>Follow work through the team boards</h2>
+    <p class="lede">See how a request becomes Ready on one board and Done on another, and decide for yourself what is ready to build.</p>
+    <div class="chips"><span>50 min</span><span>25 min practice</span><span class="gold">Lab: Decide what is ready</span></div>
+    <div class="remember"><small>Remember one thing</small>Move work to Ready only when the team could start it tomorrow without asking a single question.</div>
+    <aside class="notes"><p>50 minutes: 15 teaching, 10 demo, 25 lab. Last module of Session 1. In the Crew example template every team has two boards: one to get work ready, one to get ready work done.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Two boards, one flow · board 61</p>
+    <h2>Board 61 gets work ready; Ready is the buffer</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/projects/CRW/boards/61</span></div>
+          <div class="img"><img src="assets/img/crw-readiness-board.jpg" alt="SWP - Backlog Readiness Kanban board with columns New Idea (1), Product Refinement (2), Team Refinement (3) including CRW-41 Bulk swap for trip trades within a crew pair, and Ready (10)"><b class="pin" style="left:6%;top:39%">1</b><b class="pin" style="left:31%;top:39%">2</b><b class="pin" style="left:59%;top:62%">3</b><b class="pin" style="left:77%;top:39%">4</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>New Idea</b>: 1 item</li>
+          <li><b>Product Refinement</b>: WIP limit 10</li>
+          <li><b>CRW-41</b>: open dependency, nothing linked</li>
+          <li><b>Ready</b>: 10 items waiting for a sprint</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Board 61, SWP - Backlog Readiness, is Kanban: a continuous flow with no sprints. Draft work-in-progress limits are Product Refinement 10 and Team Refinement 15, for the organization to validate. CRW-41 (Team Refinement, 8 points) asks a dependency question in its description but nothing is linked, so it isn't Ready.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Sprint Execution · board 60</p>
+    <h2>Board 60 gets ready work done, Blocked lane first</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/projects/CRW/boards/60</span></div>
+          <div class="img"><img src="assets/img/crw-sprint-board.jpg" alt="SWP - Sprint Execution Scrum board for sprint SWP-2026.q4.4: a Blocked swimlane on top holding the flagged CRW-25 in Development, then Swap eligibility engine in eQE Testing and Swap confirmation screen in PO Review below"><b class="pin" style="left:6%;top:34%">1</b><b class="pin" style="left:24%;top:54%">2</b><b class="pin" style="left:54%;top:91%">3</b><b class="pin" style="left:69%;top:91%">4</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>Blocked</b> swimlane: every flagged item</li>
+          <li><b>CRW-25</b>, flagged, in Development</li>
+          <li><b>CRW-22</b> in eQE Testing</li>
+          <li><b>CRW-27</b> waiting in PO Review</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Board 60 is Scrum: one two-week sprint at a time, here SWP-2026.q4.4. Columns run Ready → Development → Ready for eQE → eQE Testing → PO Review → Ready for Release → Done; refinement statuses aren't on it at all. Where a Story appears depends on Team, Status and Sprint. When a sprint starts, its Ready Stories leave board 61 and appear in board 60's Ready column.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Definition of Ready</p>
+    <h2>Ready: the team could start tomorrow without asking</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Need and outcome clear; two or more testable AC</li>
+        <li>Parent and Team set</li>
+        <li>Estimated by the team in Story Points</li>
+        <li>Dependencies identified and linked</li>
+        <li>No open questions; fits in one sprint</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>The Definition of Ready (DoR) is the team's checklist, from the Crew example template; your template owner confirms the wording. CRW-33, CRW-34 and CRW-35 sit in CRW's Ready column with no estimate, so by the DoR they belong back in Team Refinement. The reference space has no automation guarding this; your seat does.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Automation in your seat</p>
+    <h2>The DoR guard reminds; it doesn't block</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/browse/CRP-24 · Activity</span></div>
+          <div class="img"><img src="assets/img/automation-dor-guard.jpg" alt="Work item CRP-24 L01 · Let crew cancel a pending swap in status Ready, with a comment from Automation for Jira: Definition of Ready check, moved to Ready without Story Points, please estimate it in refinement or move it back to Team Refinement"><b class="pin" style="left:68%;top:18%">1</b><b class="pin" style="left:11%;top:72%">2</b><b class="pin" style="left:70%;top:89%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li>Moved to <b>Ready</b> with no estimate</li>
+          <li><b>Automation for Jira</b> comments within about 20 seconds</li>
+          <li>Story Points hides under <b>More fields</b></li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>The rule is “DoR guard: Ready needs an estimate”, scoped to the practice spaces. Trigger: moved to Ready; condition: issuetype in (Story, Task, Bug) AND "Story Points" is EMPTY; action: a comment. Seat 01's CRP-24 keeps this sample comment from testing; tell that learner it's expected.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Priority and the Ready buffer</p>
+    <h2>29 ÷ 18.33 ≈ 1.6 sprints: below the 2–3 target</h2>
+    <div class="body">
+      <div class="stats">
+        <div><em>10</em><span>items in the Swap Squad's Ready buffer</span></div>
+        <div style="--c:var(--blue-500)"><em>29</em><span>estimated points: only 6 items have estimates</span></div>
+        <div style="--c:var(--go)"><em>18.33</em><span>average velocity, points per sprint</span></div>
+        <div style="--c:var(--alert)"><em>1.6</em><span>sprints of Ready work; target 2–3</span></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Fewer than 2 sprints of Ready work and planning becomes a scramble; more than 3 and the team refines work that may never be built. The query (Ready, outside the active sprint, Team = the Swap Squad's id) returns 10 items: CRW-30 to CRW-36, 42, 43 and 45. Order matters too: the top of the Ready column is the plan; the Priority field only signals urgency.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Delivery and quality review</p>
+    <h2>One team's queue can block another team</h2>
+    <div class="body">
+      <div class="flowline"><span class="done">Ready</span><span class="done">Development</span><span>Ready for eQE</span><span class="hl">eQE Testing</span><span>PO Review</span><span>Ready for Release</span><span>Done</span></div>
+      <div class="why"><b>Why it matters</b><p>CRW-22 waits in eQE Testing on the Swap Squad's board. The Alerts Squad's CRW-58 is blocked by it.</p></div>
+    </div>
+    <aside class="notes"><p>eQE means embedded quality engineering: testers inside the team. Moving to Ready for eQE hands work to a tester, so add what changed, how to test it and which AC it covers. Bounces show in history: project = CRW AND status CHANGED FROM "eQE Testing" TO Development returns CRW-23. When work can't move, flag it and comment what blocks it, the link and who's acting; remove the flag once it clears.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Ceremonies and Improvements</p>
+    <h2>Each ceremony asks the boards one question</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Ceremony</th><th>Board</th><th>Question</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><b>Stand-up</b></td><td>60, Blocked lane first</td><td>What stops us finishing?</td></tr>
+          <tr><td><b>Refinement</b></td><td>61</td><td>Does it meet the DoR?</td></tr>
+          <tr><td><b>Planning</b></td><td>61 → 60</td><td>What fits our velocity?</td></tr>
+          <tr><td><b>Review</b></td><td>60</td><td>Does the PO accept it?</td></tr>
+          <tr><td><b>Retrospective</b></td><td>An Improvement</td><td>What will we change?</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>Retro ideas evaporate unless they're written down with an owner. The template records each one as an Improvement: CRW-45 “Add an eQE pairing slot to sprint planning” came from the q4.3 retro (label retro-swp-q4.3), is owned by the Scrum Master, sits in Ready for the next planning and is reviewed at the q4.5 retro.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Quick check: why isn't it on board 60?">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">A Story in Product Refinement isn't on board 60. Why not?</p>
+        <ol>
+          <li>It needs an estimate before any board will show it.</li>
+          <li data-right>Board 60 maps no refinement status to a column.</li>
+          <li>Its Team must stay empty until it reaches Ready.</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> Refinement statuses live on board 61. Board 60 shows Ready to Done for the active sprint.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Follow-up: so where would you find it? (Board 61, Product Refinement column.) Bridge to the demo, which puts the two boards side by side.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Instructor demo · 10 min</p>
+    <h2>Boards 61 and 60, side by side</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Board 61</b>WIP limits; Ready holds 10</li>
+        <li class="frag"><b>CRW-41</b>A dependency question, no link</li>
+        <li class="frag hl"><b>Board 60</b>CRW-22 blocks CRW-58; CRW-27 in PO Review</li>
+        <li class="frag"><b>Bounce filter</b>Finds CRW-23</li>
+        <li class="frag"><b>DoR guard</b>Unestimated Story to Ready; wait 20 s</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Open board 61: four columns, the WIP limits, Ready holding 10; say “this is our buffer”. Open CRW-41 (Team Refinement, 8 points), read the dependency question and show the empty Linked work items. On board 60 find CRW-26 in Ready and ask where it was before planning; open CRW-22 in eQE Testing and show it blocks CRW-58 on board 62; show CRW-27 in PO Review, run the bounce filter (CRW-23), point at CRW-25 in the Blocked lane. In a spare seat move “Let crew cancel a pending swap” to Ready, wait about 20 seconds for the DoR guard comment, then move it back to Product Refinement. Close on CRW-45.</p></aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Lab · 25 min · in your seat</p>
+    <h2>Decide what is ready</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue"><li>Inspect three Stories against the DoR</li><li>Move only the one that qualifies</li><li>Flag the blocked one, with evidence</li><li>Record one retro Improvement</li></ol>
+        <div class="why go"><b>Done looks like</b><p>A justified readiness decision, a blocker update and one Improvement.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Seat 01 keys: CRP-23 Ready candidate, CRP-24 needs refinement, CRP-25 missing dependency. “Notify both crew members when a swap is approved” stays in Team Refinement, flagged: the seat version of CRW-41. Watch: project = CRP AND status CHANGED TO Ready AFTER -1d ORDER BY updated DESC.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Debrief: which seat Story is Ready?">
+    <p class="kicker">Lab debrief</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">Which seat Story did you move to Ready?</p>
+        <ol>
+          <li>Let crew cancel a pending swap</li>
+          <li>Notify both crew members when a swap is approved</li>
+          <li data-right>Show swap eligibility before submitting</li>
+        </ol>
+        <p class="poll-why"><b>C.</b> Estimated, three testable AC, no dependency. A has no AC or estimate; B depends on an unlinked notification service.</p>
+      </div>
+      <p class="poll-hint">Vote, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Ask anyone who tried the optional experiment what the DoR guard wrote. Then show one learner's Improvement: label, Team Swap Squad, seat epic as parent, an owner and a review date.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Module 4 · Key takeaways</p>
+    <h2>Four things to keep from Module 4</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Board 61 gets work ready; board 60 gets it done.</li>
+        <li>Ready means the DoR is met, not “in the column”.</li>
+        <li>Keep 2–3 sprints of Ready work.</li>
+        <li>Flag blockers with evidence; record retro changes.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Session 1 ends at 12:30. Recap the arc: find, choose, create, follow. Ask learners to mark their M1–M4 labs complete and pass the checkpoints before Session 2, which opens with search and reports, then Rovo.</p></aside>
+  </section>
+
+  <!-- ===================================================== M5 -->
+
+  <section class="slide divider" id="m5" data-section="M5 · Find work and read progress">
+    <div class="num" aria-hidden="true">M5</div>
+    <p class="kicker">Module 5 of 8 · Session 2</p>
+    <h2>Find work and read team progress</h2>
+    <p class="lede">Save a search you can reuse, work out why a board hides an item, and read a Sprint Report without guessing.</p>
+    <div class="chips"><span>40 min</span><span>20 min practice</span><span class="gold">Lab: Explain why the board hides the item</span></div>
+    <div class="remember"><small>Remember one thing</small>If an item is missing from a board, it almost always still exists: check the board's filter before you doubt the item.</div>
+    <aside class="notes"><p>Welcome back for Session 2 at 09:00. Yesterday: find, create, link, move. Today: evidence, first with Jira's own search and reports, then with Rovo. 40 minutes: 10 teaching, 10 demo, 20 lab.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Search, filters and views</p>
+    <h2>From one-off search to a filter anyone can reuse</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Quick search</b>A key or some words in the top bar</li>
+        <li class="frag"><b>Basic filter</b>Dropdowns, no syntax</li>
+        <li class="frag"><b>JQL</b>The same search, typed precisely</li>
+        <li class="frag hl"><b>Saved filter</b>Name it, star it, share the link</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Every basic filter is JQL underneath. Starred filters appear in the sidebar: that's your personal view. The address with /issues/?filter= shows live results to anyone with access. Boards, quick filters and dashboard gadgets all run on saved filters, so a dashboard is only as right as its filters.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">JQL in one minute</p>
+    <h2>One saved filter that works for everybody</h2>
+    <div class="body">
+      <pre class="code"><span class="cap">Field · operator · value</span><span class="kw">assignee</span> = <span class="fn">currentUser()</span> <span class="kw">AND</span> statusCategory != Done
+<span class="kw">ORDER BY</span> updated DESC</pre>
+      <p class="lede">currentUser() means whoever runs it. statusCategory != Done keeps everything unfinished, whatever the statuses are called.</p>
+    </div>
+    <aside class="notes"><p>Field, operator, value, joined with AND or OR, then an optional ORDER BY. In the lab learners add project = CRP AND and save it as LNN · My open lab work. Ask: if I send you this filter's link, whose work do you see? (Your own.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">A shortcut that still needs your eyes</p>
+    <h2>Ask AI: read the query, not just the results</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/issues/?jql=… · Ask AI</span></div>
+          <div class="img"><img src="assets/img/rovo-ask-ai-jql.jpg" alt="Ask AI turned stories and bugs in sprint SWP-2026.q4.5 that are missing story point estimates into JQL with cf[10020] and cf[10036] and no project clause, returning CRW-34 and CRW-33, 2 of 2"><b class="pin" style="left:30%;top:20%">1</b><b class="pin" style="left:14%;top:26%">2</b><b class="pin" style="left:54%;top:26%">3</b><b class="pin" style="left:49%;top:57%">4</b></div>
+        </figure>
+        <ol class="points">
+          <li>A plain-English question about SWP-2026.q4.5</li>
+          <li>No <b>project</b> clause</li>
+          <li>Raw ids: <b>cf[10020]</b> Sprint, <b>cf[10036]</b> Story Points</li>
+          <li>2 results: right, <b>this time</b></li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Ask AI (Rovo) wrote issuetype IN ("Story", "Bug") AND cf[10020] = "SWP-2026.q4.5" AND cf[10036] IS EMPTY and found CRW-33 and CRW-34, the right answer here. Without a project clause it could pick up matching items from other spaces later. Read what it wrote, add project = CRW AND, then save.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Why is it missing?</p>
+    <h2>Missing from the board? Walk five checks in order</h2>
+    <div class="body">
+      <ol class="points">
+        <li><b>Board filter</b>: space, Team, label, work type</li>
+        <li><b>Column mapping</b>: is the status on the board?</li>
+        <li><b>Sprint</b>: board view shows the active sprint only</li>
+        <li><b>Quick filters</b> and Kanban sub-filters</li>
+        <li><b>Permissions</b>: Rovo follows them too</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>“I can't see it on the board” is the most common Jira question. The item exists; the view leaves it out. Example for check 2: board 60 has no refinement columns, so CRW-38 (Product Refinement) never appears there. Future and unplanned work sits in the Backlog view.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Case: CRW-29</p>
+    <h2>CRW-29: in the sprint, on nobody's board</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/browse/CRW-29</span></div>
+          <div class="img"><img src="assets/img/crw-29-hidden-item.jpg" alt="CRW-29 Swap request shows the wrong home base: status Development, Story Points 2, Sprint SWP-2026.q4.4, Fix versions Crew App 4.2, and no Team row in the details panel"><b class="pin" style="left:69%;top:18%">1</b><b class="pin" style="left:82%;top:77%">2</b><b class="pin" style="left:67%;top:81%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li>Status <b>Development</b>, 2 points</li>
+          <li>Sprint <b>SWP-2026.q4.4</b>, the active one</li>
+          <li>No <b>Team</b> row: the field is empty</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Board 60's filter says Team = the Swap Squad's id, so CRW-29 drops out of the board, its Sprint Report and its velocity, with no warning. One query finds every item like it: project = CRW AND sprint in openSprints() AND Team is EMPTY returns CRW-29. The service-desk handoff from KAN-4 never set the Team.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">The query that finds nothing, quietly</p>
+    <h2>Team = "Swap Squad" is valid JQL and finds nothing</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/issues/?jql=project = CRW AND Team = "Swap Squad"</span></div>
+          <div class="img"><img src="assets/img/jql-team-gotcha.jpg" alt="Jira search in JQL mode with project = CRW AND Team = Swap Squad, showing There are no work items here yet"><b class="pin" style="left:29%;top:20%">1</b><b class="pin" style="left:50%;top:47%">2</b><b class="pin" style="left:11%;top:20%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li>Team by <b>name</b>: no error, 0 results</li>
+          <li>“There are no work items here yet”</li>
+          <li>Pick Team in <b>Basic</b>, then switch to JQL: the id, 38 items</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>In JQL the Team field needs the team's id: project = CRW AND Team = 7ab46d0b-f5d5-4c27-9d3b-648ed1c6c67e returns 38. When the site was built, board filters written with the name showed empty boards and empty Sprint Reports until they were fixed. The easy way: pick Team → Swap Squad in the basic filter and let Jira write the id.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Reading team progress</p>
+    <h2>18 committed, 18 completed, but not the same work</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/boards/60/reports/sprint-retrospective?sprint=49</span></div>
+          <div class="img"><img src="assets/img/crw-sprint-report-q4-2.jpg" alt="Sprint Report for SWP-2026.q4.2: completed CRW-16, CRW-17, CRW-18, CRW-20 and CRW-21 marked with an asterisk, Story Points total 18, and the note Issue added to sprint after start time"><b class="pin" style="left:93%;top:73%">1</b><b class="pin" style="left:88%;top:59%">2</b><b class="pin" style="left:7%;top:95%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li>Completed: <b>18</b> points</li>
+          <li><b>*</b> means added after the sprint started</li>
+          <li><b>CRW-21</b>, a 3-point Bug, arrived mid-sprint</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Sprint Report for SWP-2026.q4.2: completed CRW-16 (5), CRW-17 (5), CRW-18 (3), CRW-20 (2) and CRW-21* (3); not completed CRW-19 (3). The totals match; the work doesn't. Statuses show as they were at sprint close. Closed sprints here were replayed in minutes, so their burndowns look squashed: use the tables and Velocity (21/21, 18/18, 21/16, average 18.33). Say what the report shows and leave the why to the team.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Quick check: what does velocity predict?">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">The Swap Squad's velocity averages 18.33. What can you say about the active sprint?</p>
+        <ol>
+          <li>It will complete about 18 points, like the average.</li>
+          <li data-right>Nothing certain: velocity describes past sprints.</li>
+          <li>It will beat 18, since 18 points sit on the board.</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> Velocity helps planning, but it's history. No report predicts the current sprint's result.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Velocity counts Story Points, the board's estimate unit, not hours. Use it to plan, never to promise. Bridge to the demo.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Instructor demo · 10 min</p>
+    <h2>Save a filter, find a hidden item, read a report</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>My open work</b>Basic → JQL; save and star</li>
+        <li class="frag hl"><b>Team is EMPTY</b>Finds CRW-29</li>
+        <li class="frag"><b>Team by name</b>0 results; rebuild with the id</li>
+        <li class="frag"><b>Dashboard</b>A Filter results gadget</li>
+        <li class="frag"><b>Reports</b>Sprint Report q4.2, then Velocity</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Quick search CRW-25, then the work item search page: Basic, Assignee = Current user, Status category ≠ Done; switch to JQL; Save filter as “My open work” and star it. On board 60 ask “where is CRW-29?”, run project = CRW AND sprint in openSprints() AND Team is EMPTY and point at the missing Team row. Run Team = "Swap Squad" (no error, no results) and rebuild it from the Team dropdown (38). Add a Filter results gadget to a personal dashboard. Board 60 → Reports → Sprint report → SWP-2026.q4.2, then Velocity 18.33; mention once why closed-sprint burndowns look squashed.</p></aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Lab · 20 min · in your seat</p>
+    <h2>Explain why the board hides the item</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue"><li>Save and star LNN · My open lab work</li><li>Find and fix your mislabeled item</li><li>Diagnose CRW-29, read-only</li><li>Sort six Sprint Report claims</li></ol>
+        <div class="why go"><b>Done looks like</b><p>A filter link, the clause that hid each item, a progress summary without guesses.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>The finder query is project = CRP AND summary ~ "LNN" AND labels != lab-NN (seat 01: CRP-35 “Allow partial-trip swaps”, labelled lab-01-swaps). Learners fix their own label; CRW-29 is diagnosed, not fixed. Claims: 1, 2 and 4 supported; 3 contradicted; 5 and 6 can't tell from the report.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Debrief: why is the seat item hidden?">
+    <p class="kicker">Lab debrief</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">“Allow partial-trip swaps” isn't on your seat board. Which check finds why?</p>
+        <ol>
+          <li data-right>The board filter: its label is lab-NN-swaps, not lab-NN.</li>
+          <li>Column mapping: Team Refinement has no column on the board.</li>
+          <li>Sprint: it isn't in the active sprint, so it's hidden.</li>
+        </ol>
+        <p class="poll-why"><b>A.</b> The seat board's filter is labels = lab-NN. Status and sprint are fine; the misspelled label drops it.</p>
+      </div>
+      <p class="poll-hint">Vote, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>The seat board maps Team Refinement into its Refinement column, and unplanned work shows in the backlog, so B and C don't explain it. Ask one learner for their CRW-29 explanation (in the sprint, status fine, Team empty) and one progress summary that avoids the word “because”.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Module 5 · Key takeaways</p>
+    <h2>Four things to keep from Module 5</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Save the question as a filter; share its link.</li>
+        <li>Missing? Check the board's filter first.</li>
+        <li>Team in JQL needs the id, not the name.</li>
+        <li>Say what the report shows, not why.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Bridge: Jira search gives exact lists. Next is Rovo, for when you don't know what something is called, or want an answer built from several records. M6 starts at 09:40.</p></aside>
+  </section>
+
+  <!-- ===================================================== M6 -->
+
+  <section class="slide divider" id="m6" data-section="M6 · Rovo Search and Chat">
+    <div class="num" aria-hidden="true">M6</div>
+    <p class="kicker">Module 6 of 8 · Session 2</p>
+    <h2>Use Rovo Search and Chat</h2>
+    <p class="lede">Use Search to find the evidence and Chat to answer a scoped question about it, then open every source before you trust the answer.</p>
+    <div class="chips"><span>40 min</span><span>20 min practice</span><span class="gold">Lab: Check a Rovo blocker summary</span></div>
+    <div class="remember"><small>Remember one thing</small>A Rovo answer is a draft: open every record it cites before you repeat a word of it.</div>
+    <aside class="notes"><p>40 minutes: 10 teaching, 10 demo, 20 lab. Confirm before class whether Rovo Chat is enabled for this cohort. If not, learners put the same prompt to the Rovo Search AI answer and record the gap.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">What Rovo is</p>
+    <h2>Search finds, Chat investigates, agents do a set job</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>Search</b><p>One box across your content, often with an AI answer.</p></div>
+        <div class="card" style="--c:var(--go)"><b>Chat</b><p>A conversation grounded in your content.</p></div>
+        <div class="card" style="--c:var(--violet)"><b>Agents</b><p>Chat with a set job and sources.</p></div>
+      </div>
+      <div class="why"><b>Permission-aware</b><p>Rovo only uses what you can open.</p></div>
+    </div>
+    <aside class="notes"><p>Rovo is Atlassian's AI assistant; it reads the content in your organization's Atlassian apps and connected tools. Two people can get different answers to the same question because they can open different records; neither is wrong. Ask: “Can Rovo read a restricted space for you?” (No.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">On the training site</p>
+    <h2>What's live today, and what depends on rollout</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Feature</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Rovo Search with AI answers</td><td><b>Live</b></td></tr>
+          <tr><td>Ask AI in Jira search</td><td><b>Live</b></td></tr>
+          <tr><td>Improve actions on work items</td><td><b>Live</b></td></tr>
+          <tr class="hl"><td>Rovo Chat</td><td>Depends on your rollout</td></tr>
+          <tr><td>Your organization's approved agent</td><td>Not hosted here</td></tr>
+          <tr><td>Rovo agents in automation</td><td>Not activated</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>Used in: Search M6 and M8, Ask AI M5, Improve M3 and M7, Chat M6–M8, the approved agent M7–M8. No Chat? Put the same prompt to the Rovo Search AI answer, watch the instructor's walkthrough, and mark the learner output honestly. Practiced and observed skills are recorded separately on the completion record, as the outline requires.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Search to locate</p>
+    <h2>“shift swap” finds 20 practice epics first</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/search?text=shift%20swap</span></div>
+          <div class="img"><img src="assets/img/rovo-search.jpg" alt="Rovo Search results for shift swap: an AI answer table listing KAN-4 and practice epics L20, L19 and L18 · Shift Swap Practice, a Uses AI. Verify results. note, and filters for Jira, Last updated, Type, Contributor and Assignee"><b class="pin" style="left:28%;top:11%">1</b><b class="pin" style="left:27%;top:57%">2</b><b class="pin" style="left:18%;top:77%">3</b><b class="pin" style="left:40%;top:19%">4</b></div>
+        </figure>
+        <ol class="points">
+          <li>A wide query: <b>shift swap</b></li>
+          <li>The AI answer, crowded by <b>LNN · Shift Swap Practice</b></li>
+          <li>“Uses AI. Verify results.”</li>
+          <li>Filters narrow by app, type and more</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Rovo did exactly what it was asked; the question was too wide. Use the most specific words (Shift Swap Self-Service), the key (CRW-3), or the filters. When the list must be exact and complete, Jira search (JQL) is still the most precise tool; Rovo is best for “I don't know what it's called”.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Chat to investigate</p>
+    <h2>Give Rovo what a new colleague would need</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Purpose</b>Why, and for whom</li>
+        <li class="frag"><b>Scope</b>CRW only; ignore the practice lab</li>
+        <li class="frag"><b>Sprint or date</b>SWP-2026.q4.4 and ALR-2026.q4.4</li>
+        <li class="frag"><b>Output</b>A table: key, status, blocked by</li>
+        <li class="frag hl"><b>Sources</b>Link every key; flag doubts</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>A prompt is the question or instruction you give Rovo. Vague prompts get vague answers, or confident answers to a different question. The prompt builder in the lab scores all five parts as learners type. Ask: which part do people forget most? (Usually sources.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Weak versus scoped</p>
+    <h2>Scope turns a vague answer into a checkable one</h2>
+    <div class="body">
+      <div class="vs">
+        <div class="bad"><b>Weak</b><p>“What's blocked?”</p></div>
+        <div class="good"><b>Scoped</b><p>“For tomorrow's stand-up: in CRW only, which items in SWP-2026.q4.4 and ALR-2026.q4.4 can't be tested yet, and what blocks each? Table: key, status, blocked by. Link every key; say what's uncertain.”</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>The weak prompt mixes the reference space, 20 practice seats and old sprints. The scoped one names purpose, space, sprints, output and sources, so checking takes two minutes. The full version is on the M6 page and on the reference prompt sheet.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Check before you use it</p>
+    <h2>Two minutes of checking before any handoff</h2>
+    <div class="body">
+      <ol class="points">
+        <li>Open every cited record</li>
+        <li>Compare the status with Jira now</li>
+        <li>Check link direction: blocks or is blocked by</li>
+        <li>Check scope: no practice seats, no old sprints</li>
+        <li>Run the JQL; note what you couldn't confirm</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Opening cited records checks what's there; only a Jira search shows what the answer left out. The Jira-truth query, project = CRW AND (Flagged is not EMPTY OR issueLinkType = "is blocked by") AND statusCategory != Done, returns CRW-4, CRW-25, CRW-46, CRW-58 and CRW-73. Only some are in the active sprints; the lab asks which.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Quick check: Search job or Chat job?">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">Which request is a Search job, not a Chat job?</p>
+        <ol>
+          <li>Compare both squads' blockers and draft a note.</li>
+          <li data-right>Open the service request about ORD crew who can't swap.</li>
+          <li>Explain in three sentences why CRW-25 hasn't moved.</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> You want one record: search “ORD swap” and open KAN-4. A and C build an answer from several records: Chat, then verify.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Rule of thumb: Search to find a record; Chat for an answer built from several records. Bridge to the demo.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Instructor demo · 10 min</p>
+    <h2>Search wide, search narrow, prompt, verify</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>shift swap</b>Practice epics crowd the answer</li>
+        <li class="frag"><b>CRW-3</b>Shift Swap Self-Service; blocks CRW-4</li>
+        <li class="frag"><b>Weak prompt</b>“What's blocked?” read aloud</li>
+        <li class="frag hl"><b>Scoped prompt</b>Open every citation</li>
+        <li class="frag"><b>Jira truth</b>Run the blocked JQL; refine once</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Rovo Search for shift swap; point at the 20 practice epics and ask why. Search Shift Swap Self-Service, then CRW-3; open the Epic, show its child Stories and that it blocks CRW-4. In Rovo Chat (or the Search AI answer if Chat isn't enabled) ask “What's blocked?” and read it aloud, then ask the scoped prompt and open each citation in a new tab, comparing status and link direction. Run the blocked JQL, ask which of the five are in the active sprints and which is a test blocker, then refine the prompt once out loud.</p></aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Lab · 20 min · read-only in CRW</p>
+    <h2>Check a Rovo blocker summary</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue"><li>Find CRW-3 and its links with Search</li><li>Build a five-part prompt; ask Chat</li><li>Check every cited key in Jira</li><li>Refine the prompt once</li></ol>
+        <div class="why go"><b>Done looks like</b><p>Your prompt, Rovo's answer, the keys you verified, and one improvement.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Rovo may offer to change things: accept nothing in CRW; nothing is written to the seat either. Expected current test blockers: CRW-58, blocked by CRW-22 (still in eQE Testing), and CRW-25, blocked by Impediment CRW-46. Typical prompt fixes: add “CRW only”, name both sprints, ask for link direction and each blocker's current status.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Debrief: is CRW-73 a current test blocker?">
+    <p class="kicker">Lab debrief</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">Rovo's list includes CRW-73, blocked by CRW-31. Is it a current test blocker?</p>
+        <ol>
+          <li>Yes: anything blocked belongs on the list.</li>
+          <li>Yes: CRW-31 is in the Swap Squad's active sprint.</li>
+          <li data-right>No: both are planned for q4.5, not the active sprints.</li>
+        </ol>
+        <p class="poll-why"><b>C.</b> CRW-73 and CRW-31 sit in the q4.5 sprints. Worth a mention, not part of “current”.</p>
+      </div>
+      <p class="poll-hint">Vote, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>The two current test blockers are CRW-58 (by CRW-22) and CRW-25 (by CRW-46). Epic CRW-4, blocked by Epic CRW-3, isn't a current test blocker either. Ask each pair for the one improvement they made to their prompt.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Module 6 · Key takeaways</p>
+    <h2>Four things to keep from Module 6</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Search to find a record; Chat to build an answer.</li>
+        <li>Purpose, scope, sprint, output, sources.</li>
+        <li>Rovo only uses what you can open.</li>
+        <li>An AI answer is a draft until you open the records.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Bridge: Chat is a generalist. Next come agents, specialists with a set job, and how to judge what they tell you. Break at 10:20; M7 starts at 10:35.</p></aside>
+  </section>
+
+  <!-- ===================================================== M7 -->
+
+  <section class="slide divider" id="m7" data-section="M7 · Approved Rovo agents">
+    <div class="num" aria-hidden="true">M7</div>
+    <p class="kicker">Module 7 of 8 · Session 2</p>
+    <h2>Use approved Rovo agents with judgment</h2>
+    <p class="lede">Know when a specialist agent beats a general chat, read its profile before you trust it, and challenge any claim Jira doesn't support.</p>
+    <div class="chips"><span>55 min</span><span>25 min practice</span><span class="gold">Lab: Challenge an unsupported recommendation</span></div>
+    <div class="remember"><small>Remember one thing</small>Approved doesn't mean right: check every agent claim against Jira before anyone acts on it.</div>
+    <aside class="notes"><p>55 minutes: 20 teaching, 10 demo, 25 lab. Be explicit from the start: the training site hosts no live agent. The agent profile and the forwarded agent response on the M7 page are practice replicas, clearly marked.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">About agents on the training site</p>
+    <h2>No agent is live here: profiles are replicas</h2>
+    <div class="body">
+      <p class="lede">Your organization chooses which agents are approved. Use yours if it's enabled; otherwise watch the walkthrough and record the lab as observed.</p>
+      <div class="why warn"><b>Not activated</b><p>Rovo agents inside automation aren't available on the training site.</p></div>
+    </div>
+    <aside class="notes"><p>On the site the automation builder says an org admin must activate AI before a Rovo agent step can be used. Rovo Search, Ask AI and the Improve actions do work, so learners without agent access use Improve Story → Summarize work item in the lab. Confirm in rehearsal which approved agent your organization selected.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Chat or agent?</p>
+    <h2>Four questions pick the right tool</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Exact list or count?</b>Yes: Jira search (JQL)</li>
+        <li class="frag"><b>One-off or a draft?</b>Yes: Rovo Chat</li>
+        <li class="frag"><b>Repeated, same way?</b>Yes: look for an agent</li>
+        <li class="frag hl"><b>Profile covers it?</b>Yes: the approved agent. No: Chat, and request one</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Chat is a generalist: it answers whatever you ask, the way you ask it. An agent is a specialist with a job, fixed instructions, chosen sources and sometimes actions: consistent for a repeated task, wrong for anything outside it. Ask: “Which items in SWP-2026.q4.4 have no estimate?” Which tool? (JQL.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Agent profile · example replica</p>
+    <h2>Read the profile like a job description</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Field</th><th>Readiness &amp; Handoff Helper</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><b>Purpose</b></td><td>Check one Story against the DoR; draft a handoff</td></tr>
+          <tr><td><b>Knowledge</b></td><td>Items the asker can see; team pages</td></tr>
+          <tr><td><b>Actions</b></td><td>Read only; a person confirms any edit</td></tr>
+          <tr><td><b>Not for</b></td><td>Estimating, prioritising, closing work</td></tr>
+          <tr><td><b>Owner</b></td><td>Designated agent owner</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>This profile is the illustration from the M7 page, not a live agent. Four questions to answer from any profile: is my task its purpose, does it read the right sources, what may it do, and who owns it? The more an agent can do, the more carefully you review; tell the owner when it gets something wrong.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Verify the answer</p>
+    <h2>Confident is not the same as correct</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card" style="--c:var(--beacon)"><b>Stale context</b><p>Yesterday's status as today's. A real date on the wrong event.</p></div>
+        <div class="card" style="--c:var(--violet)"><b>Incomplete context</b><p>Saw one board or one link direction, and doesn't say so.</p></div>
+        <div class="card" style="--c:var(--alert)"><b>Plausible invention</b><p>A finish date or a cause nobody recorded.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Any recommendation built on these is wrong too. Example from the lab: “resolved 18 Nov”, when 18 Nov was the date CRW-46 was escalated. The one question that catches all three: where in Jira does it say that?</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Proposed edits</p>
+    <h2>A proposed edit is a proposal: check, then decide</h2>
+    <div class="body">
+      <p class="lede">Read the item, the field, the old value and the new one. Decline what you can't verify.</p>
+      <div class="why warn"><b>Data, not orders</b><p>Instructions hidden in a work item's text never justify a change. In class, decline every change to CRW.</p></div>
+    </div>
+    <aside class="notes"><p>Some agents can suggest or make changes. An agent should treat record text as data; you are the check when it doesn't. Example: an agent proposes setting Story Points to 1 on every item in a sprint. Estimates belong to the team, so decline.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Agents and automation</p>
+    <h2>If a check can be a rule, make it a rule</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th></th><th>Automation rule</th><th>AI agent</th></tr></thead>
+        <tbody>
+          <tr><td><b>Decides by</b></td><td>A fixed condition you can read</td><td>Judgment over text</td></tr>
+          <tr><td><b>Same input, same result?</b></td><td>Always</td><td>Usually, not guaranteed</td></tr>
+          <tr><td><b>Good for</b></td><td>Clear yes-or-no checks</td><td>Reading, summarizing, drafting</td></tr>
+          <tr><td><b>Checked by</b></td><td>The rule's audit log</td><td>You, every time</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>Remember the DoR guard from Module 4: "Story Points" is EMPTY is a fixed condition, so it's a rule. Whether acceptance criteria are testable is judgment over words: agent territory, with a person in the loop. Ask: a comment whenever a Story reaches Ready with Team empty: rule or agent? (Rule.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Requesting a new agent</p>
+    <h2>No agent fits? Request one; don't build it</h2>
+    <div class="body">
+      <ol class="points blue">
+        <li>The <b>task</b>, and what it must not do</li>
+        <li><b>Who</b> uses it, and how often</li>
+        <li>The <b>sources</b> it needs to read</li>
+        <li><b>Permitted actions</b>: read, suggest or edit</li>
+        <li>The <b>outcome</b>, and how a person verifies it</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Creating agents is restricted to designated creators, so agents stay consistent, reviewed and owned. Requests go to the designated owner through your organization's agent request route. Learners draft one in the lab with the request builder; a drafting job only needs read-only access.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Quick check: a plausible edit to CRW-29">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">An agent proposes setting Team = Swap Squad on CRW-29, in CRW. What do you do?</p>
+        <ol>
+          <li>Accept: CRW-29 really does need a Team.</li>
+          <li data-right>Decline: CRW is read-only; tell the team instead.</li>
+          <li>Accept, then tell the instructor afterwards.</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> Even a plausible edit is a proposal. In class CRW is read-only, and fixing CRW-29 is the Swap Squad's call.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>The trap: the edit sounds right, because CRW-29 really is missing its Team (Module 5). Sounding right isn't the test; who may change it, and whether you verified it, is. Bridge to the demo.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Instructor demo · 10 min</p>
+    <h2>Same task, Chat versus agent, then correct it</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Profile</b>The approved agent, or the replica</li>
+        <li class="frag"><b>Same task</b>“Prepare a handoff note for CRW-25”</li>
+        <li class="frag hl"><b>Correct</b>Claims 3 and 4, against CRW-25 and CRW-46</li>
+        <li class="frag"><b>Decline</b>Read a proposed edit; say no</li>
+        <li class="frag"><b>Request route</b>Where requests go, and to whom</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Open Rovo Chat and show where agents are listed; open the approved agent's profile (or the replica on the M7 page, and say so) and read purpose, knowledge, actions and owner. Give Chat and the agent the same task, “Prepare a handoff note for CRW-25”, and compare structure, sources and consistency. Show the replica's forwarded output, open CRW-25 and CRW-46 side by side and correct claim 3 (blocked by CRW-22: wrong, it's CRW-46) and claim 4 (“resolved 18 Nov”: CRW-46 is still open). If the agent proposes an edit, open the review step and decline it; finish on the request route and the designated owner.</p></aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Lab · 25 min · CRW read-only</p>
+    <h2>Challenge an unsupported recommendation</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue"><li>Pick Chat, agent or JQL for three requests</li><li>Review your M3 Story with the agent</li><li>Sort the forwarded summary's six claims</li><li>Correct one; draft an agent request</li></ol>
+        <div class="why go"><b>Done looks like</b><p>A checked response, a reasoned tool choice, an agent request.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>No agent access? Use Improve Story → Summarize work item on the learner's own Story (live) and watch the walkthrough. Claims: 1, 2 and 5 supported; 3 and 4 contradicted; 6 not in Jira. The recommendation, “remove the flag and move it to Ready for eQE”, rests on claims 3 and 4, so it's rejected: the flag stays.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Debrief: where does 25 Nov come from?">
+    <p class="kicker">Lab debrief</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">The summary says the team expects to finish CRW-25 by 25 Nov. Where's that from?</p>
+        <ol>
+          <li>CRW-25's due date field.</li>
+          <li>The end date of sprint SWP-2026.q4.4.</li>
+          <li data-right>Nowhere: 25 Nov is when CRW-46 needs the credentials.</li>
+        </ol>
+        <p class="poll-why"><b>C.</b> No finish date is recorded, and the sprint ends 4 Dec. Plausible invention: ask the team, don't forward it.</p>
+      </div>
+      <p class="poll-hint">Vote, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>CRW-25's due date is empty. Ask two learners to read their corrected claim with its source key, then one agent request: does it name the human check?</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Module 7 · Key takeaways</p>
+    <h2>Four things to keep from Module 7</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Use an agent for a repeated task its profile covers.</li>
+        <li>Read purpose, sources, actions and owner first.</li>
+        <li>Ask of every claim: where does Jira say that?</li>
+        <li>Proposed edits are proposals; record text is data.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Bridge to the capstone: everything comes together on a fresh request. Break at 11:30; M8 starts at 11:45.</p></aside>
+  </section>
+
+  <!-- ===================================================== M8 -->
+
+  <section class="slide divider" id="m8" data-section="M8 · The handoff capstone">
+    <div class="num" aria-hidden="true">M8</div>
+    <p class="kicker">Module 8 of 8 · Session 2</p>
+    <h2>Complete the Jira and Rovo handoff</h2>
+    <p class="lede">A fresh request and no step-by-step recipe: create the work, find the related blocker with Rovo, verify it, and hand over.</p>
+    <div class="chips"><span>45 min</span><span>35 min practice</span><span class="gold">Capstone: Hand over work a colleague can use</span></div>
+    <div class="remember"><small>Remember one thing</small>Every fact in a handoff carries a key; anything you can't point to is written as a question.</div>
+    <aside class="notes"><p>45 minutes: 10 for the worked example and rubric, 35 for the capstone. Nobody is graded on speed; point stuck learners back to the module where they first did each step.</p></aside>
+  </section>
+
+  <section class="slide amber" data-title="The new request">
+    <p class="kicker">New request</p>
+    <div class="body">
+      <div class="quote" data-initials="CS" style="--c:#0f766e"><span class="who"><b>Crew scheduler</b>ORD · 16:30</span>"Crew keep missing the swap deadline. A pending swap just expires and nobody tells them until it's gone. Can the app warn them before it's too late?"</div>
+      <p class="lede">No recipe this time: you decide the steps.</p>
+    </div>
+    <aside class="notes"><p>Read it aloud, then the last line of the real note: “We're not sure yet how much notice is right; we'd like to talk about it.” Ask: what's missing? (How much notice.) Ask: who owns messages to crew? Don't answer yet; the capstone does.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Worked example</p>
+    <h2>KAN-4 → CRW-29: a handoff in six parts</h2>
+    <div class="body">
+      <table>
+        <tbody>
+          <tr><td><b>Work item</b></td><td>CRW-29, relates to KAN-4</td></tr>
+          <tr><td><b>Facts</b></td><td>Development, q4.4, 2 points, no Team</td></tr>
+          <tr><td><b>Next status</b></td><td>None: set Team, assignee first</td></tr>
+          <tr><td><b>Related</b></td><td>CRW-62 sounds similar; not linked</td></tr>
+          <tr><td><b>Rovo, checked</b></td><td>Link confirmed in Jira</td></tr>
+          <tr class="hl"><td><b>Open question</b></td><td>Do CRW-29 and CRW-62 share a cause?</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>CRW-62 is the Alerts Squad's Bug “Swap-approved email shows the wrong home base”. Nobody has recorded a shared cause, so it's written as an open question, not a link. Rovo Search “ORD swap home base” found the request and its delivery item; the empty Team was confirmed with project = CRW AND sprint in openSprints() AND Team is EMPTY.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">What makes it complete</p>
+    <h2>Four habits make a handoff complete</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Every fact has a key.</li>
+        <li>Every AI result was opened in Jira.</li>
+        <li>The status decision cites criteria, not feelings.</li>
+        <li>The unknown is written as a question.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>A handoff is what you give the next person so they can act without asking you anything. Post it as a comment on the work item, so it travels with the work. Ask: which of the four do people skip most? (Usually the open question.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">How the instructor checks it</p>
+    <h2>Six criteria: use them as your checklist</h2>
+    <div class="body">
+      <table>
+        <tbody>
+          <tr><td><b>1 · Work item</b></td><td>Seat fields; need, outcome, AC</td></tr>
+          <tr><td><b>2 · Link</b></td><td>With the reason in a comment</td></tr>
+          <tr><td><b>3 · Status</b></td><td>One move, exit criteria named</td></tr>
+          <tr><td><b>4 · Rovo</b></td><td>Prompt, keys opened, claim fixed</td></tr>
+          <tr><td><b>5 · Handoff</b></td><td>Keys plus one open question</td></tr>
+          <tr><td><b>6 · Access</b></td><td>Practiced or observed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>The criteria match the course completion evidence. Seat fields mean prefix LNN ·, label lab-NN, the seat epic as parent, Team and work type. Criterion 6 keeps the record honest: name any access gap, such as no Rovo Chat.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Missing facts</p>
+    <h2>Write the unknown as a question, not a number</h2>
+    <div class="body">
+      <div class="vs">
+        <div class="bad"><b>Invented</b><p>“Warn crew 6 hours before the swap deadline.”</p></div>
+        <div class="good"><b>Honest</b><p>“Open question: how much notice do crew need? Owner: scheduling with the Product Owner.”</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Inventing a fact is worse than admitting it's missing. The open question tells the Product Owner exactly what to resolve, and the Story stays in refinement until it's answered. So where can an item with an open question go? New Idea → Product Refinement, no further.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Quick check: new work or the same thing?">
+    <p class="kicker">Quick check</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">Your seat has “Swap deadline countdown”. The new request is a warning sent to crew. What do you do?</p>
+        <ol>
+          <li>Add the request as a comment on the countdown item.</li>
+          <li data-right>Create new work; link it to the countdown as relates to.</li>
+          <li>Create new work; link it as a duplicate of the countdown.</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> Related, not the same: a countdown on screen versus a warning sent to the crew member.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Search before you create, from Module 3, applied. Seat 01's countdown item is CRP-30. Bridge to the demo of the expected handoff format.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Instructor demo · 8 min</p>
+    <h2>Model the handoff on KAN-4 and CRW-29</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>KAN-4 → CRW-29</b>Read the facts; empty Team</li>
+        <li class="frag"><b>Rovo Search</b>“ORD swap home base”</li>
+        <li class="frag hl"><b>Confirm in Jira</b>The link, not the AI answer</li>
+        <li class="frag"><b>Team is EMPTY</b>JQL confirms the gap</li>
+        <li class="frag"><b>CRW-62</b>Similar: write an open question</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Open KAN-4 and follow it to CRW-29; read out the facts and point to the empty Team. Rovo Search “ORD swap home base” (or “wrong home base”), open the results and confirm the KAN-4 → CRW-29 link in Jira, not from the AI answer. Run project = CRW AND sprint in openSprints() AND Team is EMPTY. Show CRW-62 and model writing the similarity as an open question. Walk the six parts and the rubric: “this is what complete looks like; yours is about a different request”.</p></aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Capstone · 35 min · in your seat</p>
+    <h2>Hand over work a colleague can use</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue"><li>Search first; pick type and Team</li><li>Create it; write the open question</li><li>Link, comment, one transition</li><li>Find the blocker with Rovo; verify</li><li>Post the handoff as a comment</li></ol>
+        <div class="why go"><b>Done looks like</b><p>All six rubric criteria met; any access gap named.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>CRW is read-only: mention CRW keys in text, don't link to them. Expected: a Story owned by the Alerts Squad (messages to crew, like Epic CRW-4), relates to “Swap deadline countdown”, moved New Idea → Product Refinement. Verify the blocker with issue in linkedIssues(CRW-31, "blocks"), which returns CRW-73. Watch: project = CRP AND issuetype = Story AND created >= -1d ORDER BY created DESC.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Debrief: what does CRW-31 blocking CRW-73 mean?">
+    <p class="kicker">Lab debrief</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">CRW-31 blocks CRW-73. What does that mean for your new Story?</p>
+        <ol>
+          <li data-right>A deadline warning depends on the deadline rule existing first.</li>
+          <li>You must add a blocks link from your Story to CRW-73 in CRW.</li>
+          <li>Nothing: different teams own CRW-31 and CRW-73.</li>
+        </ol>
+        <p class="poll-why"><b>A.</b> CRW-73 (Alerts Squad) waits for CRW-31, the 24-hour deadline rule (Swap Squad). Say so in the handoff; CRW stays read-only.</p>
+      </div>
+      <p class="poll-hint">Vote, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Ask a learner to read their unresolved question. A strong one asks how much notice crew need, and whether CRW-31's 24-hour rule changes what “deadline” means. Then everyone saves the handoff to their learner output.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Module 8 · Key takeaways</p>
+    <h2>Four things to keep from Module 8</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Search, then create with every seat field set.</li>
+        <li>Link with a reason; move with criteria.</li>
+        <li>Verify every Rovo key in Jira.</li>
+        <li>Facts with keys, plus one honest open question.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Bridge to the close: open My completion record, check every module, and print or download it for the instructor.</p></aside>
+  </section>
+
+  <!-- ===================================================== CLOSING -->
+
+  <section class="slide" data-section="Landing">
+    <p class="kicker">One rule per module · Session 1</p>
+    <h2>Session 1 in four rules</h2>
+    <div class="body">
+      <ol class="points">
+        <li><b>M1</b> Missing work? Open it by key; boards filter.</li>
+        <li><b>M2</b> Type, parent and Team before you press Create.</li>
+        <li><b>M3</b> No yes-or-no answer, no acceptance criterion.</li>
+        <li><b>M4</b> Ready means the team could start it tomorrow.</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Read each rule and ask for one example from the labs. These match the “Remember one thing” line on each module page and the first card of the cheat sheet.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">One rule per module · Session 2</p>
+    <h2>Session 2 in four rules</h2>
+    <div class="body">
+      <ol class="points" style="counter-reset:pt 4">
+        <li><b>M5</b> Missing from a board? Check its filter first.</li>
+        <li><b>M6</b> A Rovo answer is a draft: open what it cites.</li>
+        <li><b>M7</b> Approved isn't right: check claims against Jira.</li>
+        <li><b>M8</b> Every fact carries a key; the rest is a question.</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Ask the room which rule they'll use first back at work. Come back to the opening question: which outcome felt hardest on day one, and does it still?</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">How completion is recorded</p>
+    <h2>Your completion record holds four kinds of evidence</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>A created Story or Task, linked, fields set</li>
+        <li>A transition backed by exit criteria</li>
+        <li>A Rovo answer, sources opened, a claim corrected</li>
+        <li>Practiced or observed, for every module</li>
+      </ul>
+      <p class="small">Print <a href="evidence.html">My completion record</a>, or save it as PDF or Markdown.</p>
+    </div>
+    <aside class="notes"><p>Every lab's learner-output card collects on My completion record. Each card records whether the skill was practiced in Jira or observed in a walkthrough, which captures the fourth criterion. Agree now how learners send their record and who receives it.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">What comes next</p>
+    <h2>Next stop: Intermediate, when you can do four things</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>Ready to move on</b><p>Find, create, link and transition a work item.</p></div>
+        <div class="card" style="--c:var(--go)"><b>Direct entry</b><p>Already fluent? Show those four tasks in the M8 capstone.</p></div>
+        <div class="card" style="--c:var(--violet)"><b>Rovo enablement</b><p>Your M6–M8 evidence feeds your organization's Rovo decision.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Intermediate covers the Golden Template workshop, refinement, estimation, JQL and planning. Experienced users can use the Module 8 capstone as their direct-entry check. The Rovo evidence stays relevant whichever Jira course comes next.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Before you land</p>
+    <h2>Questions before you land?</h2>
+    <div class="body">
+      <p class="lede">Keep the cheat sheet beside Jira. Every key from today still works on the training site.</p>
+      <p class="small"><a href="cheatsheet.html">Cheat sheet</a> · <a href="reference.html">Reference sheets</a> · <a href="evidence.html">My completion record</a></p>
+    </div>
+    <aside class="notes"><p>Take questions. Remind learners that CRW stays read-only and that seats are reset before the next cohort: learner-created work is relabelled, nothing is deleted. Thank the room and ask for one sentence on what to change.</p></aside>
+  </section>
+
+</main>
+<script src="assets/deck/deck.js?v=1"></script>
+</body>
+</html>

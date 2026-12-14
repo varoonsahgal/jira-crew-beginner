@@ -7,7 +7,7 @@
 <meta name="description" content="Module 1 of Getting to Know Jira and Rovo: find a space, board, backlog and work item, follow a Story to its parent and blocker, and explain the current handoff.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .jmap { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin: 16px 0 10px; }
@@ -58,7 +58,7 @@
     <div class="eyebrow">Module 1 of 8 · Session 1 · Find and structure the work</div>
     <h1>Navigate Jira</h1>
     <p class="lede">Find the Story everyone is asking about, follow it to its parent and its blocker, and say who needs to act next.</p>
-    <div class="meta-row"><span class="chip">35 min</span><span class="chip">15 min practice</span><span class="chip gold">Lab: Find the missing Story</span></div>
+    <div class="meta-row"><span class="chip">35 min</span><span class="chip">15 min practice</span><span class="chip gold">Lab: Find the missing Story</span><a class="chip navy slides-chip" href="slides.html#m1">▶ Slides</a></div>
   </div>
 </section>
 
@@ -85,7 +85,14 @@
       </div>
       <ul class="topics" aria-label="Topics"><li>Work item keys</li><li>Activity</li><li>Filters</li><li>Workflow status</li><li>Linked records</li><li>Spaces, teams and boards</li><li>Company-managed and team-managed spaces</li><li>Service-request handoff</li></ul>
 
-      <div class="callout captain"><strong>Welcome aboard</strong><p>This first module is all about finding your way. You don't create anything in Jira yet, so you can't break anything. By the end you will have tracked down a real Story from nothing more than a vague message, which is most of what people do in Jira every day.</p></div>
+      <p class="one-thing"><span>Remember one thing</span>When work seems to be missing, open it by its key: a board only shows what its filter selects.</p>
+
+      <div class="chat-msg" data-initials="CS" style="--c:#0f766e">
+        <p class="chat-head"><b>Crew scheduler</b><span>Ops desk · 07:10</span></p>
+        <p>Third call this morning about submitting swaps straight from the trip board. Someone on the team says that story is “stuck”. I don't have a key or a link, and I don't know who to chase. Can you find it and tell me who we're waiting on?</p>
+      </div>
+
+      <div class="callout captain"><strong>Welcome aboard</strong><p>This first module is all about finding your way. You don't create anything in Jira yet, so you can't break anything. By the end you will have tracked down the scheduler's Story from nothing more than a vague message, which is most of what people do in Jira every day.</p></div>
 
       <article class="lesson" id="l1">
         <h2><span class="lesson-code">M1.1</span> Spaces, boards, backlogs and work items</h2>
@@ -106,8 +113,16 @@
         </div>
         <div class="decode-out" id="key-out" aria-live="polite"></div>
 
+        <div class="quick-check solo" data-id="m1-l1-a">
+          <div class="q"><p class="prompt">The Swap Squad hands <code>CRW-25</code> to the Alerts Squad by changing its Team field. What happens to its key?</p><div class="opts">
+            <button class="opt" type="button" data-right>It stays CRW-25: the key comes from the space.</button>
+            <button class="opt" type="button" data-hint="ALR is a team code used in sprint names, not a space key. Keys come from the space.">It becomes ALR-25, to match the new team's code.</button>
+            <button class="opt" type="button" data-hint="Numbers belong to the space, not to a team.">It gets the next free number on the Alerts Squad's list.</button>
+          </div><div class="why">Team is a separate field. The key is the space key plus a number, so <code>CRW-25</code> stays <code>CRW-25</code> and every link to it keeps working.</div></div>
+        </div>
+
         <h3 style="margin-top:26px">Teams and boards in the reference space</h3>
-        <p>A <b>team</b> is a group of people, recorded in the <b>Team</b> field on each work item. A space can hold work for several teams. In CRW, the <b>Swap Squad</b> (SWP) and the <b>Alerts Squad</b> (ALR) each have two boards, and a fifth board shows the big-picture work.</p>
+        <p>A <b>team</b> is a group of people, recorded in the <b>Team</b> field on each work item. A space can hold work for several teams. In CRW, the <b>Swap Squad</b> (SWP) and the <b>Alerts Squad</b> (ALR) each have two boards, and a fifth board shows the big-picture work. Some boards work in <b>sprints</b>: fixed two-week periods in which a team commits to finishing a set of work.</p>
         <div class="table-wrap"><table class="data">
           <thead><tr><th scope="col">Board</th><th scope="col">Type</th><th scope="col">Shows</th><th scope="col">Open</th></tr></thead>
           <tbody>
@@ -120,10 +135,30 @@
         </table></div>
         <p>Module 4 explains why each team has two boards. For now, remember: <b>the board is not where the work lives</b>. The work lives in the space; a board is a window onto it, chosen by a <b>filter</b> (a saved search that picks which items to show). That is why one work item can appear on two boards, or on none.</p>
 
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>The space holds the work; each board is a filtered window</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node key" style="--c:#061a40"><small>Space</small><em>CRW</em><span>Holds every work item: CRW-1, CRW-25, CRW-29…</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#e9a400"><small>Filter</small><em>picks</em><span>A saved search decides which items a board shows</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>Boards</small><em>5</em><span>60 and 61 (Swap Squad), 62 and 63 (Alerts Squad), 64 (Initiatives and Epics)</span></div>
+          </div>
+          <p class="pic-cap">Change a board's filter and the board changes; the work items don't move. That's why <b>one item can appear on two boards, or on none</b>.</p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m1-l1-b">
+          <div class="q"><p class="prompt">You edit <code>CRW-25</code>'s summary while viewing it on board 60. What does someone opening <code>CRW-25</code> from its link see?</p><div class="opts">
+            <button class="opt" type="button" data-right>The new summary: there's one record, shown on every board.</button>
+            <button class="opt" type="button" data-hint="A board is a window onto the space, not a copy of the work.">The old summary, because each board keeps its own copy.</button>
+            <button class="opt" type="button" data-hint="Boards don't hold separate versions. Every view reads the same record.">The new summary, but only on board 60 until the sprint ends.</button>
+          </div><div class="why">There is only ever one <code>CRW-25</code>. Boards, backlogs and links are all views of the same record, so a change shows everywhere at once.</div></div>
+        </div>
+
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/jira/software/c/projects/CRW/boards/60/backlog</span></div>
           <img src="assets/img/crw-backlog.jpg" alt="The SWP - Sprint Execution backlog: the active sprint SWP-2026.q4.4 with five work items totalling 18 story points, and the next sprint SWP-2026.q4.5 below it" loading="lazy"></div>
-          <figcaption>The backlog view of board 60. The top box is the active sprint <code>SWP-2026.q4.4</code> with five items; the numbers 5 / 13 / 0 split its 18 story points into not started, in progress and done. Future sprints and unplanned work sit below.</figcaption>
+          <figcaption>The backlog view of board 60. The top box is the active sprint <code>SWP-2026.q4.4</code> with five items; the numbers 5 / 13 / 0 split its 18 story points (the team's estimate of size, covered in Module 2) into not started, in progress and done. Future sprints and unplanned work sit below.</figcaption>
         </figure>
 
         <div class="callout tip"><strong>Company-managed or team-managed?</strong><p>Look at the address bar. CRW's board address contains <code>/jira/software/<b>c</b>/projects/CRW/</code>. The <code>c</code> means <b>company-managed</b>: Jira administrators configure its work types, fields and workflow, and other spaces can share them. A <b>team-managed</b> space (no <code>/c/</code>) is configured by its own team, so its fields and statuses can differ. Both spaces you use in this course, CRW and CRP, are company-managed, which is why they behave the same.</p></div>
@@ -154,7 +189,8 @@
 
       <article class="lesson" id="l2">
         <h2><span class="lesson-code">M1.2</span> Reading a work item</h2>
-        <p>Open any work item and you see the same layout: what the work is on the left, who and when on the right, and the history underneath. Here is <code>CRW-25</code>, the Story you will hunt down in the lab.</p>
+        <p>You can now tell a space from a board. Next, open the work itself: most questions you'll get (“Where is it?”, “Who has it?”, “Why is it stuck?”) are answered on the work item.</p>
+        <p>Every work item has the same layout: what the work is on the left, who and when on the right, and the history underneath. Here is <code>CRW-25</code>, the Story you will hunt down in the lab.</p>
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/browse/CRW-25</span></div>
           <img src="assets/img/crw-25-story.jpg" alt="Work item CRW-25 Submit a swap request from the trip board: breadcrumb showing parent CRW-3, a flag, status Development, Team Swap Squad, sprint SWP-2026.q4.4, fix version and acceptance criteria" loading="lazy"></div>
@@ -179,6 +215,25 @@
           <figcaption>Scroll down on <code>CRW-25</code> to <b>Linked work items</b>: it <b>is blocked by</b> <code>CRW-46</code> “Rules vendor sandbox credentials not issued”. A link always reads in both directions: <code>CRW-46</code> shows that it <b>blocks</b> <code>CRW-25</code>.</figcaption>
         </figure>
 
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Go up for the parent, sideways for the blocker</b></figcaption>
+          <div class="pic-stack">
+            <div style="--i:0;--c:#061a40"><b>CRW-1 · Initiative</b><span>Crew Self-Service 2027: the business goal</span></div>
+            <div style="--i:1;--c:#1a5fd6"><b>CRW-3 · Epic</b><span>Shift Swap Self-Service: the capability. CRW-25's breadcrumb points here.</span></div>
+            <div class="key" style="--i:2;--c:#138a5e"><b>CRW-25 · Story</b><span>Submit a swap request from the trip board · Development · flagged</span></div>
+            <div style="--i:2;--c:#d6203a"><b>CRW-46 · Impediment</b><span>Same level, not a parent: a linked item that <em>blocks</em> CRW-25</span></div>
+          </div>
+          <p class="pic-cap">The breadcrumb answers <b>“what is this part of?”</b> Linked work items answer <b>“what is it waiting for?”</b> (An Impediment is a blocker the team can't remove itself; Module 2 covers every work type.)</p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m1-l2-a">
+          <div class="q"><p class="prompt">On <code>CRW-25</code>, the breadcrumb above the summary shows <code>CRW-3</code>. What does clicking it open?</p><div class="opts">
+            <button class="opt" type="button" data-right>CRW-3, the Epic that CRW-25 belongs to</button>
+            <button class="opt" type="button" data-hint="Here the breadcrumb shows the parent, not your browsing history.">The work item you had open just before CRW-25</button>
+            <button class="opt" type="button" data-hint="Blockers show under Linked work items. The breadcrumb only goes up.">CRW-46, the Impediment that is blocking CRW-25</button>
+          </div><div class="why">The breadcrumb climbs the hierarchy: <code>CRW-25</code> → <code>CRW-3</code> → <code>CRW-1</code>. Blockers sit sideways, under Linked work items.</div></div>
+        </div>
+
         <h3>Three quick ways to find a work item</h3>
         <ol>
           <li><b>You know the key:</b> type <code>CRW-25</code> in the search bar at the top and press Enter.</li>
@@ -186,6 +241,15 @@
           <li><b>You want a precise list:</b> use a <b>filter</b>, written in JQL (Jira Query Language). You will build your own in Module 5. Here is a taste; the <b>Run in Jira</b> button opens it on the training site.</li>
         </ol>
         <pre data-jql data-label="Find a Story by words in its summary">project = CRW AND summary ~ "trip board"</pre>
+
+        <div class="quick-check solo" data-id="m1-l2-b">
+          <div class="q"><p class="prompt">Which situation calls for a JQL filter rather than the search bar?</p><div class="opts">
+            <button class="opt" type="button" data-right>You need the same precise list every week.</button>
+            <button class="opt" type="button" data-hint="Type the key in the search bar and press Enter. It opens directly.">You know the key CRW-25 and want to open it.</button>
+            <button class="opt" type="button" data-hint="Words in the search bar find it as you type. No filter needed.">You remember the words “trip board” from a summary.</button>
+          </div><div class="why">Use the search bar for one item you can name or describe. Use a filter when you need a precise list you can run again; you'll build one in Module 5.</div></div>
+        </div>
+
         <div class="callout tip"><strong>Why the key beats a screenshot</strong><p>When you share work, share the <b>link</b> (it contains the key, for example <code>…/browse/CRW-25</code>). A link always opens the current state of the work. A screenshot is out of date the moment someone changes the status.</p></div>
 
         <aside class="takeaways" aria-label="Key takeaways">
@@ -214,7 +278,7 @@
 
       <article class="lesson" id="l3">
         <h2><span class="lesson-code">M1.3</span> The service-request handoff</h2>
-        <p>Not all work starts on a team board. Schedulers report problems through the <b>service desk</b>, which runs on <b>Jira Service Management</b>. A <b>service request</b> is a ticket raised by a requester (here, a scheduler) and handled by service agents in a service space. On the training site that space is <b>KAN · My IT Team</b>.</p>
+        <p>Everything so far started in the team's own space. Not all work does: when you're asked “has anyone picked up my problem?”, the answer is often in two places. Schedulers report problems through the <b>service desk</b>, which runs on <b>Jira Service Management</b>. A <b>service request</b> is a ticket raised by a requester (here, a scheduler) and handled by service agents in a service space. On the training site that space is <b>KAN · My IT Team</b>.</p>
         <p>When the agent finds the problem needs a delivery team, they <b>hand it off</b>: they create or link a work item in the team's space and keep the service request open so the requester stays informed. Two records, two owners, one link between them.</p>
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/browse/KAN-4</span></div>
@@ -224,6 +288,14 @@
         <div class="split">
           <div class="vs"><h4>Service request · KAN-4</h4><p>Owned by the service desk. Talks to the requester. Closes when the scheduler's problem is solved.</p></div>
           <div class="vs"><h4>Delivery work · CRW-29</h4><p>Owned by a delivery team. Planned into a sprint. Moves through Development, quality review and release.</p></div>
+        </div>
+
+        <div class="quick-check solo" data-id="m1-l3-a">
+          <div class="q"><p class="prompt">The Swap Squad plans the ORD home-base fix at sprint planning. Which record goes into the sprint?</p><div class="opts">
+            <button class="opt" type="button" data-right>CRW-29, the delivery item in the team's space</button>
+            <button class="opt" type="button" data-hint="KAN-4 belongs to the service desk. Teams plan their own delivery items.">KAN-4, so the scheduler can watch it move on the board</button>
+            <button class="opt" type="button" data-hint="Two records, two owners: only the delivery item goes into a sprint.">Both, so the two records stay in step</button>
+          </div><div class="why">The team plans and builds <code>CRW-29</code>. The service desk keeps <code>KAN-4</code> to talk to the scheduler, and the link lets each side see the other.</div></div>
         </div>
         <div class="callout warn"><strong>A gap to remember</strong><p>Open <a data-jira="/browse/CRW-29">CRW-29 ↗</a> and look for its <b>Team</b> field. There isn't one set. The item is in the Swap Squad's active sprint, yet the Swap Squad's board never shows it. The handoff happened, but nobody on the team can see it. You will diagnose exactly why in Module 5.</p></div>
 
@@ -289,6 +361,8 @@
             <li><b>Find your own seat.</b> Open <a data-seat-board="/backlog">your Lab {SEAT} backlog ↗</a>. Your seat epic is <span data-seat-epic></span> “L{SEAT} · Shift Swap Practice”. This is where you'll work from Module 2 onward.</li>
           </ol>
 
+          <div class="callout output"><strong>Done looks like</strong><p>The case file below shows <b>7 of 7</b>, and your learner output holds the Story link, the parent link and one sentence a colleague could forward as-is: what the Story is, where it is, what it's waiting for and who must act.</p></div>
+
           <div class="casefile" id="case">
             <div class="casefile-head"><span>CASE FILE · THE MISSING STORY</span><span>Check your findings</span></div>
             <div class="casefile-body">
@@ -304,6 +378,10 @@
           </div>
 
           <pre data-jql data-label="Check your work: what blocks the Story?">issue in linkedIssues(CRW-25, "is blocked by")</pre>
+
+          <details class="hint"><summary>Hint 1 · Where to look</summary><p>Type <em>trip board</em> in the search bar at the top of Jira, or open board 60 and look in the red <b>Blocked</b> lane at the top. The parent is the key in the breadcrumb just above the Story's summary.</p></details>
+          <details class="hint"><summary>Hint 2 · Who acts next</summary><p>The flag says the Story is stuck; the link says why. Open the item under <b>Linked work items</b> and read its description and labels: they name who the problem was escalated to and the date it's needed by. Chasing the assignee won't help if the team is waiting on someone else.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p><code>CRW-25</code>, parent <code>CRW-3</code>, Team Swap Squad, status Development, flagged, blocked by <code>CRW-46</code>. Vendor Management holds the escalation, and the team needs the credentials by 25 Nov. The Debrief below has a model one-sentence handoff.</p></details>
 
           <details class="reveal"><summary>Debrief: what a strong answer looks like</summary><div>
             <p><b>The Story:</b> <a data-jira="/browse/CRW-25">CRW-25 ↗</a> “Submit a swap request from the trip board”. Parent Epic <a data-jira="/browse/CRW-3">CRW-3 ↗</a> “Shift Swap Self-Service”, which sits under Initiative <code>CRW-1</code> “Crew Self-Service 2027”.</p>
@@ -333,28 +411,28 @@
       <section class="quiz" id="check" data-id="m1" data-pass="75" data-miles="200" style="padding:24px">
         <h2 style="margin-top:0">Checkpoint</h2>
         <div class="q"><p class="prompt">1. What is the difference between a space and a board?</p><div class="opts">
-          <button class="opt" type="button" data-right>A space holds the work items; a board is a view that shows the items its filter selects.</button>
+          <button class="opt" type="button" data-right>A space holds the work; a board shows what its filter selects.</button>
           <button class="opt" type="button">They are the same container; older screens just call it a project instead of a board.</button>
           <button class="opt" type="button">A board holds the work items; a space is a dashboard of several boards.</button>
           <button class="opt" type="button">A space is for business partners and a board is for developers.</button></div>
           <div class="why">The work lives in the space (CRW). Boards 60 to 64 are windows onto it, each chosen by a filter. That's why an item can sit in the space and still be missing from a board, like CRW-29.</div></div>
         <div class="q"><p class="prompt">2. In the key <code>CRW-25</code>, what does <code>CRW</code> tell you?</p><div class="opts">
-          <button class="opt" type="button" data-right>The space the work item belongs to.</button>
-          <button class="opt" type="button">The team that owns it.</button>
+          <button class="opt" type="button" data-right>The space it belongs to.</button>
+          <button class="opt" type="button">The team that owns and builds it.</button>
           <button class="opt" type="button">The sprint it is planned into.</button>
-          <button class="opt" type="button">Its work type.</button></div>
+          <button class="opt" type="button">Its work type, such as Story or Bug.</button></div>
           <div class="why">The first part of a key is the space key. The team is a separate field: CRW holds work for both the Swap Squad and the Alerts Squad.</div></div>
         <div class="q"><p class="prompt">3. A colleague says CRW-25 is “stuck”. Where do you look first to find out why?</p><div class="opts">
           <button class="opt" type="button" data-right>The flag and the Linked work items on CRW-25.</button>
-          <button class="opt" type="button">The Velocity report for the Swap Squad.</button>
-          <button class="opt" type="button">The order of items in the backlog.</button>
-          <button class="opt" type="button">The Fix versions field.</button></div>
+          <button class="opt" type="button">The Velocity report for the Swap Squad's last sprints.</button>
+          <button class="opt" type="button">The order of items in the board 60 backlog.</button>
+          <button class="opt" type="button">The Fix versions field on CRW-25.</button></div>
           <div class="why">The flag says “stuck” and the link says why: CRW-25 is blocked by Impediment CRW-46, the missing vendor credentials.</div></div>
         <div class="q"><p class="prompt">4. On a Scrum board, where do you see work planned for the next sprints?</p><div class="opts">
           <button class="opt" type="button" data-right>The Backlog view of the same board.</button>
-          <button class="opt" type="button">The Done column of the board.</button>
-          <button class="opt" type="button">A separate planning space.</button>
-          <button class="opt" type="button">Only in the board's Reports.</button></div>
+          <button class="opt" type="button">The Done column of the active sprint board.</button>
+          <button class="opt" type="button">A separate planning space for future sprints.</button>
+          <button class="opt" type="button">Only in the board's Reports section.</button></div>
           <div class="why">Board view shows the active sprint moving across columns. Backlog view of the same board shows the active sprint box, future sprints such as SWP-2026.q4.5, and unplanned work.</div></div>
         <div class="q"><p class="prompt">5. Service request KAN-4 was handed off to delivery work item CRW-29. What does the handoff mean?</p><div class="opts">
           <button class="opt" type="button" data-right>Service desk keeps KAN-4 for the requester; a team does the work in linked CRW-29.</button>
@@ -364,6 +442,8 @@
           <div class="why">Two records, two owners. The requester follows the service request; the team follows the delivery item. The link is what lets each side see the other.</div></div>
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
+
+      <a class="next-up" href="m2.html"><small>Next up · Module 2</small><b>Choose work types and understand ownership</b><span>You found CRW-25 and its blocker. Next, learn why one is a Story and the other an Impediment, and who owns each.</span></a>
 
       <nav class="module-nav" aria-label="Module navigation">
         <a class="prev" href="index.html"><small>Previous</small><b>Course home</b></a>
@@ -375,9 +455,9 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=2"></script>
-<script src="assets/js/widgets.js?v=2"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/widgets.js?v=3"></script>
 <script>
 (function () {
   "use strict";

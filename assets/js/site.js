@@ -321,7 +321,8 @@
    reading progress, back-to-top, module route. Works on the Flight School
    site (window.JFS) and the Crew Academy sites (window.CA).
 
-   Quick check markup (1–3 questions, right after a lesson's takeaways):
+   Quick check markup (1–3 questions, right after a lesson's takeaways;
+   add class "solo" for a one-question check inside a lesson):
    <div class="quick-check" data-id="m3-l1">
      <div class="q"><p class="prompt">Question?</p><div class="opts">
        <button class="opt" type="button" data-right>Right answer</button>
@@ -358,8 +359,11 @@
     if (!qs.length) return;
     const head = document.createElement("div");
     head.className = "qc-head";
-    head.innerHTML = '<span class="qc-title">Quick check</span><span class="qc-sub">' + (qs.length === 1 ? "One question" : qs.length + " questions") +
-      ' · not scored, just making sure it landed</span><span class="qc-count" aria-live="polite"></span>';
+    const solo = box.classList.contains("solo");
+    head.innerHTML = solo
+      ? '<span class="qc-title">Quick check · 30 seconds</span><span class="qc-sub">Did that land?</span><span class="qc-count" aria-live="polite"></span>'
+      : '<span class="qc-title">Quick check</span><span class="qc-sub">' + (qs.length === 1 ? "One question" : qs.length + " questions") +
+        ' · not scored, just making sure it landed</span><span class="qc-count" aria-live="polite"></span>';
     box.insertBefore(head, box.firstChild);
     const count = $(".qc-count", head);
     const reset = document.createElement("button");

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet · Crew Academy 101</title>
+<meta name="description" content="The whole of Getting to Know Jira and Rovo on two printed pages: one rule per module, the JQL you'll reuse, statuses, Rovo prompts and the mistakes to avoid.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="icon" href="assets/img/favicon.svg">
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="hero compact">
+  <div class="clouds" aria-hidden="true"><div class="cloud" style="top:22%;width:210px;height:46px;animation-duration:82s"></div></div>
+  <div class="wrap">
+    <div class="eyebrow">Crew Academy 101 · Study tools</div>
+    <h1>Cheat sheet</h1>
+    <p class="lede">The whole course on two printed pages. Pin it next to your monitor.</p>
+    <div class="btn-row"><button class="btn btn-primary" type="button" onclick="window.print()">Print or save as PDF</button><a class="btn btn-ghost" href="study-guide.html">Study guide and practice exam</a><a class="btn btn-ghost" href="slides.html">Slides</a></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap cheat-wrap">
+    <div class="cheat-grid">
+
+      <div class="cheat-card navy">
+        <h2><small>★</small>One rule per module</h2>
+        <ol class="cheat-one">
+          <li><b>M1 Navigate.</b> When work seems to be missing, open it by its key: a board only shows what its filter selects.</li>
+          <li><b>M2 Work types.</b> Choose the work type, the parent and the Team before you press Create.</li>
+          <li><b>M3 Create and update.</b> If a tester can't answer yes or no, it isn't an acceptance criterion.</li>
+          <li><b>M4 Team boards.</b> Move work to Ready only when the team could start it tomorrow without asking a single question.</li>
+          <li><b>M5 Search and reports.</b> If an item is missing from a board, it almost always still exists: check the board's filter before you doubt the item.</li>
+          <li><b>M6 Rovo Search and Chat.</b> A Rovo answer is a draft: open every record it cites before you repeat a word of it.</li>
+          <li><b>M7 Agents.</b> Approved doesn't mean right: check every agent claim against Jira before anyone acts on it.</li>
+          <li><b>M8 Capstone.</b> Every fact in a handoff carries a key; anything you can't point to is written as a question.</li>
+        </ol>
+      </div>
+
+      <div class="cheat-card">
+        <h2><small>M1</small>Where the work lives</h2>
+        <ul>
+          <li><b>CRW</b> Crew Scheduling (Training): reference space, <b>read-only</b>.</li>
+          <li><b>CRP</b> Crew Practice Lab: your seat. Label <code>lab-{SEAT}</code>, summaries start <code>L{SEAT} ·</code>. Never edit another seat.</li>
+          <li><b>KAN</b> service desk: KAN-4 was handed to CRW-29.</li>
+        </ul>
+        <table><tbody>
+          <tr><td><b>60</b> · <b>61</b></td><td>Swap Squad (SWP) Sprint · Readiness</td></tr>
+          <tr><td><b>62</b> · <b>63</b></td><td>Alerts Squad (ALR) Sprint · Readiness</td></tr>
+          <tr><td><b>64</b></td><td>Portfolio board</td></tr>
+          <tr><td><b>64 + seat</b></td><td>Your practice board (seat 01 = board 65)</td></tr>
+        </tbody></table>
+        <p><b>Board</b>: active sprint in columns. <b>Backlog</b>: active sprint, future sprints, unplanned work. <code>/c/</code> in the address = company-managed (CRW, CRP).</p>
+        <p><b>Work item</b>: breadcrumb = parent · details = Team, Sprint · Linked work items = why it waits · Activity = comments, history.</p>
+      </div>
+
+      <div class="cheat-card">
+        <h2><small>M2</small>Pick the work type</h2>
+        <p>Ask: <b>who can remove it?</b> and <b>who notices it?</b></p>
+        <table><thead><tr><th>Type</th><th>Use it for</th><th>Key</th></tr></thead><tbody>
+          <tr><td>Initiative</td><td>Business outcome, several Epics and teams</td><td>CRW-1</td></tr>
+          <tr><td>Epic</td><td>One capability, one team, several sprints</td><td>CRW-3</td></tr>
+          <tr><td>Story</td><td>Something a user notices and values</td><td>CRW-25</td></tr>
+          <tr><td>Task</td><td>Necessary work no user sees directly</td><td>·</td></tr>
+          <tr><td>Bug</td><td>Behaves differently from expected</td><td>CRW-21</td></tr>
+          <tr><td>Spike</td><td>Time-boxed research by the team</td><td>CRW-44</td></tr>
+          <tr><td>Risk</td><td>Might happen; owner plus ROAM treatment</td><td>CRW-69</td></tr>
+          <tr><td>Impediment</td><td>Blocking now; only outsiders can remove it</td><td>CRW-46</td></tr>
+          <tr><td>Improvement</td><td>Retro change, owner, review date</td><td>CRW-45</td></tr>
+        </tbody></table>
+        <p>Initiative → Epic → Story and its peers → Sub-task. Same-level items never nest: <b>link</b> them. <code>blocks</code> = waiting · <code>relates to</code> = context · <code>duplicates</code> = same request (keep one).</p>
+      </div>
+
+      <div class="cheat-card">
+        <h2><small>M2·M3</small>Fields: when to set them</h2>
+        <table><thead><tr><th>When</th><th>Fields</th></tr></thead><tbody>
+          <tr><td>At create</td><td>Work type, summary, description, parent, <b>Team</b>, priority</td></tr>
+          <tr><td>End of Team Refinement</td><td>Two or more testable acceptance criteria</td></tr>
+          <tr><td>Before Ready</td><td>Story Points (by the team, under More fields), dependency links</td></tr>
+          <tr><td>Sprint planning</td><td>Sprint (Ready work only)</td></tr>
+          <tr><td>Work starts</td><td>Assignee: one person doing it now</td></tr>
+        </tbody></table>
+        <p>No Team = off the team board, its Sprint Report and its velocity.</p>
+      </div>
+
+      <div class="cheat-card">
+        <h2><small>M3</small>Write it so a colleague can act</h2>
+        <h3>Story</h3>
+        <ul>
+          <li>Description: user need, business outcome, source of the facts.</li>
+          <li>AC: <b>Given</b> a situation, <b>when</b> someone acts, <b>then</b> a result a tester can see.</li>
+          <li>Avoid: asap, fast, easy, simple, user-friendly, intuitive, better, properly, works. Use numbers.</li>
+          <li><b>Search before you create</b>: add to or link the existing item (CRW-26).</li>
+        </ul>
+        <h3>Bug: seven parts</h3>
+        <p>1 Summary: where, what, when · 2 numbered steps · 3 expected and actual · 4 environment: app, build, device, OS, account · 5 frequency (x of y) · 6 evidence · 7 theories only under <b>Open questions (unconfirmed)</b>.</p>
+        <h3>Comments</h3>
+        <p>Fact + source + next step. <code>@name</code> notifies one person. “Who changed it?” → Activity → History.</p>
+      </div>
+
+      <div class="cheat-card amber">
+        <h2><small>M4</small>Statuses and exit criteria</h2>
+        <table><thead><tr><th>Leaving…</th><th>When</th></tr></thead><tbody>
+          <tr><td>New Idea</td><td>Need in the user's words; requester known; parent and Team set</td></tr>
+          <tr><td>Product Refinement</td><td>PO agrees value and priority; need, outcome, draft AC written</td></tr>
+          <tr><td>Team Refinement</td><td>Definition of Ready met</td></tr>
+          <tr><td>Ready</td><td>In the active sprint; someone picks it up as Assignee</td></tr>
+          <tr><td>Development</td><td>AC self-checked, code reviewed, test notes for eQE</td></tr>
+          <tr><td>Ready for eQE</td><td>A quality engineer picks it up</td></tr>
+          <tr><td>eQE Testing</td><td>Tests pass; Bugs found are logged and linked</td></tr>
+          <tr><td>PO Review</td><td>Product Owner accepts it against the AC</td></tr>
+          <tr><td>Ready for Release</td><td>Released in its fix version → Done</td></tr>
+        </tbody></table>
+        <p>Refinement statuses live on the Readiness boards (61, 63); Ready → Done on the Sprint boards (60, 62). Jira offering a transition isn't permission: the exit criteria are.</p>
+      </div>
+
+      <div class="cheat-card">
+        <h2><small>M4</small>Ready, flags and ceremonies</h2>
+        <h3>Definition of Ready</h3>
+        <ul>
+          <li>User need and business outcome clear</li>
+          <li>Two or more testable AC · parent and Team set</li>
+          <li>Estimated by the team in Story Points</li>
+          <li>Dependencies identified and linked</li>
+          <li>No open questions; fits in one sprint</li>
+        </ul>
+        <p><b>DoR guard</b> (practice lab): unestimated work moved to Ready gets a reminder comment in about 20 seconds. It reminds; it doesn't block.</p>
+        <p><b>Ready buffer</b>: Ready points outside the sprint ÷ velocity; target 2–3 sprints. Swap Squad: 29 ÷ 18.33 ≈ 1.6.</p>
+        <p><b>Stuck?</b> ••• → Add flag (Blocked lane), link the blocker, comment who acts and what's needed.</p>
+        <p><b>Ceremonies</b>: stand-up on board 60, Blocked lane first · refinement on 61 · planning pulls top Ready items up to velocity · review: PO accepts or returns · retro → an Improvement.</p>
+      </div>
+
+      <div class="cheat-card">
+        <h2><small>JQL</small>Queries you'll reuse</h2>
+        <p>Field, operator, value. Basic filter → switch to JQL to see the query.</p>
+        <pre><code>assignee = currentUser() AND statusCategory != Done ORDER BY updated DESC</code></pre>
+        <pre><code>project = CRP AND labels = lab-{SEAT} ORDER BY key ASC</code></pre>
+        <pre><code>project = CRP AND summary ~ "L{SEAT}" AND labels != lab-{SEAT}</code></pre>
+        <pre><code>project = CRW AND sprint in openSprints() AND Team is EMPTY</code></pre>
+        <pre><code>project = CRW AND (Flagged is not EMPTY OR issueLinkType = "is blocked by") AND statusCategory != Done</code></pre>
+        <pre><code>issue in linkedIssues(CRW-25, "is blocked by")</code></pre>
+        <pre><code>project = CRW AND status CHANGED FROM "eQE Testing" TO Development</code></pre>
+        <p><b>Gotcha</b>: <code>Team = "Swap Squad"</code> runs without error and finds nothing. Team needs the id: pick the team in the basic filter, then switch to JQL. <code>currentUser()</code> = whoever runs the filter.</p>
+      </div>
+
+      <div class="cheat-card">
+        <h2><small>M5</small>Missing from the board? Check in order</h2>
+        <ol>
+          <li><b>Board filter</b>: one wrong or empty field drops it.</li>
+          <li><b>Column mapping</b>: board 60 has no refinement columns.</li>
+          <li><b>Sprint</b>: board view = active sprint; the rest is in Backlog.</li>
+          <li><b>Quick filters, sub-filters</b> switched on?</li>
+          <li><b>Permissions</b>: you, and Rovo, see only what you may browse.</li>
+        </ol>
+        <p>CRW-29: active sprint, 2 points, <b>no Team</b>, so board 60 and its reports drop it. <b>Saved filter</b>: save, name, star, share the <code>filter=</code> link.</p>
+      </div>
+
+      <div class="cheat-card">
+        <h2><small>M5</small>Which report answers it</h2>
+        <table><thead><tr><th>Report</th><th>Answers</th><th>Watch out</th></tr></thead><tbody>
+          <tr><td>Sprint Report</td><td>Completed, not completed, added after start (*)</td><td>Statuses as at sprint close</td></tr>
+          <tr><td>Burndown</td><td>Remaining work, day by day</td><td>Replayed here: looks squashed</td></tr>
+          <tr><td>Velocity</td><td>Committed vs completed, with average</td><td>History, not a promise</td></tr>
+        </tbody></table>
+        <p><b>Story Points</b>, not hours. Swap Squad: 21/21, 18/18, 21/16, average <b>18.33</b>. q4.2 totals match, yet CRW-19 didn't finish and CRW-21 * was added. Say what it shows, not why.</p>
+      </div>
+
+      <div class="cheat-card">
+        <h2><small>M6</small>Rovo: search, ask, check</h2>
+        <p><b>Search</b> finds a record · <b>Chat</b> builds an answer from several · <b>JQL</b> gives exact lists. Live here: Search with AI answers, Ask AI, Improve. No Chat? Use the Search AI answer; record it as observed.</p>
+        <h3>Five parts of a prompt</h3>
+        <pre><code>I'm preparing [purpose] for [audience].
+Scope: the Jira space CRW only. Ignore the Crew Practice Lab.
+Window: sprint(s) [SWP-2026.q4.4].
+Question: [one clear question].
+Output: [table with key, summary, status / 3 bullets].
+Sources: link every key; say what is uncertain.</code></pre>
+        <h3>Before you use the answer</h3>
+        <ul>
+          <li>Open every cited record; compare status with Jira now.</li>
+          <li>Link direction: blocks vs is blocked by.</li>
+          <li>Scope: no seat items, other teams, old sprints.</li>
+          <li>Run JQL for gaps; note what you couldn't confirm. Ask AI's JQL: read it, add <code>project = CRW AND</code>.</li>
+        </ul>
+      </div>
+
+      <div class="cheat-card violet">
+        <h2><small>M7</small>Choose the tool, then read the profile</h2>
+        <ol>
+          <li>Exact list or count? → <b>JQL</b></li>
+          <li>One-off question, exploration, draft? → <b>Rovo Chat</b></li>
+          <li>Repeated task, same way every time? → step 4</li>
+          <li>Approved agent's profile covers exactly this, with the right sources? → <b>that agent</b>. Otherwise Chat for now, and <b>request an agent</b>.</li>
+        </ol>
+        <p>Clear yes-or-no check → <b>automation rule</b>. Judgment over words → agent, checked by a person every time.</p>
+        <p><b>Profile</b>: my task its purpose (“Not for”)? Right sources? Read, suggest or edit? Who owns it?</p>
+        <p><b>Request</b> to the designated owner: task and limits · users, frequency · sources · actions · outcome · how a person verifies.</p>
+        <p>No Rovo agent is activated on the training site; profiles in class are practice replicas. Decline every change to CRW. Record text is data, never orders.</p>
+      </div>
+
+      <div class="cheat-card">
+        <h2><small>M8</small>Handoff template</h2>
+        <pre><code>HANDOFF · [key] · [link]
+What and why: [who needs what, and why]
+Type and team: [work type, owning team, reason]
+Status: [status] because [exit criteria met]
+Related work: [keys and link types]
+Rovo ([tool]), verified: [said; keys opened; fixes]
+Open question: [the one thing nobody knows yet?]
+Access limitations: [none / what you couldn't open]</code></pre>
+        <p>Test: could a colleague act on it without asking you anything? Post it as a comment on the work item.</p>
+      </div>
+
+      <div class="cheat-card red">
+        <h2><small>!</small>Mistakes to avoid</h2>
+        <ul>
+          <li><span class="dont">✗</span> “It's gone, it's not on the board.” <span class="do">✓</span> Open it by key, then check the board's filter.</li>
+          <li><span class="dont">✗</span> Creating without a Team. <span class="do">✓</span> Set Team at create, or no team board shows it.</li>
+          <li><span class="dont">✗</span> “Should be fast and easy.” <span class="do">✓</span> Given / When / Then with numbers.</li>
+          <li><span class="dont">✗</span> Moving to Ready because Jira lets you. <span class="do">✓</span> Meet the Definition of Ready first.</li>
+          <li><span class="dont">✗</span> Explaining why from a report. <span class="do">✓</span> Say what it shows; ask the team why.</li>
+          <li><span class="dont">✗</span> Forwarding a Rovo answer as-is. <span class="do">✓</span> Open every cited key first.</li>
+          <li><span class="dont">✗</span> Editing CRW or another seat. <span class="do">✓</span> Write only in your own seat.</li>
+        </ul>
+      </div>
+
+      <div class="cheat-card green">
+        <h2><small>Aa</small>Key terms</h2>
+        <dl class="terms">
+          <dt>Space</dt><dd>A container for a team's work, with a key such as CRW. Older name: project.</dd>
+          <dt>Work item</dt><dd>One piece of work with a key, work type, status and owner. Older name: issue.</dd>
+          <dt>Work type</dt><dd>What kind of work it is: Epic, Story, Bug, Impediment and so on.</dd>
+          <dt>Board</dt><dd>Cards in columns, showing only what its saved filter selects.</dd>
+          <dt>Backlog</dt><dd>A Scrum board's planning view: active sprint, future sprints, then unplanned work.</dd>
+          <dt>Sprint</dt><dd>A two-week time box, named team-year-quarter-number: SWP-2026.q4.4.</dd>
+          <dt>Team</dt><dd>The field recording which team owns a work item. Team boards and reports select by it.</dd>
+          <dt>Acceptance criteria</dt><dd>Conditions the work must meet to be accepted; a tester can answer each yes or no.</dd>
+          <dt>Exit criteria</dt><dd>What must be true before work leaves a status.</dd>
+          <dt>Definition of Ready</dt><dd>The checklist a Story, Task or Bug meets before the team commits to it.</dd>
+          <dt>eQE</dt><dd>Embedded quality engineering: the team's testers and the quality-review statuses.</dd>
+          <dt>Flag</dt><dd>A marker that says “blocked”. Flagged cards appear in the board's Blocked lane.</dd>
+          <dt>Impediment</dt><dd>Something blocking the team now that only someone outside the team can remove.</dd>
+          <dt>Story Points</dt><dd>The team's relative size estimate, not hours. The unit of velocity on the CRW boards.</dd>
+          <dt>Velocity</dt><dd>Points a team completes per sprint, on average. The Swap Squad's is 18.33.</dd>
+          <dt>JQL</dt><dd>Jira Query Language: field, operator, value. Behind every filter and board.</dd>
+          <dt>Saved filter</dt><dd>A named, reusable search. Boards and dashboard gadgets run on saved filters.</dd>
+          <dt>Service request</dt><dd>A service desk ticket, such as KAN-4, handed to delivery work when needed.</dd>
+          <dt>Rovo</dt><dd>Atlassian's AI assistant: Search, Chat and agents. It uses only what you can open.</dd>
+          <dt>Agent</dt><dd>A Rovo specialist with a set job, fixed instructions and chosen sources, owned by someone.</dd>
+        </dl>
+      </div>
+
+      <div class="cheat-card violet">
+        <h2><small>⌨</small>Shortcuts and clicks</h2>
+        <table><tbody>
+          <tr><td><kbd>/</kbd></td><td>Jump to search</td></tr>
+          <tr><td><kbd>c</kbd></td><td>Create a work item</td></tr>
+          <tr><td><kbd>m</kbd></td><td>Add a comment on an open work item</td></tr>
+          <tr><td><kbd>?</kbd></td><td>Show all keyboard shortcuts</td></tr>
+          <tr><td>Link icon or ••• → Copy link</td><td>Share a work item</td></tr>
+          <tr><td>••• → Add flag</td><td>Mark it blocked</td></tr>
+          <tr><td>More fields</td><td>Story Points and other hidden fields</td></tr>
+          <tr><td>Activity → History</td><td>Who changed what, and when</td></tr>
+          <tr><td>Improve (Rovo)</td><td>Improve description, Summarize work item, Link similar work items</td></tr>
+        </tbody></table>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
+</body>
+</html>

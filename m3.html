@@ -7,7 +7,7 @@
 <meta name="description" content="Module 3 of Getting to Know Jira and Rovo: create a Story another person can act on, repair a Bug report, and update work with comments, links and an allowed transition.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .bad-good { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; margin: 14px 0 20px; }
@@ -67,7 +67,7 @@
     <div class="eyebrow">Module 3 of 8 · Session 1 · Create work the team can use</div>
     <h1>Create and update everyday work</h1>
     <p class="lede">Turn “swap thing broken again??” into a Story a colleague can pick up without asking you a single question.</p>
-    <div class="meta-row"><span class="chip">55 min</span><span class="chip">30 min practice</span><span class="chip gold">Lab: Repair an unusable request</span></div>
+    <div class="meta-row"><span class="chip">55 min</span><span class="chip">30 min practice</span><span class="chip gold">Lab: Repair an unusable request</span><a class="chip navy slides-chip" href="slides.html#m3">▶ Slides</a></div>
   </div>
 </section>
 
@@ -96,6 +96,13 @@
       </div>
       <ul class="topics" aria-label="Topics"><li>Summary</li><li>Description</li><li>Acceptance criteria</li><li>Priority</li><li>Assignee and Reporter</li><li>Team</li><li>Estimate</li><li>Versions, components, labels, due dates</li><li>Dependency links</li><li>Bug reproduction and environment</li><li>Comments and activity</li><li>Allowed transitions</li></ul>
 
+      <p class="one-thing"><span>Remember one thing</span>If a tester can't answer yes or no, it isn't an acceptance criterion.</p>
+
+      <div class="chat-msg" data-initials="PO" style="--c:#0f766e">
+        <p class="chat-head"><b>Product Owner</b><span>Swap Squad · 08:15</span></p>
+        <p>Two items from the ops desk are sitting in every seat: “swap thing broken again??” and a Bug whose whole description is “Doesn't work.” Nobody can start either. I've got call notes from the scheduler and a tester. Turn them into a Story and a Bug the team can build from, without anyone having to ask me a question.</p>
+      </div>
+
       <article class="lesson" id="l1">
         <h2><span class="lesson-code">M3.1</span> The anatomy of a usable Story</h2>
         <p>The test of a good work item is simple: <b>could a colleague pick it up tomorrow without messaging you?</b> Here is the request sitting in your seat right now, next to what the team actually needs.</p>
@@ -113,11 +120,40 @@
             <ol><li>Given two trips on different fleets, when the crew member submits the swap, then the screen shows “Not accepted: both trips must be on the same fleet”.</li><li>Given a request that was not accepted, when the crew member opens it from My swaps, then the same reason is shown.</li></ol>
           </div>
         </div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>A request becomes a Story in three moves</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node dim" style="--c:#d6203a"><small>Request</small><em>1 line</em><span>“swap thing broken again??”</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>Facts</small><em>4</em><span>who, where, when, what: from a call with the scheduler</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Story</small><em>✓</em><span>user need, business outcome, testable acceptance criteria</span></div>
+          </div>
+          <p class="pic-cap">No tool can skip the middle box: <b>the facts come from the requester.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m3-l1-a">
+          <div class="q"><p class="prompt">The requester can't say which screen failed. What do you write in the Story?</p><div class="opts">
+            <button class="opt" type="button" data-right>An open question, plus a comment asking them</button>
+            <button class="opt" type="button" data-hint="A guess becomes a “fact” the moment someone else reads it.">Your best guess at the screen, so the Story looks complete</button>
+            <button class="opt" type="button" data-hint="Nothing in the record tells Rovo which screen failed either.">Ask Rovo to work out the missing screen name for you</button>
+          </div><div class="why">Unknowns stay visible as questions until the requester answers. A guess written as fact sends a developer to the wrong screen.</div></div>
+        </div>
+
         <p>A usable Story has three parts. Each answers a question the team will otherwise have to chase you for.</p>
         <div class="formula">
           <div><b>User need</b><p>Who wants what, and why? “As a <i>role</i>, I can <i>action</i>, so that <i>benefit</i>.”</p></div>
           <div><b>Business outcome</b><p>What changes for the organization when it's done? This is how the Product Owner prioritises.</p></div>
           <div><b>Acceptance criteria</b><p>How will everyone know it's done? Observable results a tester can check. Two at least.</p></div>
+        </div>
+
+        <div class="quick-check solo" data-id="m3-l1-b">
+          <div class="q"><p class="prompt">A Story has a clear user need and two testable AC, but no business outcome. Who struggles most?</p><div class="opts">
+            <button class="opt" type="button" data-right>The Product Owner, deciding its priority</button>
+            <button class="opt" type="button" data-hint="Testable AC stand on their own. The outcome is about value, not testing.">The tester, checking the acceptance criteria</button>
+            <button class="opt" type="button" data-hint="The user need and the AC tell the developer what to build.">The developer, starting to build it</button>
+          </div><div class="why">The business outcome says what changes for the organization. That's how the Product Owner weighs this Story against everything else.</div></div>
         </div>
         <h3>What makes an acceptance criterion testable</h3>
         <p><b>Acceptance criteria</b> (AC) are the conditions the work must meet to be accepted. A tester should be able to check each one and say yes or no. The <b>Given / When / Then</b> pattern helps: <i>Given</i> a situation, <i>when</i> someone does something, <i>then</i> they see a specific result.</p>
@@ -153,7 +189,7 @@
 
       <article class="lesson" id="l2">
         <h2><span class="lesson-code">M3.2</span> Fields that travel with the work</h2>
-        <p>Jira only insists on three fields, marked with a red asterisk in the Create dialog: space, work type and summary. Your team's conventions ask for more, because the next person needs them. Less common fields hide under <b>More fields</b> in the Create dialog.</p>
+        <p>A good description is half the job. Fields carry the rest, because boards, filters and reports read fields, not prose. Jira only insists on three fields, marked with a red asterisk in the Create dialog: space, work type and summary. Your team's conventions ask for more, because the next person needs them. Less common fields hide under <b>More fields</b> in the Create dialog.</p>
         <div class="table-wrap"><table class="data">
           <thead><tr><th scope="col">Field</th><th scope="col">What to put in it</th><th scope="col">In your lab Story</th></tr></thead>
           <tbody>
@@ -172,7 +208,33 @@
             <tr><td><b>Linked work items</b></td><td>Dependencies (<em>is blocked by</em>) and context (<em>relates to</em>).</td><td>Blocked by your seat's Bug; relates to the original Task</td></tr>
           </tbody>
         </table></div>
+
+        <div class="quick-check solo" data-id="m3-l2-a">
+          <div class="q"><p class="prompt">The Create dialog lets you save with just space, work type and summary. Is that Story finished?</p><div class="opts">
+            <button class="opt" type="button" data-right>No: that's Jira's minimum, not your team's</button>
+            <button class="opt" type="button" data-hint="The asterisks show what Jira needs to save, not what the next person needs.">Yes: Jira marks every needed field with a red asterisk</button>
+            <button class="opt" type="button" data-hint="Parent, Team and label belong at create, or the item misses the team's boards.">Yes: the team fills in everything else at sprint planning</button>
+          </div><div class="why">Jira needs only three fields to save. Your team's conventions add the description, parent, Team and label, because boards, filters and the next person rely on them.</div></div>
+        </div>
+
         <div class="callout warn"><strong>Labels are spelled, not chosen</strong><p>Your seat board shows only items labelled exactly <code>lab-{SEAT}</code>. Capital letters don't matter (Jira matches labels regardless of case), but spelling does: type <code>lab-{SEAT}-swaps</code> or <code>lab{SEAT}</code> and the item vanishes from your board. One of your 16 seat items already has that problem; you'll find it in Module 5.</p></div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Capitals don't matter. Every other character does.</b></figcaption>
+          <div class="pic-vs">
+            <div class="bad"><b>Missing from the lab-07 board</b><ul><li><code>lab-07-swaps</code>: extra characters</li><li><code>lab07</code>: no dash</li><li><code>lab-7</code>: no zero</li></ul></div>
+            <div class="good"><b>On the lab-07 board</b><ul><li><code>lab-07</code>: exact match</li><li><code>LAB-07</code>: label matching ignores case</li><li><code>Lab-07</code>: same label again</li></ul></div>
+          </div>
+          <p class="pic-cap">The seat board's filter says <code>labels = lab-07</code>. It matches the spelling of the label, <b>never what you meant</b>.</p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m3-l2-b">
+          <div class="q"><p class="prompt">You typed the label <code>LAB-07</code> in capitals. Your seat board filters on <code>lab-07</code>. What happens?</p><div class="opts">
+            <button class="opt" type="button" data-right>It shows on the board: matching ignores case</button>
+            <button class="opt" type="button" data-hint="Jira matches labels regardless of case. Spelling is what counts.">It's hidden: labels must match exactly, capitals too</button>
+            <button class="opt" type="button" data-hint="Labels are free text. Anyone can type one and it works at once.">It's hidden until an admin approves the new label</button>
+          </div><div class="why">JQL label matching ignores case, so <code>LAB-07</code> and <code>lab-07</code> match. A different spelling, such as <code>lab07</code> or <code>lab-07-swaps</code>, would not.</div></div>
+        </div>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -199,7 +261,7 @@
 
       <article class="lesson" id="l3">
         <h2><span class="lesson-code">M3.3</span> A Bug report someone can reproduce</h2>
-        <p>A <b>Bug</b> says “it behaves differently from what we expected”. The developer has to see it happen before they can fix it, so a Bug report is a recipe for making the problem appear.</p>
+        <p>A Story describes something new. When something that exists misbehaves, you need a different recipe. A <b>Bug</b> says “it behaves differently from what we expected”. The developer has to see it happen before they can fix it, so a Bug report is a recipe for making the problem appear.</p>
         <div class="bad-good">
           <div class="bad"><h4>✗ Your seat's Bug today</h4>
             <p><b>Summary:</b> L{SEAT} · Swap button does nothing</p>
@@ -217,6 +279,14 @@
               <li><b>Evidence</b>: screenshot, recording or log attached</li>
             </ol>
           </div>
+        </div>
+
+        <div class="quick-check solo" data-id="m3-l3-a">
+          <div class="q"><p class="prompt">Your Bug says “Expected result: the swap works.” Why will a developer push back?</p><div class="opts">
+            <button class="opt" type="button" data-right>“Works” doesn't say what should appear</button>
+            <button class="opt" type="button" data-hint="Every Bug needs an expected result, so the gap with the actual result is visible.">Expected results belong in Stories, never in Bugs</button>
+            <button class="opt" type="button" data-hint="What you saw is the actual result. Expected is what should have happened.">The expected result should describe what you actually saw</button>
+          </div><div class="why">An expected result names something observable, such as “the swap form opens, or a message explains why this trip can't be swapped”. Then the gap with the actual result is clear.</div></div>
         </div>
         <div class="callout captain"><strong>Report facts, not theories</strong><p>If you suspect a cause, write it under <b>Open questions</b>, clearly marked as unconfirmed. A confident wrong guess in the description sends a developer down the wrong path for hours.</p></div>
 
@@ -251,6 +321,26 @@
           <div class="vs"><h4>✗ Noise</h4><p>“+1” · “any update?” · “see chat” · “fixed?”</p></div>
           <div class="vs"><h4>✓ Signal</h4><p>“Clarified with the scheduler on 22 Nov: the swap was refused by the same-fleet rule, working as designed. The real need is to show the reason. Created <i>CRP-…</i> for it. Next: PO to prioritise.”</p></div>
         </div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>A useful comment = fact + source + next step</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Fact</small><em>What</em><span>The same-fleet rule refused the swap, as designed</span></div>
+            <div class="pic-op">+</div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Source</small><em>Who, when</em><span>The scheduler, on 22 Nov</span></div>
+            <div class="pic-op">+</div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Next step</small><em>Then</em><span>Created a Story to show the reason. PO to prioritise.</span></div>
+          </div>
+          <p class="pic-cap">Miss any one of the three and the next reader has to ask you. <b>“+1”, “any update?” and “see chat” carry none of them.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m3-l4-a">
+          <div class="q"><p class="prompt">“Spoke to the scheduler on 22 Nov: the same-fleet rule refused the swap.” What's this comment missing?</p><div class="opts">
+            <button class="opt" type="button" data-right>The next step</button>
+            <button class="opt" type="button" data-hint="“The scheduler on 22 Nov” is the source, with a date.">The source of the information</button>
+            <button class="opt" type="button" data-hint="“The same-fleet rule refused the swap” is a fact someone can check.">A fact someone can check</button>
+          </div><div class="why">It has a fact and a source, but nobody knows what happens now. Add the next step, for example “Created CRP-… for the reason screen. Next: PO to prioritise.”</div></div>
+        </div>
         <h3>Activity: what happened, and when</h3>
         <p>The <b>Activity</b> section under every work item has tabs: <b>Comments</b>, <b>History</b> (every field change, by whom and when) and <b>All</b>. When someone asks “who changed the status?”, History answers in seconds.</p>
         <h3>Transitions: moving work to its next status</h3>
@@ -266,6 +356,14 @@
           <div><b>Product Refinement → Team Refinement</b>The Product Owner agrees the value and priority; user need, outcome and draft AC are written.</div>
           <div><b>Team Refinement → Ready</b>AC are testable, the team has estimated it, dependencies are linked, no open questions, it fits in a sprint.</div>
           <div><b>Ready → Development</b>It is in the active sprint and someone has picked it up as Assignee.</div>
+        </div>
+
+        <div class="quick-check solo" data-id="m3-l4-b">
+          <div class="q"><p class="prompt">Your Story is in Product Refinement. What must be true before it moves to Team Refinement?</p><div class="opts">
+            <button class="opt" type="button" data-right>The PO agrees its value; draft AC are written</button>
+            <button class="opt" type="button" data-hint="Estimating happens in Team Refinement, before Ready.">The team has estimated it in Story Points already</button>
+            <button class="opt" type="button" data-hint="That's the exit from Ready into Development.">Someone in the team has picked it up as Assignee</button>
+          </div><div class="why">Product Refinement is the Product Owner's stage. It ends when the PO agrees the value and priority, and the user need, outcome and draft AC are written.</div></div>
         </div>
         <p class="muted">These exit criteria come from the Crew example template; your organization's template owner confirms the final wording. The full card is in the <a href="reference.html#status">reference sheets</a>.</p>
 
@@ -299,7 +397,7 @@
 
       <article class="lesson" id="l5">
         <h2><span class="lesson-code">M3.5</span> What Rovo can and can't fix</h2>
-        <p><b>Rovo</b> is Atlassian's AI assistant, built into Jira. On a work item, the <b>Improve</b> button (shown as <em>Improve Task</em>, <em>Improve Story</em> and so on) offers actions that rewrite or summarize the item.</p>
+        <p>You'll be tempted to let AI repair a vague request for you. Here's what it can and can't do. <b>Rovo</b> is Atlassian's AI assistant, built into Jira. On a work item, the <b>Improve</b> button (shown as <em>Improve Task</em>, <em>Improve Story</em> and so on) offers actions that rewrite or summarize the item.</p>
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/browse/CRP-21 · Improve Task</span></div>
           <img src="assets/img/rovo-improve-menu.jpg" alt="The Improve Task menu on a work item offering Improve description, Suggest child work items, Link similar work items, Summarize work item and Summarize comments" loading="lazy"></div>
@@ -312,6 +410,26 @@
           <figcaption>Tidy headings, and an acceptance criterion that says “Fix the swap issue as soon as possible”. That can't be tested. The suggestion was cancelled, not saved.</figcaption>
         </figure>
         <div class="callout rovo"><strong>AI can't invent missing facts</strong><p>Rovo can only rearrange what's in the record. The request never said which swap, what happened or what should happen, so neither can Rovo. Get the facts from a person first. Then Rovo is genuinely useful for formatting, spotting gaps and drafting. Always read the suggestion before you accept it, and press <b>Discard</b> if it isn't better.</p></div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Rovo rearranges the record. It can't add facts.</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node dim" style="--c:#d6203a"><small>In the record</small><em>1 line</em><span>“scheduler says the swap didnt work for one of the FAs. pls fix asap thx”</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Improve description</small><em>Headings</em><span>Neat sections, the same missing facts</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node dim" style="--c:#d6203a"><small>Acceptance criterion</small><em>Untestable</em><span>“Fix the swap issue as soon as possible”</span></div>
+          </div>
+          <p class="pic-cap">Put the scheduler's facts in first. <b>Then</b> Rovo has something real to tidy.</p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m3-l5-a">
+          <div class="q"><p class="prompt">When does Improve description help most on a vague request?</p><div class="opts">
+            <button class="opt" type="button" data-right>After you've added the facts from the requester</button>
+            <button class="opt" type="button" data-hint="With no facts in the record, Rovo can only reshuffle the vague words.">Before you talk to anyone, to save the requester's time</button>
+            <button class="opt" type="button" data-hint="Rovo can't check facts it doesn't have. A person still reviews the result.">Instead of a partner check, since the AI reviews it</button>
+          </div><div class="why">Rovo works from what's in the record. Once the facts are there, it's good at structure, wording and spotting gaps, and you still read every suggestion before accepting it.</div></div>
+        </div>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -341,7 +459,7 @@
           <li>In a spare seat (or a seat you will reset before it's handed out), open <b>+ Create</b>. Point out the red asterisks, then <b>More fields</b> (Story Points, Components, Due date). Fill in Space <b>Crew Practice Lab</b>, Story, a summary with the seat prefix, the label, Parent = the seat epic, Team = Swap Squad.</li>
           <li>Paste a description with user need, outcome and two AC. Create it.</li>
           <li>On the new Story: <b>Linked work items → is blocked by</b> the seat's Bug “Swap button does nothing”. Say why: you can't see a rejection reason if the submit button does nothing.</li>
-          <li>Open the seat Bug “Swap button does nothing” (“Doesn't work.”) next to the seven-part Bug card on this page. Ask the room what a developer would need to ask.</li>
+          <li>Open the seat Bug “Swap button does nothing” (“Doesn't work.”) next to the seven-part Bug card on this page and the clear Bug report in the lab Debrief. Ask the room what a developer would need to ask about the first one.</li>
           <li>On the vague Task “swap thing broken again??”, run <b>Improve → Improve description</b>. Read the acceptance criterion aloud. Press <b>Discard</b>.</li>
           <li>Add a signal comment to the Task, then move the new Story <b>New Idea → Product Refinement</b> and say which exit criteria justify it.</li>
         </ol>
@@ -462,8 +580,14 @@
               </ul></li>
           </ol>
 
+          <div class="callout output"><strong>Done looks like</strong><p>Your new Story shows in the first <b>Check your work</b> query below, sits in <b>Product Refinement</b> with a comment, and has both links (<em>is blocked by</em> the Bug, <em>relates to</em> the Task). The seat Bug has all seven parts, the original Task has a signal comment, and your partner has ticked all six boxes.</p></div>
+
           <pre data-jql data-label="Check your work: your new Story">project = CRP AND labels = lab-{SEAT} AND issuetype = Story AND created >= -1d</pre>
           <pre data-jql data-label="Check your work: items in your seat with a blocker link">project = CRP AND labels = lab-{SEAT} AND issueLinkType = "is blocked by"</pre>
+
+          <details class="hint"><summary>Hint 1 · Where the fields hide</summary><p>In the Create dialog, Team, Story Points and other less common fields sit under <b>More fields</b>. The label must be exactly <code>lab-{SEAT}</code>. Links come after you create: open the new Story, find <b>Linked work items</b>, choose the link type first, then type the other item's key.</p></details>
+          <details class="hint"><summary>Hint 2 · Getting the checks green</summary><p>A red acceptance-criterion check usually means a vague word (<em>fast, properly, asap</em>) or no result a tester can see. Rewrite it as Given / When / Then and end with what appears on screen. A red “Actual result” check in the Bug checker usually means a theory: move the “because…” part to Open questions.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>Compare your work with the Debrief below. It has a complete Story description, the field settings and links, and a seven-part Bug report built from the tester's notes.</p></details>
 
           <details class="reveal"><summary>Debrief: what a strong answer looks like</summary><div>
             <p><b>Story</b> · <i>L{SEAT} · Crew member sees why a swap request was not accepted</i>. Story, parent <span data-seat-epic></span>, label <code>lab-{SEAT}</code>, Team Swap Squad, Priority Medium, Assignee you, no estimate, status <b>Product Refinement</b>. Links: <em>is blocked by</em> the seat Bug, <em>relates to</em> the original Task.</p>
@@ -512,19 +636,21 @@
           <button class="opt" type="button">A due date, so everyone knows exactly when it must be fixed by.</button></div>
           <div class="why">A developer has to make the problem happen before fixing it. Priority, points and dates don't help anyone reproduce it.</div></div>
         <div class="q"><p class="prompt">4. Your new Story has a user need, an outcome and two AC, but no estimate. Which transition is supported by the exit criteria?</p><div class="opts">
-          <button class="opt" type="button" data-right>New Idea → Product Refinement</button>
-          <button class="opt" type="button">New Idea → Ready</button>
-          <button class="opt" type="button">New Idea → Development</button>
-          <button class="opt" type="button">New Idea → Done</button></div>
-          <div class="why">The need is stated and parent and team are set, so it can go to the Product Owner. Ready needs a team estimate and linked dependencies first. Jira on this site would let you click Ready; the exit criteria say no.</div></div>
+          <button class="opt" type="button" data-right>New Idea → Product Refinement, for the PO's view</button>
+          <button class="opt" type="button">New Idea → Ready, because the AC are already written</button>
+          <button class="opt" type="button">New Idea → Team Refinement, so the team can estimate it</button>
+          <button class="opt" type="button">New Idea → Development, so work starts sooner</button></div>
+          <div class="why">The need is stated and parent and team are set, so it can go to the Product Owner. Team Refinement waits until the PO agrees its value and priority. Ready needs a team estimate and linked dependencies first. Jira on this site would let you click Ready; the exit criteria say no.</div></div>
         <div class="q"><p class="prompt">5. Which comment is most useful on the original vague Task?</p><div class="opts">
-          <button class="opt" type="button" data-right>“22 Nov, per the scheduler: same-fleet rule refused it correctly. Created CRP-… to show the reason. Next: PO to prioritise.”</button>
+          <button class="opt" type="button" data-right>“22 Nov, scheduler: the same-fleet rule refused it, as designed. New Story CRP-… shows the reason. Next: PO prioritises.”</button>
           <button class="opt" type="button">“Any update on this? The scheduler is asking again and wants to know when it will be fixed. Can someone let me know today?”</button>
           <button class="opt" type="button">“See chat with the scheduler from this morning, all the details are in there. Can someone pick this up and fix it?”</button>
           <button class="opt" type="button">“+1, also seeing this on my side. Please fix asap, it keeps coming up with the schedulers every single week.”</button></div>
           <div class="why">Fact, source, date, link and next step. Anyone opening the Task later knows exactly what happened without asking.</div></div>
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
+
+      <a class="next-up" href="m4.html"><small>Next up · Module 4</small><b>Follow work through the team boards</b><span>Your Story is in refinement. Now watch work move from refinement to the sprint, and learn what each column promises.</span></a>
 
       <nav class="module-nav" aria-label="Module navigation">
         <a class="prev" href="m2.html"><small>Previous</small><b>M2 · Work types and ownership</b></a>
@@ -536,9 +662,9 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=2"></script>
-<script src="assets/js/widgets.js?v=2"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/widgets.js?v=3"></script>
 <script>
 (function () {
   "use strict";

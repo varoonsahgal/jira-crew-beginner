@@ -7,7 +7,7 @@
 <meta name="description" content="Module 2 of Getting to Know Jira and Rovo: classify work consistently, read the Initiative, Epic, Story hierarchy and identify the owning team and escalation path.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .tree { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 18px; margin: 16px 0 24px; align-items: start; }
@@ -65,7 +65,7 @@
     <div class="eyebrow">Module 2 of 8 · Session 1 · Find and structure the work</div>
     <h1>Choose work types and understand ownership</h1>
     <p class="lede">Pick the right kind of record before you create it, and know which parent and which team it belongs to.</p>
-    <div class="meta-row"><span class="chip">40 min</span><span class="chip">20 min practice</span><span class="chip gold">Lab: Choose the record before creating it</span></div>
+    <div class="meta-row"><span class="chip">40 min</span><span class="chip">20 min practice</span><span class="chip gold">Lab: Choose the record before creating it</span><a class="chip navy slides-chip" href="slides.html#m2">▶ Slides</a></div>
   </div>
 </section>
 
@@ -93,15 +93,36 @@
       </div>
       <ul class="topics" aria-label="Topics"><li>Initiative, Epic, Story, Sub-task</li><li>Task</li><li>Bug</li><li>Spike</li><li>Risk</li><li>Impediment</li><li>Improvement</li><li>Team and Assignee</li><li>Work item links</li><li>Role-based Initiatives</li><li>Golden Template orientation</li></ul>
 
+      <p class="one-thing"><span>Remember one thing</span>Choose the work type, the parent and the Team before you press Create.</p>
+
+      <div class="chat-msg" data-initials="PO" style="--c:#0f766e">
+        <p class="chat-head"><b>Product Owner</b><span>Swap Squad · 08:15</span></p>
+        <p>Three things landed overnight: “app crashes when opening a swap”, “the vendor might throttle us over the holidays” and “still no sandbox credentials, can't test”. Before anyone presses Create: what kind of record is each one, which Epic does it belong to, and whose is it?</p>
+      </div>
+
       <article class="lesson" id="l1">
         <h2><span class="lesson-code">M2.1</span> The hierarchy: from business goal to checklist step</h2>
-        <p>Work in Jira nests, like a set of boxes. The <b>work type</b> of an item (Initiative, Epic, Story and so on) decides which level it sits on. Each item points to its <b>parent</b> one level up. On the training site the levels are:</p>
-        <div class="flow" aria-label="Hierarchy levels">
-          <span class="st done">Initiative · level 2</span><span class="arr">→</span>
-          <span class="st prog">Epic · level 1</span><span class="arr">→</span>
-          <span class="st todo">Story, Task, Bug, Spike, Risk, Impediment, Improvement · level 0</span><span class="arr">→</span>
-          <span class="st todo">Sub-task · level −1</span>
+        <p>Knowing where an item sits tells you what it's part of and who to ask about it. Work in Jira nests, like a set of boxes. The <b>work type</b> of an item (Initiative, Epic, Story and so on) decides which level it sits on. Each item points to its <b>parent</b> one level up. On the training site the levels are:</p>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Every item has one parent, exactly one level up</b></figcaption>
+          <div class="pic-stack">
+            <div style="--i:0;--c:#061a40"><b>Initiative · level 2</b><span>A business outcome across Epics and teams · CRW-1 Crew Self-Service 2027</span></div>
+            <div style="--i:1;--c:#1a5fd6"><b>Epic · level 1</b><span>One capability over several sprints · CRW-3 Shift Swap Self-Service</span></div>
+            <div class="key" style="--i:2;--c:#138a5e"><b>Story, Task, Bug, Spike, Risk, Impediment, Improvement · level 0</b><span>The everyday work · CRW-25, CRW-46, CRW-45</span></div>
+            <div style="--i:3;--c:#7c4dce"><b>Sub-task · level −1</b><span>A step inside one level-0 item</span></div>
+          </div>
+          <p class="pic-cap">Items on the same level never nest. <b>CRW-46 blocks CRW-25 through a link</b>, not as its parent.</p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m2-l1-a">
+          <div class="q"><p class="prompt">A tester wants a new Bug to be the parent of the Story it affects. What do you tell them?</p><div class="opts">
+            <button class="opt" type="button" data-right>Both are level 0, so link them instead.</button>
+            <button class="opt" type="button" data-hint="Bug and Story share level 0. Only an Epic can be a Story's parent.">Fine: a Bug sits above the Stories it affects.</button>
+            <button class="opt" type="button" data-hint="Team decides ownership, not the hierarchy. The work type sets the level.">Fine, as long as both items have the same Team set.</button>
+          </div><div class="why">A parent is exactly one level up, and Bug and Story share level 0. Use a link such as <em>blocks</em> or <em>relates to</em>; a Story's parent is an Epic.</div></div>
         </div>
+
         <p>Click any record in the tree to see what it is and why it has that work type. These are the real records your instructor opens in the demo.</p>
 
         <div class="tree">
@@ -159,7 +180,7 @@
 
       <article class="lesson" id="l2">
         <h2><span class="lesson-code">M2.2</span> Nine work types, one purpose each</h2>
-        <p>Choosing the work type is choosing what kind of conversation the record starts. Reports, boards and filters all rely on it: a broken thing logged as a Task disappears from every Bug count. Read the purpose, not the name.</p>
+        <p>Once you know the levels, the next choice is the work type itself. Choosing the work type is choosing what kind of conversation the record starts. Reports, boards and filters all rely on it: a broken thing logged as a Task disappears from every Bug count. Read the purpose, not the name.</p>
         <div class="types">
           <div class="type-card"><h3>Initiative</h3><p>A business outcome that spans many Epics, often several teams, over months.</p><p class="eg">CRW-1 Crew Self-Service 2027</p></div>
           <div class="type-card"><h3>Epic</h3><p>A large body of work for one capability, delivered over several sprints.</p><p class="eg">CRW-3 Shift Swap Self-Service</p></div>
@@ -173,13 +194,33 @@
         </div>
         <p>Below level 0 there is also the <b>Sub-task</b>: a step inside one Story, Task or Bug, for teams that like a checklist on the board. It can't exist without its parent.</p>
 
-        <h3>Three that people mix up</h3>
-        <div class="vs-grid">
-          <div><h4>Spike</h4><p><b>We don't know.</b> The team can find out itself, in a fixed time box.</p><p class="muted">“Will the vendor API stay fast at peak?” → CRW-44, 2 days.</p></div>
-          <div><h4>Risk</h4><p><b>It might happen.</b> Nothing is blocked yet; someone owns watching it.</p><p class="muted">“The vendor might rate-limit us in the holidays.” → CRW-69, Owned.</p></div>
-          <div><h4>Impediment</h4><p><b>It's happening and we're stuck.</b> Only someone outside the team can fix it, so it is escalated.</p><p class="muted">“The vendor hasn't issued credentials.” → CRW-46, escalated.</p></div>
+        <div class="quick-check solo" data-id="m2-l2-a">
+          <div class="q"><p class="prompt">Crew should be able to request, track and withdraw swaps. It's several sprints of work. How do you record it?</p><div class="opts">
+            <button class="opt" type="button" data-right>An Epic, with one Story per thing crew can do</button>
+            <button class="opt" type="button" data-hint="A Story should fit in one sprint. Several sprints of work is an Epic.">One large Story with lots of acceptance criteria</button>
+            <button class="opt" type="button" data-hint="An Initiative is a business outcome across many Epics and often several teams.">An Initiative, because it will take several sprints</button>
+          </div><div class="why">One capability delivered over several sprints is an Epic. Each thing a crew member can notice and value becomes a Story under it, small enough for one sprint.</div></div>
         </div>
-        <div class="callout tip"><strong>The one-question test</strong><p>Ask “<b>Who can remove this?</b>” If the team can, by learning something, it is a <b>Spike</b>. If nobody needs to act yet, it is a <b>Risk</b>. If someone outside the team must act now, it is an <b>Impediment</b>.</p></div>
+
+        <h3>Three that people mix up</h3>
+        <p>Spike, Risk and Impediment all sound like “a problem”. One question tells them apart.</p>
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Ask “Who can remove this?”</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#7c4dce"><small>Spike</small><em>We don't know</em><span>The team can find out itself, in a fixed time box. “Will the vendor API stay fast at peak?” → CRW-44, 2 days.</span></div>
+            <div class="pic-node" style="--c:#e9a400"><small>Risk</small><em>It might happen</em><span>Nothing is blocked yet; someone owns watching it. “The vendor might rate-limit us in the holidays.” → CRW-69, Owned.</span></div>
+            <div class="pic-node key" style="--c:#d6203a"><small>Impediment</small><em>We're stuck</em><span>It's happening now and only someone outside the team can fix it, so it's escalated. “The vendor hasn't issued credentials.” → CRW-46, escalated.</span></div>
+          </div>
+          <p class="pic-cap">The team can remove it by learning something: <b>Spike</b>. Nobody needs to act yet: <b>Risk</b>. Someone outside the team must act now: <b>Impediment</b>.</p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m2-l2-b">
+          <div class="q"><p class="prompt">Suppose the rate limits <code>CRW-69</code> warned about start failing swaps today, and only the vendor can lift them. What do you record?</p><div class="opts">
+            <button class="opt" type="button" data-right>An Impediment, escalated: the risk is now happening.</button>
+            <button class="opt" type="button" data-hint="A Risk is something that might happen. Once it blocks work now, someone outside the team must act.">Nothing new: CRW-69 is already an Owned Risk.</button>
+            <button class="opt" type="button" data-hint="The team already knows what's wrong. It can't lift the vendor's limits itself.">A Spike, so the team can research the vendor's rate limits.</button>
+          </div><div class="why">A Risk that comes true, and that only someone outside the team can fix, is an Impediment. Record it, link it as blocking, flag it and escalate it.</div></div>
+        </div>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -212,7 +253,7 @@
 
       <article class="lesson" id="l3">
         <h2><span class="lesson-code">M2.3</span> Ownership and escalation</h2>
-        <p>Three fields answer “whose is this?”. They are different on purpose.</p>
+        <p>The work type says what the work is. The next question is whose it is, and who can unblock it when it's stuck. Three fields answer “whose is this?”. They are different on purpose.</p>
         <div class="table-wrap"><table class="data">
           <thead><tr><th scope="col">Field</th><th scope="col">Answers</th><th scope="col">On CRW-25</th><th scope="col">Why it matters</th></tr></thead>
           <tbody>
@@ -223,12 +264,28 @@
         </table></div>
         <p>Epics have owners too: <code>CRW-3</code> Shift Swap Self-Service belongs to the Swap Squad and <code>CRW-4</code> Swap Notifications to the Alerts Squad. A new Story usually takes the team of its Epic.</p>
 
+        <div class="quick-check solo" data-id="m2-l3-a">
+          <div class="q"><p class="prompt">The developer on <code>CRW-25</code> goes on holiday and a teammate takes over. Which field changes?</p><div class="opts">
+            <button class="opt" type="button" data-right>Assignee: the person doing it now</button>
+            <button class="opt" type="button" data-hint="The Swap Squad still owns the work. Only the person doing it changed.">Team: the work now belongs to someone else</button>
+            <button class="opt" type="button" data-hint="The Reporter is whoever raised the item. A handover doesn't change that.">Reporter: the new person becomes the contact</button>
+          </div><div class="why">Assignee follows the person doing the work and changes as work moves. Team stays the Swap Squad, so the item stays on the same boards.</div></div>
+        </div>
+
         <h3>Links: how work points sideways</h3>
         <ul>
           <li><b>blocks / is blocked by</b>: one item can't finish until another does. <code>CRW-46</code> blocks <code>CRW-25</code>.</li>
           <li><b>relates to</b>: useful context, no waiting. <code>CRW-29</code> relates to service request <code>KAN-4</code>.</li>
           <li><b>duplicates / is duplicated by</b>: the same request logged twice. Keep one, link the other, then close it.</li>
         </ul>
+
+        <div class="quick-check solo" data-id="m2-l3-b">
+          <div class="q"><p class="prompt">You find last week's request for exactly the same swap fix you just logged. What do you do?</p><div class="opts">
+            <button class="opt" type="button" data-right>Link them as duplicates, then close one</button>
+            <button class="opt" type="button" data-hint="Relates to is for context. Two open records for one need split the comments and the work.">Link them with relates to, and keep both open</button>
+            <button class="opt" type="button" data-hint="Deleting loses its history. A duplicates link and a close keep the trail.">Delete the older one so nobody works on it twice</button>
+          </div><div class="why"><em>Duplicates</em> records that it's the same request. Keep one open, so every comment and decision lands in one place, and close the other.</div></div>
+        </div>
 
         <h3>The escalation path, step by step</h3>
         <ol>
@@ -275,7 +332,7 @@
 
       <article class="lesson" id="l4">
         <h2><span class="lesson-code">M2.4</span> A standard work item: Golden Template orientation</h2>
-        <p>The <b>Golden Template</b> is the standard team setup your organization starts from. Module 4 and the Intermediate course go deeper. Here is the part you need on day one: which fields a standard Story carries, and <b>when</b> each one must be filled. The training site uses the Crew example template; your organization confirms it matches the approved Golden Template.</p>
+        <p>With the type, parent and owner chosen, you're ready to fill in a standard work item. The <b>Golden Template</b> is the standard team setup your organization starts from. Module 4 and the Intermediate course go deeper. Here is the part you need on day one: which fields a standard Story carries, and <b>when</b> each one must be filled. The training site uses the Crew example template; your organization confirms it matches the approved Golden Template.</p>
         <div class="table-wrap"><table class="data">
           <thead><tr><th scope="col">Field</th><th scope="col">When</th><th scope="col">Who usually sets it</th><th scope="col">CRW-25 has</th></tr></thead>
           <tbody>
@@ -293,6 +350,28 @@
           </tbody>
         </table></div>
         <p>The <a href="reference.html#fields">required-field checklist</a> in the reference sheets has the same table in printable form.</p>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Fields fill in as the work grows up</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node key" style="--c:#1a5fd6"><small>At create</small><em>6</em><span>Work type, summary, description, parent, Team, priority</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>In refinement</small><em>AC + points</em><span>Acceptance criteria, then the team's Story Points, before Ready</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#e9a400"><small>Sprint planning</small><em>Sprint</em><span>The team picks the sprint</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#138a5e"><small>Work starts</small><em>Assignee</em><span>The person picking it up</span></div>
+          </div>
+          <p class="pic-cap">Empty Sprint and Assignee on a new Story are normal. <b>An empty Team is not</b>: it keeps the item off the team's boards.</p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m2-l4-a">
+          <div class="q"><p class="prompt">You create a Story today, but its acceptance criteria aren't finished yet. Is that a problem?</p><div class="opts">
+            <button class="opt" type="button" data-right>No: AC must be done before Team Refinement ends.</button>
+            <button class="opt" type="button" data-hint="Jira only insists on space, work type and summary.">Yes: Jira won't save a Story without AC.</button>
+            <button class="opt" type="button" data-hint="The template has the AC written with the Product Owner, before Team Refinement ends.">Yes: the template expects AC from the moment you create it.</button>
+          </div><div class="why">The description starts at create and gets sharper in refinement. The Product Owner and the team finish the acceptance criteria before Team Refinement ends.</div></div>
+        </div>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -365,7 +444,13 @@
             <li><b>Look at your own seat.</b> Open <a data-seat-board="/backlog">your Lab {SEAT} backlog ↗</a>. Find the two items that came from the scheduler: <code>L{SEAT} · swap thing broken again??</code> (<span data-seat-key="0"></span>, a Task) and <code>L{SEAT} · Swap button does nothing</code> (<span data-seat-key="1"></span>, a Bug). Is each work type right? Note your view; you'll fix one of them in Module 3.</li>
           </ol>
 
+          <div class="callout output"><strong>Done looks like</strong><p>Your sort score is saved (six or more right earns the bonus) and both owner cards are answered. Your learner output names Story A's parent and team, explains which example needs a Spike and which an Impediment, with the escalation path, and says whether your seat's two scheduler items have the right work types.</p></div>
+
           <pre data-jql data-label="Check your work: the two scheduler items in your seat">project = CRP AND labels = lab-{SEAT} AND status = "New Idea" ORDER BY key ASC</pre>
+
+          <details class="hint"><summary>Hint 1 · Where to look</summary><p>For the Spike or Impediment question, open <code>CRW-44</code> and <code>CRW-46</code> and compare the work type, the labels and the first lines of each description. Then ask the one-question test: who can remove it?</p></details>
+          <details class="hint"><summary>Hint 2 · The escalation path</summary><p>On <code>CRW-46</code>, three places tell the story: the <b>description</b> (who it was escalated to, and when it's needed by), <b>Linked work items</b> (what it blocks) and the <b>flag</b> (which puts it in the Blocked lane).</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p><code>CRW-44</code> is the Spike: the team can measure the vendor API itself in 2 days. <code>CRW-46</code> is the Impediment: flagged, priority Highest, labelled <code>escalated</code>, sent to Vendor Management on 18 Nov, needed by 25 Nov, and it blocks <code>CRW-25</code>. The Debrief below covers the sort and your seat items.</p></details>
 
           <details class="reveal"><summary>Debrief: what a strong answer looks like</summary><div>
             <p><b>Sort:</b> 1 Story · 2 Task · 3 Bug · 4 Spike · 5 Risk · 6 Impediment · 7 Improvement · 8 Initiative.</p>
@@ -427,6 +512,8 @@
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
 
+      <a class="next-up" href="m3.html"><small>Next up · Module 3</small><b>Create and update everyday work</b><span>You know which record to choose. Now repair the two vague requests in your seat so a colleague can act on them.</span></a>
+
       <nav class="module-nav" aria-label="Module navigation">
         <a class="prev" href="m1.html"><small>Previous</small><b>M1 · Navigate Jira</b></a>
         <a class="next" href="m3.html"><small>Next</small><b>M3 · Create and update everyday work</b></a>
@@ -437,9 +524,9 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=2"></script>
-<script src="assets/js/widgets.js?v=2"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/widgets.js?v=3"></script>
 <script>
 (function () {
   "use strict";

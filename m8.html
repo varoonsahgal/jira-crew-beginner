@@ -7,7 +7,7 @@
 <meta name="description" content="Module 8 of Getting to Know Jira and Rovo: the capstone. Turn a fresh request into linked Jira work, find the related blocker with Rovo, verify it, and hand over evidence for the completion record.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .handoff-eg { background: var(--white); border: 1px solid var(--line); border-left: 6px solid var(--go); border-radius: 12px; padding: 16px 18px; margin: 14px 0 20px; }
@@ -38,9 +38,6 @@
   .checks li small { display: block; color: var(--ink-3); }
   .tool-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--ice-50); }
   .tool-actions .btn-sm { color: var(--blue-600); }
-  .finish { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; background: linear-gradient(90deg, var(--navy-900), var(--navy-700)); color: #dbe6f7; border-radius: var(--radius); padding: 24px 26px; margin: 30px 0 0; }
-  .finish h3 { color: var(--white); margin: 0 0 4px; }
-  .finish p { margin: 0; }
 </style>
 </head>
 <body>
@@ -53,7 +50,7 @@
     <div class="eyebrow">Module 8 of 8 · Session 2 · Verify the answer and hand over</div>
     <h1>Complete the Jira and Rovo handoff</h1>
     <p class="lede">A fresh request and no step-by-step recipe: create the work, find the related blocker with Rovo, verify it, and hand over something a colleague can use.</p>
-    <div class="meta-row"><span class="chip">45 min</span><span class="chip">35 min practice</span><span class="chip gold">Lab: Hand over work a colleague can use</span></div>
+    <div class="meta-row"><span class="chip">45 min</span><span class="chip">35 min practice</span><span class="chip gold">Lab: Hand over work a colleague can use</span><a class="chip navy slides-chip" href="slides.html#m8">▶ Slides</a></div>
   </div>
 </section>
 
@@ -79,6 +76,13 @@
       </div>
       <ul class="topics" aria-label="Topics"><li>Independent work-item creation</li><li>Collaboration</li><li>Workflow readiness</li><li>A sourced Rovo response</li><li>Choosing Search, Chat or an approved agent</li><li>Completion record for Rovo enablement</li></ul>
 
+      <p class="one-thing"><span>Remember one thing</span>Every fact in a handoff carries a key; anything you can't point to is written as a question.</p>
+
+      <div class="chat-msg" data-initials="PO" style="--c:#0f766e">
+        <p class="chat-head"><b>Product Owner</b><span>Crew Self-Service · 16:45</span></p>
+        <p>A new request just came in from the ORD scheduling desk; it's in the capstone below. I'm out tomorrow, so whoever picks it up will have your handoff, not you. Give me something a stranger could act on: a linked work item, the blocker Rovo finds, checked in Jira, and the one thing we still don't know.</p>
+      </div>
+
       <div class="callout captain"><strong>Final leg</strong><p>Everything in this capstone is something you've already done once. This time you decide the steps. Take your time with the facts; nobody is grading speed. If you get stuck, look back at the module where you first did it, and ask.</p></div>
 
       <article class="lesson" id="l1">
@@ -95,6 +99,40 @@
           </dl>
         </div>
         <div class="callout tip"><strong>What makes it complete</strong><p>Every fact has a key. Every AI result was opened in Jira. The status decision cites criteria, not feelings. And the one thing nobody knows is written as a question, not dressed up as an answer.</p></div>
+
+        <div class="quick-check solo" data-id="m8-l1-a">
+          <div class="q"><p class="prompt">Which handoff line breaks the “every fact has a key” rule?</p><div class="opts">
+            <button class="opt" type="button" data-hint="It names the blocker by its key, so the reader can open it and check.">Blocked by CRW-46: vendor sandbox credentials, still flagged.</button>
+            <button class="opt" type="button" data-right>The Story is blocked by the vendor credentials problem.</button>
+            <button class="opt" type="button" data-hint="The date comes with its source, CRW-46, which the reader can open.">CRW-46 was escalated to Vendor Management on 18 Nov.</button>
+          </div><div class="why">“The Story” and “the vendor credentials problem” send the reader hunting. With the keys, <code>CRW-25</code> and <code>CRW-46</code>, they can open both in one click and check the status themselves.</div></div>
+        </div>
+
+        <h3>Your route through the capstone</h3>
+        <p>The capstone strings together moves you've already made, each from an earlier module:</p>
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Five moves from request to handoff</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Search first</small><em>M1 · M5</em><span>does this work already exist?</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Create + link</small><em>M2 · M3</em><span>type, Team, parent, AC, open question</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#e9a400"><small>One transition</small><em>M4</em><span>with the exit criteria it meets</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#d6203a"><small>Rovo, checked</small><em>M6 · M7</em><span>every key opened in Jira</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Handoff</small><em>M8</em><span>posted as a comment on your item</span></div>
+          </div>
+          <p class="pic-cap">Stuck on a move? <b>Go back to the module that taught it.</b> Nothing here is new; only the order is yours.</p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m8-l1-b">
+          <div class="q"><p class="prompt">A new request sounds a lot like an item already in your seat. What do you do before creating anything?</p><div class="opts">
+            <button class="opt" type="button" data-hint="A duplicate splits the conversation in two. Searching first is cheaper than cleaning up.">Create it anyway; duplicates get tidied up in refinement.</button>
+            <button class="opt" type="button" data-hint="Rewriting an existing item's scope without asking changes someone else's agreed work.">Rewrite the existing item so it covers the new request.</button>
+            <button class="opt" type="button" data-right>Open it and decide: the same work, or related work?</button>
+          </div><div class="why">Search before you create. If it's the same work, update or comment on the existing item; if it's related, create the new one and link the two with the reason.</div></div>
+        </div>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -126,18 +164,35 @@
 
       <article class="lesson" id="l2">
         <h2><span class="lesson-code">M8.2</span> How the instructor checks it</h2>
-        <p>Your instructor checks each criterion below and records any access limitation. The criteria match the course completion evidence, so use them as your checklist before you submit.</p>
+        <p>A handoff is also your evidence for the course. Your instructor checks each criterion below and records any access limitation. The criteria match the course completion evidence, so use them as your checklist before you submit.</p>
         <div class="table-wrap"><table class="data rubric">
           <thead><tr><th scope="col">Criterion</th><th scope="col">Complete when</th><th scope="col">Course evidence</th></tr></thead>
           <tbody>
             <tr><td>1 · Work item</td><td>Created in your seat with prefix, label, parent, Team, work type and a description with need, outcome and testable AC (or an open question where a fact is missing).</td><td>Created Story or Task with required fields</td></tr>
             <tr><td>2 · Link</td><td>A <em>relates to</em> or <em>is blocked by</em> link to related work in your seat, with the reason in a comment.</td><td>Parent or related-work link</td></tr>
             <tr><td>3 · Status</td><td>One transition, with a comment naming the next stage's exit criteria it meets.</td><td>Allowed transition with exit criteria</td></tr>
-            <tr><td>4 · Rovo</td><td>Tool choice explained (Search, Chat or agent), the prompt, the keys opened, and any unsupported claim corrected.</td><td>Sourced Rovo answer, corrected claim</td></tr>
+            <tr><td>4 · Rovo</td><td>Tool choice explained (Search, Ask AI or Chat; an agent only where your organization offers one), the prompt, the keys opened, and any unsupported claim corrected.</td><td>Sourced Rovo answer, corrected claim</td></tr>
             <tr><td>5 · Handoff</td><td>Facts with keys, one open question, posted as a comment on your work item.</td><td>Verified handoff</td></tr>
             <tr><td>6 · Access</td><td>Each module marked practiced or observed; any access gap named.</td><td>Instructor record of practiced vs observed</td></tr>
           </tbody>
         </table></div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Practiced means your hands; observed means your eyes</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node key" style="--c:#138a5e"><small>Practiced</small><em>Hands</em><span>you did the steps yourself. A live fallback counts (the Search AI answer when Chat wasn't enabled): say which tool.</span></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>Observed</small><em>Eyes</em><span>you watched the instructor's walkthrough because of an access gap: name the gap.</span></div>
+          </div>
+          <p class="pic-cap">Both are honest records. <b>The only wrong entry is the one that blurs them.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m8-l2-a">
+          <div class="q"><p class="prompt">In Module 6, Chat wasn't enabled, so you used the Rovo Search AI answer yourself. How do you record it?</p><div class="opts">
+            <button class="opt" type="button" data-hint="You did the work yourself with a live tool. Observed means you only watched.">Observed, because you never used Rovo Chat itself.</button>
+            <button class="opt" type="button" data-right>Practiced with the Search AI answer, no Chat access.</button>
+            <button class="opt" type="button" data-hint="That hides the access gap the instructor needs to record.">Practiced with Rovo Chat, since the prompt was the same.</button>
+          </div><div class="why">You practiced, with a different tool, and the record says which. That's the Module 6 option “Practiced with the Rovo Search AI answer (no Chat access)”.</div></div>
+        </div>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -191,7 +246,7 @@
                 <li>Link it to the related seat item, and comment why.</li>
                 <li>Make one transition and comment which exit criteria it meets. Think about where an item with an open question can go.</li>
               </ul></li>
-            <li><b>Use Rovo to find a related blocker, and verify it in Jira.</b> In the reference space, deadline work already exists, and some of it is blocked. Choose Search, Chat or the approved agent and say why. Find what blocks the deadline alert work, then open every key Rovo gives you and confirm the link and statuses in Jira.
+            <li><b>Use Rovo to find a related blocker, and verify it in Jira.</b> In the reference space, deadline work already exists, and some of it is blocked. Choose your Rovo tool and say why: Rovo Search, Ask AI in Jira search, or Rovo Chat if it's enabled for you. (Agents aren't activated on the training site; if your organization offers one, say whether you'd use it.) Find what blocks the deadline alert work, then open every key Rovo gives you and confirm the link and statuses in Jira.
               <pre data-jql data-label="Verify: what the deadline rule blocks">issue in linkedIssues(CRW-31, "blocks")</pre></li>
             <li><b>Submit the handoff.</b> Build it below, post it as a comment on your new work item, and save it to your learner output. Include the work-item link, the factual handoff, the checked AI response and your unresolved question.
               <div class="tool" id="hb">
@@ -203,7 +258,7 @@
                     <label class="f" for="hb-team">Work type and owning team, with a reason</label><input type="text" id="hb-team" autocomplete="off">
                     <label class="f" for="hb-status">Status now, and the exit criteria it met</label><textarea id="hb-status"></textarea>
                     <label class="f" for="hb-links">Related work and dependencies (keys)</label><textarea id="hb-links"></textarea>
-                    <label class="f" for="hb-tool">Rovo tool used</label><select id="hb-tool"><option value="">Choose…</option><option>Rovo Search</option><option>Rovo Chat</option><option>Approved agent</option></select>
+                    <label class="f" for="hb-tool">Rovo tool used</label><select id="hb-tool"><option value="">Choose…</option><option>Rovo Search</option><option>Ask AI (Jira search)</option><option>Rovo Chat</option></select>
                     <label class="f" for="hb-rovo">What Rovo said, and what you verified in Jira (keys you opened)</label><textarea id="hb-rovo"></textarea>
                     <label class="f" for="hb-q">Unresolved question</label><textarea id="hb-q"></textarea>
                     <label class="f" for="hb-access">Access limitations (or “none”)</label><input type="text" id="hb-access" autocomplete="off">
@@ -222,6 +277,11 @@
           </ol>
 
           <pre data-jql data-label="Check your work: what you created today">project = CRP AND labels = lab-{SEAT} AND created >= -1d ORDER BY created DESC</pre>
+          <p><b>Done looks like:</b> a new item in your seat with prefix, label, parent, Team and a link to related seat work; one transition with a comment naming the exit criteria it meets; the blocker confirmed in Jira; the handoff posted as a comment on your item; and the handoff builder at 8 / 8, saved to your learner output.</p>
+
+          <details class="hint"><summary>Hint 1 · Where to look</summary><p>Search before you create: open your seat's “Swap deadline countdown” and compare it with the request. For the team, check who owns Epic <code>CRW-4</code> Swap Notifications. For the blocker, search Rovo for <em>swap deadline</em> and filter to the CRW space so the practice seats don't crowd it.</p></details>
+          <details class="hint"><summary>Hint 2 · What to check</summary><p>The deadline alert in CRW is <code>CRW-73</code>. Open it and read <b>Linked work items</b>: which item blocks it, and which way does the link point? Confirm with the query in step 2. For your status: can an item reach Ready while the notice period is still an open question?</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>A Story owned by the Alerts Squad, <em>relates to</em> <span data-seat-key="9"></span>, moved New Idea → Product Refinement. <code>CRW-73</code> is blocked by <code>CRW-31</code>, the deadline rule. The Debrief below has a full model answer, including acceptance criteria and the open question.</p></details>
 
           <details class="reveal"><summary>Debrief: what a strong answer looks like</summary><div>
             <p><b>Work item:</b> a <b>Story</b>, for example <i>L{SEAT} · Crew member is warned before a pending swap expires</i>. Parent <span data-seat-epic></span>, label <code>lab-{SEAT}</code>, <b>Team Alerts Squad</b> (messages to crew are the notifications capability, like Epic <code>CRW-4</code>). User need: “As a crew member, I'm warned before my pending swap passes its deadline, so I can act in time.” Outcome: fewer expired swaps and calls to scheduling. AC: “Given a pending swap, when the warning time before its deadline is reached, then the crew member receives a push notification naming the swap and the deadline”, “Given a swap that is no longer pending, then no warning is sent.” Open question: how much notice? Owner: scheduling with the Product Owner.</p>
@@ -253,14 +313,14 @@
       <section class="quiz" id="check" data-id="m8" data-pass="75" data-miles="200" style="padding:24px">
         <h2 style="margin-top:0">Checkpoint</h2>
         <div class="q"><p class="prompt">1. The scheduler hasn't said how much notice crew need before the swap deadline. What goes in your Story?</p><div class="opts">
-          <button class="opt" type="button" data-right>An open question, and who can answer it, instead of a number.</button>
+          <button class="opt" type="button" data-right>An open question naming who can answer it.</button>
           <button class="opt" type="button">A sensible number, such as 6 hours, so the AC is testable.</button>
           <button class="opt" type="button">Whatever notice period Rovo suggests when you ask it.</button>
           <button class="opt" type="button">Nothing yet; leave the acceptance criteria empty for now.</button></div>
           <div class="why">Inventing a fact is worse than admitting it's missing. An open question tells the PO exactly what to resolve, and the Story stays in refinement until it's answered.</div></div>
         <div class="q"><p class="prompt">2. Which team should own “warn crew before a pending swap expires”?</p><div class="opts">
-          <button class="opt" type="button" data-right>Alerts Squad: it's a message to crew, the notifications capability.</button>
-          <button class="opt" type="button">Swap Squad, because it mentions swaps.</button>
+          <button class="opt" type="button" data-right>Alerts Squad: messages to crew are notifications.</button>
+          <button class="opt" type="button">Swap Squad, because the request is about swaps.</button>
           <button class="opt" type="button">The service desk, because the request came from a scheduler.</button>
           <button class="opt" type="button">No team yet; set the Team once the item is Ready.</button></div>
           <div class="why">Like CRW-73 “Alert crew when a pending swap passes its deadline”, owned by the Alerts Squad. And without a Team, no board shows it.</div></div>
@@ -277,7 +337,7 @@
           <button class="opt" type="button">None; new items must stay in New Idea.</button></div>
           <div class="why">The need, requester, parent and team are set, so the PO can work on it. Ready needs no open questions and a team estimate.</div></div>
         <div class="q"><p class="prompt">5. Which handoff would a colleague act on without asking you anything?</p><div class="opts">
-          <button class="opt" type="button" data-right>Item link, facts with keys, verified Rovo answer, one open question.</button>
+          <button class="opt" type="button" data-right>Link, keyed facts, checked Rovo answer, one open question.</button>
           <button class="opt" type="button">A screenshot of the board with your item circled and “see above”.</button>
           <button class="opt" type="button">Rovo's full answer pasted as it is, with its source links.</button>
           <button class="opt" type="button">A short note: “All done, ping me if anything's unclear.”</button></div>
@@ -285,10 +345,8 @@
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
 
-      <div class="finish">
-        <div><h3>You've landed. 🎉</h3><p>Open your completion record, check every module, and print or download it for the instructor.</p></div>
-        <a class="btn btn-primary" href="evidence.html">Open my completion record</a>
-      </div>
+      <a class="next-up" href="evidence.html"><small>Next up · Your completion record</small><b>You've landed: open your completion record</b><span>Check that every module shows its learner output and is marked practiced or observed, then print or download the record for your instructor.</span></a>
+      <a class="next-up" href="https://varoonsahgal.github.io/jira-crew-intermediate/"><small>Then · Crew Academy 201</small><b>Managing Team Delivery in Jira</b><span>For when you can find, create, link and transition work on your own. The next course is about the decisions around that work: what is ready, what fits the sprint, what is tested and what the numbers really say.</span></a>
 
       <nav class="module-nav" aria-label="Module navigation">
         <a class="prev" href="m7.html"><small>Previous</small><b>M7 · Use approved Rovo agents with judgment</b></a>
@@ -300,9 +358,9 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=2"></script>
-<script src="assets/js/widgets.js?v=2"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/widgets.js?v=3"></script>
 <script>
 (function () {
   "use strict";

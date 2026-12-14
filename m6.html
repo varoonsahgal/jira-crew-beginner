@@ -7,7 +7,7 @@
 <meta name="description" content="Module 6 of Getting to Know Jira and Rovo: use Rovo Search to locate evidence, ask Chat a scoped question with purpose, scope, sprint, output and sources, and verify every cited record.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .rovo-parts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 12px 0 18px; }
@@ -64,7 +64,7 @@
     <div class="eyebrow">Module 6 of 8 · Session 2 · Find evidence with Jira and Rovo</div>
     <h1>Use Rovo Search and Chat</h1>
     <p class="lede">Use Search to find the evidence and Chat to answer a scoped question about it, then open every source before you trust the answer.</p>
-    <div class="meta-row"><span class="chip">40 min</span><span class="chip">20 min practice</span><span class="chip gold">Lab: Check a Rovo blocker summary</span></div>
+    <div class="meta-row"><span class="chip">40 min</span><span class="chip">20 min practice</span><span class="chip gold">Lab: Check a Rovo blocker summary</span><a class="chip navy slides-chip" href="slides.html#m6">▶ Slides</a></div>
   </div>
 </section>
 
@@ -92,16 +92,43 @@
       </div>
       <ul class="topics" aria-label="Topics"><li>Rovo, Atlassian's AI assistant</li><li>Available sources</li><li>Permission-aware results</li><li>Purpose</li><li>Scope</li><li>Date or sprint</li><li>Desired output</li><li>Supporting links</li><li>Checking cited records</li><li>Missing context and uncertainty</li></ul>
 
+      <p class="one-thing"><span>Remember one thing</span>A Rovo answer is a draft: open every record it cites before you repeat a word of it.</p>
+
+      <div class="chat-msg" data-initials="SM" style="--c:#0f766e">
+        <p class="chat-head"><b>Swap Squad Scrum Master</b><span>Team channel · 16:40</span></p>
+        <p>For tomorrow's stand-up I need one sourced list: what is stopping testing in <code>SWP-2026.q4.4</code> and <code>ALR-2026.q4.4</code>. Last time someone pasted an AI answer with a blocker pointing the wrong way, and we chased the wrong team for a day. Use Rovo, by all means. Just open every key before it goes in the note.</p>
+      </div>
+
       <article class="lesson" id="l1">
         <h2><span class="lesson-code">M6.1</span> What Rovo is</h2>
+        <p>Module 5 showed you how to find records with Jira's own tools. Rovo lets you ask in plain words instead, which is faster when you don't know what something is called, and riskier when you don't check the answer.</p>
         <p><b>Rovo</b> is Atlassian's AI assistant. It reads the content in your organization's Atlassian apps (here, Jira) and any connected tools, and it answers using that content. It comes in three main forms:</p>
         <div class="rovo-parts">
           <div><b>Search</b><p>One search box across your Atlassian content. Returns records, often with a short <b>AI answer</b> on top. Best for <b>finding</b> things.</p></div>
           <div><b>Chat</b><p>A conversation grounded in your content. Ask, compare, summarize, draft. Best for <b>investigating</b> a defined question.</p></div>
-          <div><b>Agents</b><p>Chat with a specific job, instructions and knowledge, set up by someone else. Module 7 covers when to use your organization's approved agent.</p></div>
+          <div><b>Agents</b><p>Chat with a specific job, instructions and knowledge, set up by someone else. Module 7 covers when to use your organization's approved agent. Agents aren't activated on the training site.</p></div>
         </div>
         <div class="callout tip"><strong>Permission-aware means personal</strong><p>Rovo only uses content <b>you</b> are allowed to open. Two people asking the same question can get different answers, because they can see different records. Neither is “wrong”; they rest on different evidence. That's also why Rovo can never show you something Jira would hide from you.</p></div>
-        <div class="callout replica"><strong>What's live on the training site</strong><p>Rovo Search (with AI answers), Ask AI in Jira search and the Improve actions on work items are live and indexed. Rovo Chat and agents depend on your organization's Rovo rollout. If Chat isn't available to you during class, put the same prompt to the AI answer in Rovo Search, watch the instructor's walkthrough, and record the gap in your learner output (“observed” rather than “practiced”).</p></div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Rovo sees only what you can open</b></figcaption>
+          <div class="pic-stack">
+            <div style="--c:#061a40;--i:0"><b>Everything in your organization's Atlassian apps</b><span>every space, page and work item, yours or not</span></div>
+            <div style="--c:#1a5fd6;--i:1"><b>What you are allowed to open</b><span>your permissions draw this line, in Jira and in Rovo</span></div>
+            <div class="key" style="--c:#7c4dce;--i:2"><b>What Rovo uses to answer you</b><span>never more than the row above</span></div>
+          </div>
+          <p class="pic-cap">If Jira hides a record from you, Rovo does too. <b>A different person can get a different, equally honest answer.</b></p>
+        </figure>
+
+        <div class="callout replica"><strong>What's live on the training site</strong><p>Rovo Search (with AI answers), Ask AI in Jira search and the Improve actions on work items are live and indexed. Rovo Chat depends on your organization's Rovo rollout, and Rovo agents aren't activated on the training site. If Chat isn't available to you, put the same prompt to the AI answer in Rovo Search and record the lab as <b>“Practiced with the Rovo Search AI answer (no Chat access)”</b>. Choose <b>“Observed”</b> only if you watched the instructor's walkthrough without doing it yourself.</p></div>
+
+        <div class="quick-check solo" data-id="m6-l1-a">
+          <div class="q"><p class="prompt">In class you want Rovo to suggest a clearer description for your own Story. Which live feature do you use?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Ask AI turns a question into JQL on the search page. It doesn't rewrite work items.">Ask AI on the work item search page.</button>
+            <button class="opt" type="button" data-right>Improve description, on the work item.</button>
+            <button class="opt" type="button" data-hint="Agents aren't activated on the training site, so there's no agent to ask.">A Rovo agent picked from the agent list.</button>
+          </div><div class="why">The Improve menu on a work item is live on the training site: Improve description, Summarize work item and more. It shows a proposal you accept or discard. You'll use it in Module 7.</div></div>
+        </div>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -109,7 +136,7 @@
             <li>Rovo comes in three forms: <b>Search</b> to find, <b>Chat</b> to investigate, <b>agents</b> for a set job.</li>
             <li>Rovo is <b>permission-aware</b>: it only uses content <b>you</b> can open, so it never shows what Jira hides from you.</li>
             <li>Two people can get <b>different answers to the same question</b>, because each can open different records.</li>
-            <li>No Chat in class? Put the prompt to the <b>Search AI answer</b> and <b>record the gap</b> in your learner output.</li>
+            <li>No Chat in class? Put the prompt to the <b>Search AI answer</b> and record it as <b>practiced with Search AI</b>. “Observed” means you only watched.</li>
           </ul>
         </aside>
         <div class="quick-check" data-id="m6-l1">
@@ -128,7 +155,7 @@
 
       <article class="lesson" id="l2">
         <h2><span class="lesson-code">M6.2</span> Search to locate</h2>
-        <p>Use Search when you want to find a record. Start it from the search bar at the top of Jira. Type a few words and press Enter for the full results page. Here is what <em>shift swap</em> returns on the training site:</p>
+        <p>Within what you can open, Search is the quickest way to find one record when you don't know its key. Start it from the search bar at the top of Jira. Type a few words and press Enter for the full results page. Here is what <em>shift swap</em> returns on the training site:</p>
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/search?text=shift%20swap</span></div>
           <img src="assets/img/rovo-search.jpg" alt="Rovo Search results for shift swap: an AI answer table at the top listing many practice epics named L01 to L20 Shift Swap Practice, with work item results below" loading="lazy"></div>
@@ -141,6 +168,23 @@
           <li>Use the filters next to the results (for example by app, type or space, where offered) to drop what you don't want.</li>
           <li>When you need an exact list, Jira search (JQL) is still the most precise tool. Rovo is best for “I don't know what it's called”.</li>
         </ul>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Narrow words find the real record</b></figcaption>
+          <div class="pic-vs">
+            <div class="bad"><b>Too wide</b><p><em>shift swap</em></p><ul><li>AI answer crowded by <b>20</b> practice epics, L01 to L20</li><li>The real Epic gets lost among them</li></ul></div>
+            <div class="good"><b>Scoped</b><p><em>Shift Swap Self-Service</em>, or <code>CRW-3</code></p><ul><li>Straight to the real Epic, <code>CRW-3</code></li><li>Add a space filter if practice items still appear</li></ul></div>
+          </div>
+          <p class="pic-cap">Rovo answered the question it was given. <b>Give it a narrower question, not a second try at the same one.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m6-l2-a">
+          <div class="q"><p class="prompt">You need the Alerts Squad's Epic about swap notifications, but you don't know its key. Which search gets you there fastest?</p><div class="opts">
+            <button class="opt" type="button" data-hint="One broad word matches every notification item, practice seats included. Scrolling isn't scoping."><em>notifications</em>, then scroll until you spot the Epic</button>
+            <button class="opt" type="button" data-right><em>Swap Notifications</em>, filtered to the CRW space</button>
+            <button class="opt" type="button" data-hint="A work type word barely narrows it: every Epic shares it, the 20 practice epics included."><em>epic notifications</em>, to match the work type too</button>
+          </div><div class="why">The most specific words you have, plus a space filter, take you to <code>CRW-4</code> Swap Notifications. Single broad words bring back everything that shares them.</div></div>
+        </div>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -166,6 +210,7 @@
 
       <article class="lesson" id="l3">
         <h2><span class="lesson-code">M6.3</span> Chat to investigate: five parts of a good prompt</h2>
+        <p>Search finds one record. When you need an answer built from several records, such as “what's blocked, and by what?”, you move to Chat, and the answer can only be as good as the question.</p>
         <p>A <b>prompt</b> is the question or instruction you give Rovo. Vague prompts get vague answers, or confident answers to a different question. Give it the five things a new colleague would need:</p>
         <div class="five">
           <div><b>Purpose</b><p>Why you're asking and for whom. “For tomorrow's stand-up handoff.”</p></div>
@@ -180,6 +225,14 @@
         </div>
         <p>Build your own in the lab with the prompt builder; it scores your prompt on all five parts as you type.</p>
 
+        <div class="quick-check solo" data-id="m6-l3-a">
+          <div class="q"><p class="prompt">Your prompt says “in the current sprint”. Why is naming <code>SWP-2026.q4.4</code> and <code>ALR-2026.q4.4</code> better?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Rovo reads the words fine. The problem is that “current” leaves it to guess which sprint.">Rovo can't understand the word “current” at all.</button>
+            <button class="opt" type="button" data-right>Rovo might pick one team's sprint, or another one.</button>
+            <button class="opt" type="button" data-hint="Length isn't the point. The point is that Rovo knows exactly which window you mean.">Sprint names make Rovo's answer shorter and quicker to read.</button>
+          </div><div class="why">Two teams each have an active sprint. “Current sprint” lets Rovo guess, and a guess can quietly drop the Alerts Squad's blocker. Named sprints remove the guess.</div></div>
+        </div>
+
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
           <ul>
@@ -192,12 +245,12 @@
           <div class="q"><p class="prompt">“For tomorrow's stand-up, list the blocked items in the CRW space in sprint SWP-2026.q4.4, as a table.” Which part is missing?</p><div class="opts">
             <button class="opt" type="button" data-hint="“For tomorrow's stand-up” is the purpose.">Purpose: it doesn't say why or for whom.</button>
             <button class="opt" type="button" data-hint="“In the CRW space” is the scope.">Scope: it doesn't say which space.</button>
-            <button class="opt" type="button" data-right>Sources: it doesn't ask for links or doubts.</button>
+            <button class="opt" type="button" data-right>Sources: no links or doubts asked for.</button>
             <button class="opt" type="button" data-hint="“As a table” is the output.">Output: it doesn't say what shape.</button>
           </div><div class="why">Without asking for links and what Rovo is unsure of, you can't check the answer quickly. Add “Link every key and tell me what's uncertain.”</div></div>
           <div class="q"><p class="prompt">Why ask Rovo to tell you what it's unsure of, or what might be missing?</p><div class="opts">
             <button class="opt" type="button" data-hint="Asking doesn't make the answer right. You still check every claim.">So that Rovo stops making mistakes.</button>
-            <button class="opt" type="button" data-right>So you know which points to check first.</button>
+            <button class="opt" type="button" data-right>So you know where to check first.</button>
             <button class="opt" type="button" data-hint="It's about knowing where to look, not about length.">So that the answer comes back shorter.</button>
           </div><div class="why">The answer is still a draft. When Rovo flags its doubts, you know where to start checking.</div></div>
         </div>
@@ -214,8 +267,39 @@
           <li><b>Look for what's missing.</b> Run the matching JQL. Is anything in Jira that the answer left out?</li>
           <li><b>Note uncertainty.</b> If Rovo hedged, or you couldn't confirm a point, say so in your handoff.</li>
         </ol>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>An AI answer becomes a fact only when Jira agrees</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node dim" style="--c:#7c4dce"><small>Rovo answer</small><em>Draft</em><span>keys, statuses, links: all unchecked</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>Open each key</small><em>Now?</em><span>status today, link direction, scope</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#e9a400"><small>Run the JQL</small><em>Missing?</em><span>what the answer left out</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Handoff</small><em>Checked</em><span>confirmed facts, doubts named</span></div>
+          </div>
+          <p class="pic-cap">Opening records checks what the answer says. <b>Only a Jira search shows what it didn't say.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m6-l4-a">
+          <div class="q"><p class="prompt">Rovo lists Epic <code>CRW-4</code> among this sprint's test blockers. Its link to <code>CRW-3</code> is real and points the right way. Which check catches the problem?</p><div class="opts">
+            <button class="opt" type="button" data-hint="The link exists and the direction is right, so this check passes.">Compare the dependency and check its direction.</button>
+            <button class="opt" type="button" data-hint="CRW-4 exists and is the Epic the answer describes, so this check passes.">Open the cited record and confirm the key.</button>
+            <button class="opt" type="button" data-right>Check the scope: an Epic isn't sprint work.</button>
+          </div><div class="why">Every fact about <code>CRW-4</code> is true, but it isn't in either active sprint: it's a portfolio-level Epic. The scope check keeps true-but-irrelevant items out of a sprint handoff.</div></div>
+        </div>
+
         <pre data-jql data-label="The Jira truth: blocked or flagged and not done (5)">project = CRW AND (Flagged is not EMPTY OR issueLinkType = "is blocked by") AND statusCategory != Done</pre>
         <p class="muted">Returns <code>CRW-4</code>, <code>CRW-25</code>, <code>CRW-46</code>, <code>CRW-58</code>, <code>CRW-73</code>. Only some of them are in the active sprints; the lab asks you to work out which.</p>
+
+        <div class="quick-check solo" data-id="m6-l4-b">
+          <div class="q"><p class="prompt">That query returns 5 items. Rovo's answer, scoped to the two active sprints, covers fewer. Is Rovo's answer incomplete?</p><div class="opts">
+            <button class="opt" type="button" data-hint="The query has no sprint clause. A sprint-scoped answer should leave some of the five out.">Yes. A complete answer must list all five items.</button>
+            <button class="opt" type="button" data-right>Not necessarily: the query ignores sprints.</button>
+            <button class="opt" type="button" data-hint="Nothing here suggests a permission gap. Compare the scopes before you suspect access.">Yes. Rovo can't see the items it left out.</button>
+          </div><div class="why">Compare like with like. The query covers every sprint, and items in no sprint at all; your prompt named two sprints. Check which of the five are in those sprints before you call anything missing.</div></div>
+        </div>
 
         <h3>Search or Chat?</h3>
         <p>Sort these everyday requests. Rule of thumb: <b>Search</b> when you want to <em>find</em> a record; <b>Chat</b> when you want an <em>answer built from</em> several records.</p>
@@ -249,10 +333,10 @@
           <div class="q"><p class="prompt">Rovo's blocker table lists Swap Squad items only, though you asked about both teams' sprints. How do you find out what it left out?</p><div class="opts">
             <button class="opt" type="button" data-hint="Asking again doesn't show you what it missed. Jira does.">Ask Rovo “Is that everything?” and trust its reply.</button>
             <button class="opt" type="button" data-hint="That checks what's in the answer, not what's missing from it.">Open each cited record again, more carefully.</button>
-            <button class="opt" type="button" data-right>Run the matching JQL and compare it with the answer.</button>
+            <button class="opt" type="button" data-right>Run the matching JQL and compare.</button>
           </div><div class="why">Opening cited records checks what's there. Only a Jira search shows what the answer missed.</div></div>
           <div class="q"><p class="prompt">You confirmed four of Rovo's five points in Jira, but couldn't confirm the fifth. What goes in your handoff?</p><div class="opts">
-            <button class="opt" type="button" data-right>The four confirmed points, plus a note that the fifth is unconfirmed.</button>
+            <button class="opt" type="button" data-right>Four checked points, plus the fifth marked unconfirmed.</button>
             <button class="opt" type="button" data-hint="A citation isn't confirmation. Write only what you checked, and flag the rest.">All five points, since Rovo cited a source for the fifth too.</button>
             <button class="opt" type="button" data-hint="Checked facts are still useful. Flag the one you couldn't confirm.">None of them, since one doubt makes the whole answer unusable.</button>
           </div><div class="why">Noting uncertainty is the last step of the check. Your reader knows what's solid and what still needs confirming.</div></div>
@@ -305,6 +389,11 @@
           </ol>
 
           <pre data-jql data-label="Check your work: what blocks the notification test?">issue in linkedIssues(CRW-22, "blocks")</pre>
+          <p><b>Done looks like:</b> the citation checker shows 4 / 4 in-scope keys; you've opened each of those four records in Jira; and your prompt, Rovo's answer, the verified keys and one improvement are in the learner output.</p>
+
+          <details class="hint"><summary>Hint 1 · Where to look</summary><p>Two teams each have an active sprint. If your answer only covers the Swap Squad, name both sprints in the prompt: <code>SWP-2026.q4.4</code> and <code>ALR-2026.q4.4</code>. If practice items appear, add “CRW only, ignore the Crew Practice Lab”.</p></details>
+          <details class="hint"><summary>Hint 2 · What to compare</summary><p>For each key, open it and read <b>Linked work items</b>. Write each pair as “X is blocked by Y”, checking the direction on the blocked item. Then run the Jira-truth query from M6.4 and keep only items in the two active sprints, plus the items blocking them.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>Four records: <code>CRW-58</code> is blocked by <code>CRW-22</code> (still in eQE Testing), and <code>CRW-25</code> is blocked by <code>CRW-46</code> (vendor credentials, still open). <code>CRW-73</code> and Epic <code>CRW-4</code> are blocked too, but not in the current sprints. The Debrief below has the full write-up.</p></details>
 
           <details class="reveal"><summary>Debrief: what a strong answer looks like</summary><div>
             <p><b>Current test blockers (sprints SWP-2026.q4.4 and ALR-2026.q4.4):</b></p>
@@ -337,37 +426,39 @@
       <section class="quiz" id="check" data-id="m6" data-pass="75" data-miles="200" style="padding:24px">
         <h2 style="margin-top:0">Checkpoint</h2>
         <div class="q"><p class="prompt">1. You need to open the Epic for shift-swap self-service. Which tool fits best?</p><div class="opts">
-          <button class="opt" type="button" data-right>Rovo Search (or the key, CRW-3): you're locating one record.</button>
+          <button class="opt" type="button" data-right>Rovo Search, or the key CRW-3: you want one record.</button>
           <button class="opt" type="button">Rovo Chat, asking for a summary of all the swap work.</button>
           <button class="opt" type="button">An approved agent, asked to describe the swap Epics.</button>
           <button class="opt" type="button">The Velocity report on the Swap Squad's board.</button></div>
           <div class="why">Search locates; Chat investigates. A summary of everything is the wrong answer to “where is it?”.</div></div>
         <div class="q"><p class="prompt">2. Rovo Search for “shift swap” is crowded with “L01 · Shift Swap Practice” to “L20 · Shift Swap Practice”. Why?</p><div class="opts">
-          <button class="opt" type="button" data-right>The practice epics match the words better; the search wasn't scoped.</button>
-          <button class="opt" type="button">Rovo hasn't indexed the real CRW space on the training site.</button>
-          <button class="opt" type="button">The real Epic, CRW-3, was deleted from the CRW space.</button>
+          <button class="opt" type="button" data-right>The search was unscoped and the practice epics match better.</button>
+          <button class="opt" type="button">Rovo hasn't indexed the real CRW space on the training site yet.</button>
+          <button class="opt" type="button">The real Epic, CRW-3, was deleted from the CRW space last week.</button>
           <button class="opt" type="button">Rovo always ranks the newest items first, whatever you type.</button></div>
           <div class="why">Rovo answered the question asked. More specific words, the key, or a space filter fix it.</div></div>
         <div class="q"><p class="prompt">3. You and a colleague ask Rovo the same question and get different answers. What's the most likely reason?</p><div class="opts">
-          <button class="opt" type="button" data-right>Rovo is permission-aware: each of you can open different records.</button>
-          <button class="opt" type="button">One of you is using an older version of Rovo than the other.</button>
+          <button class="opt" type="button" data-right>Rovo follows permissions, and you can open different records.</button>
+          <button class="opt" type="button">One of you is still using an older version of Rovo than the other.</button>
           <button class="opt" type="button">Rovo picks a random set of sources for each question.</button>
           <button class="opt" type="button">Rovo was updated between your question and your colleague's.</button></div>
           <div class="why">Rovo only uses content the person asking can access. Different evidence, different answer.</div></div>
         <div class="q"><p class="prompt">4. Which single addition improves “Summarize the blockers” the most?</p><div class="opts">
           <button class="opt" type="button" data-right>“In the CRW space, sprints SWP-2026.q4.4 and ALR-2026.q4.4.”</button>
-          <button class="opt" type="button">“Please be as detailed and thorough as you possibly can.”</button>
-          <button class="opt" type="button">“You are an expert Scrum Master with years of experience.”</button>
+          <button class="opt" type="button">“Please be as detailed and thorough as you possibly can be.”</button>
+          <button class="opt" type="button">“You are an expert Scrum Master with many years of experience.”</button>
           <button class="opt" type="button">“Think carefully, and take your time before answering.”</button></div>
           <div class="why">Without scope, Rovo mixes the reference space, 20 practice seats and older sprints. Then add output and sources.</div></div>
         <div class="q"><p class="prompt">5. Chat says “CRW-46 was resolved on 18 Nov, so CRW-25 is unblocked.” What do you do?</p><div class="opts">
-          <button class="opt" type="button" data-right>Open CRW-46, see that it's still flagged, and correct the claim.</button>
+          <button class="opt" type="button" data-right>Open CRW-46, see it's still flagged, and correct the claim.</button>
           <button class="opt" type="button">Tell the team CRW-25 can move on, since Rovo gave a date.</button>
           <button class="opt" type="button">Ask Rovo the same question again until the answer is consistent.</button>
           <button class="opt" type="button">Remove the flag from CRW-25 and mention the 18 Nov date.</button></div>
           <div class="why">CRW-46 is still in Development and flagged; 18 Nov is when it was escalated. A real date attached to the wrong event is a classic AI slip. The record is the evidence.</div></div>
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
+
+      <a class="next-up" href="m7.html"><small>Next up · Module 7</small><b>Use approved Rovo agents with judgment</b><span>Chat answers anything you ask. Next: when a specialist agent fits a task better, and how to catch it when it sounds sure and is wrong.</span></a>
 
       <nav class="module-nav" aria-label="Module navigation">
         <a class="prev" href="m5.html"><small>Previous</small><b>M5 · Find work and read team progress</b></a>
@@ -379,9 +470,9 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=2"></script>
-<script src="assets/js/widgets.js?v=2"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/widgets.js?v=3"></script>
 <script>
 (function () {
   "use strict";

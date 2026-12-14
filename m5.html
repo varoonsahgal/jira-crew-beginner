@@ -7,7 +7,7 @@
 <meta name="description" content="Module 5 of Getting to Know Jira and Rovo: basic search, saved filters and views, why a board hides an item, and reading a Sprint Report without guessing.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .ways { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin: 12px 0 18px; }
@@ -58,7 +58,7 @@
     <div class="eyebrow">Module 5 of 8 · Session 2 · Find evidence with Jira and Rovo</div>
     <h1>Find work and read team progress</h1>
     <p class="lede">Save a search you can reuse, work out why a board hides an item, and read a Sprint Report without guessing.</p>
-    <div class="meta-row"><span class="chip">40 min</span><span class="chip">20 min practice</span><span class="chip gold">Lab: Explain why the board hides the item</span></div>
+    <div class="meta-row"><span class="chip">40 min</span><span class="chip">20 min practice</span><span class="chip gold">Lab: Explain why the board hides the item</span><a class="chip navy slides-chip" href="slides.html#m5">▶ Slides</a></div>
   </div>
 </section>
 
@@ -87,15 +87,31 @@
       </div>
       <ul class="topics" aria-label="Topics"><li>Quick search</li><li>Basic filters</li><li>Saved searches</li><li>Personal views</li><li>Dashboard gadgets</li><li>Board filters</li><li>Sprint membership</li><li>Why an item is absent</li><li>Sprint Report</li><li>Burndown</li><li>Velocity</li><li>Estimate unit</li></ul>
 
+      <p class="one-thing"><span>Remember one thing</span>If an item is missing from a board, it almost always still exists: check the board's filter before you doubt the item.</p>
+
+      <div class="chat-msg" data-initials="SM" style="--c:#0f766e">
+        <p class="chat-head"><b>Swap Squad Scrum Master</b><span>Stand-up · 09:05</span></p>
+        <p>Two questions before lunch. The service desk says the ORD home-base request (<code>KAN-4</code>) reached us last week, but nobody can find its delivery item on board 60. And our Product Owner saw “18 of 18” on the q4.2 Sprint Report and called it a perfect sprint. I need facts for both: where the item went, and what that report actually shows.</p>
+      </div>
+
       <article class="lesson" id="l1">
         <h2><span class="lesson-code">M5.1</span> Search, filters and views</h2>
-        <p>Jira gives you four ways to find work, from quickest to most reusable.</p>
+        <p>Every claim you make about the team's work starts with finding the right records: all of them, and only them. Jira gives you four ways to find work, from quickest to most reusable.</p>
         <div class="ways">
           <div><b>Quick search</b><p>The search bar at the top. Type a key (<code>CRW-25</code>) or some words. Good for “that one item”.</p></div>
           <div><b>Basic filter</b><p>On the work item search page, pick Space, Work type, Status, Assignee from dropdowns. No syntax.</p></div>
           <div><b>JQL</b><p>Switch the same page to JQL and type the question precisely. Every basic filter is JQL underneath.</p></div>
           <div><b>Saved filter</b><p>Save any search with a name, star it, share its link. Boards and dashboard gadgets run on saved filters.</p></div>
         </div>
+
+        <div class="quick-check solo" data-id="m5-l1-a">
+          <div class="q"><p class="prompt">You build a search in Basic mode with three dropdowns, then switch the page to JQL. What do you see?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Basic and JQL aren't separate searches. Basic is a friendlier way to write the same JQL.">An empty JQL box, because the two modes keep separate searches.</button>
+            <button class="opt" type="button" data-right>The same search, written out as JQL.</button>
+            <button class="opt" type="button" data-hint="Nothing is dropped. Every dropdown choice becomes a clause.">Only the space clause; the other dropdowns are lost.</button>
+          </div><div class="why">Every basic filter is JQL underneath. Switching modes shows you the query Jira wrote, which is also the easy way to learn JQL (and, in M5.2, to get a team's id).</div></div>
+        </div>
+
         <h3>JQL in one minute</h3>
         <p><b>JQL</b> (Jira Query Language) has a simple shape: <b>field</b>, <b>operator</b>, <b>value</b>, joined with AND or OR, then an optional ORDER BY.</p>
         <div class="jql-parts">
@@ -106,6 +122,14 @@
         <pre data-jql data-label="My open work, anywhere">assignee = currentUser() AND statusCategory != Done ORDER BY updated DESC</pre>
         <p><code>statusCategory != Done</code> keeps everything not finished, whatever the team calls its statuses. <code>currentUser()</code> means “whoever runs the filter”, so one saved filter works for everybody.</p>
 
+        <div class="quick-check solo" data-id="m5-l1-b">
+          <div class="q"><p class="prompt">Your team renames its “eQE Testing” status to “Quality review”. Does <code>statusCategory != Done</code> still find all unfinished work?</p><div class="opts">
+            <button class="opt" type="button" data-hint="That's true of status = …, which names statuses. statusCategory doesn't name any.">No. You must add the new status name to the filter.</button>
+            <button class="opt" type="button" data-hint="Renaming a status doesn't need an admin step for searches to keep working.">Only once a Jira admin re-indexes the whole space.</button>
+            <button class="opt" type="button" data-right>Yes. It checks the category, not the status name.</button>
+          </div><div class="why">Every status belongs to one of three categories: To Do, In Progress or Done. Filtering on the category keeps working whatever a team calls, or renames, its statuses.</div></div>
+        </div>
+
         <h3>Saving, starring and sharing</h3>
         <ol>
           <li>Run the search, then click <b>Save filter</b> (or <b>Save as</b>). Give it a name people will understand.</li>
@@ -114,6 +138,18 @@
         </ol>
         <p>Boards also have <b>quick filters</b>, the buttons above the columns. The CRW team boards offer <em>Only my work</em>, <em>Blocked</em>, <em>Bugs</em>, <em>Missing estimate</em> and <em>Updated today</em>.</p>
         <p>A <b>dashboard</b> is a page of <b>gadgets</b>: small panels such as filter results, pie charts or a sprint burndown. Each gadget runs a saved filter, so a dashboard is only as right as its filters.</p>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>One saved filter feeds every view built on it</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Question</small><em>JQL</em><span>typed or built in Basic, written once</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Saved filter</small><em>1</em><span>named, starred, shared by its <code>filter=</code> link</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Views</small><em>Many</em><span>boards, dashboard gadgets and shared links, all live</span></div>
+          </div>
+          <p class="pic-cap">Fix the filter and every view follows. <b>Get the filter wrong and every view is wrong together.</b></p>
+        </figure>
 
         <h3>A shortcut that still needs your eyes: Ask AI</h3>
         <p>On the search page, <b>Ask AI</b> (Rovo) turns a plain-English question into JQL. On the training site it was asked for “stories and bugs in sprint SWP-2026.q4.5 that are missing story point estimates”.</p>
@@ -135,13 +171,13 @@
         </aside>
         <div class="quick-check" data-id="m5-l1">
           <div class="q"><p class="prompt">You save <code>assignee = currentUser() AND statusCategory != Done</code> and send its link to a teammate. What do they see when they open it?</p><div class="opts">
-            <button class="opt" type="button" data-right>Their own unfinished work, because the filter runs for whoever opens it.</button>
+            <button class="opt" type="button" data-right>Their own unfinished work: the filter runs for whoever opens it.</button>
             <button class="opt" type="button" data-hint="A saved filter shows live results, not a frozen copy.">Your unfinished work, exactly as it was when you saved the filter.</button>
             <button class="opt" type="button" data-hint="currentUser() isn't fixed to the person who saved the filter.">Your unfinished work as it is today, because you saved the filter.</button>
           </div><div class="why"><code>currentUser()</code> means “whoever runs the filter”, and a filter link always shows live results. One saved filter works for the whole team.</div></div>
           <div class="q"><p class="prompt">Ask AI wrote a query with no <code>project</code> clause. It found 2 items, and both look right. What do you do before saving it?</p><div class="opts">
             <button class="opt" type="button" data-hint="Results that look right today can come from a query that is wrong in a way you'll notice later.">Save it as it is, because the results are right.</button>
-            <button class="opt" type="button" data-right>Add <code>project = CRW AND</code> so it only searches the space you meant.</button>
+            <button class="opt" type="button" data-right>Add <code>project = CRW AND</code> to scope it to your space.</button>
             <button class="opt" type="button" data-hint="The raw ids are fine: cf[10020] is Sprint and cf[10036] is Story Points. The gap is scope.">Ask again until it writes field names instead of ids.</button>
           </div><div class="why">Without a project clause the query can pick up matching items from other spaces later. Read what the AI wrote and add the scope you meant.</div></div>
           <div class="q"><p class="prompt">A pie chart on your team's dashboard includes another team's work. Where do you look first?</p><div class="opts">
@@ -154,7 +190,7 @@
 
       <article class="lesson" id="l2">
         <h2><span class="lesson-code">M5.2</span> Why is it missing from the board?</h2>
-        <p>“I can't see it on the board” is the most common Jira question there is. The work item exists; the <b>view</b> is leaving it out. Walk this list in order:</p>
+        <p>Search shows you everything you're allowed to see. A board doesn't: it's a view, and every view leaves things out on purpose. That's why “I can't see it on the board” is the most common Jira question there is. The work item exists; the <b>view</b> is leaving it out. Walk this list in order:</p>
         <ol class="absent">
           <li><b>The board's filter.</b> Every board shows only what its saved filter selects: a space, a Team, a label, some work types. One wrong or empty field and the item drops out.</li>
           <li><b>Column mapping.</b> A board only shows statuses that are mapped to a column. Board 60 has no refinement columns, so <code>CRW-38</code> (Product Refinement) never appears there.</li>
@@ -162,6 +198,31 @@
           <li><b>Quick filters and sub-filters.</b> Is a quick filter switched on? Kanban boards can also have a sub-filter (an extra filter on top of the board's filter) that hides work in released versions.</li>
           <li><b>Permissions.</b> You only ever see what you're allowed to browse. Rovo follows the same rule.</li>
         </ol>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>An item must pass every gate to reach the board</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node key" style="--c:#d6203a"><small>1 · Filter</small><em>Selected?</em><span>space, Team, label, work type. <code>CRW-29</code> stops here.</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#e9a400"><small>2 · Columns</small><em>Mapped?</em><span>board 60 has no refinement columns. <code>CRW-38</code> stops here.</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>3 · Sprint</small><em>Active?</em><span>the board view shows the active sprint only</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>4 · Quick filters</small><em>On?</em><span>a button, or a Kanban sub-filter</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#061a40"><small>5 · Permissions</small><em>Allowed?</em><span>you see only what you may browse</span></div>
+          </div>
+          <p class="pic-cap">When an item is missing, don't search harder: <b>find the gate that stopped it.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m5-l2-a">
+          <div class="q"><p class="prompt">An Epic vanished from a Kanban board the day its release was marked released. Nothing else changed. Which gate do you check first?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Releasing a version doesn't change anyone's access to the items in it.">Permissions: releasing a version locks its work items.</button>
+            <button class="opt" type="button" data-right>The board's sub-filter, which can hide released work.</button>
+            <button class="opt" type="button" data-hint="Releasing a version doesn't move items to a different status.">Column mapping: released items move to an unmapped status.</button>
+          </div><div class="why">Kanban boards can carry a sub-filter that hides anything in a released version. When this training site was built, Epic <code>CRW-5</code> disappeared from the portfolio board for exactly this reason, until the sub-filter was cleared.</div></div>
+        </div>
+
         <p>Here is the item from Module 1's service-desk handoff.</p>
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/browse/CRW-29</span></div>
@@ -172,6 +233,14 @@
         <p>One query finds every item in an active sprint with no Team:</p>
         <pre data-jql data-label="In an active sprint, no Team (1: CRW-29)">project = CRW AND sprint in openSprints() AND Team is EMPTY</pre>
 
+        <div class="quick-check solo" data-id="m5-l2-b">
+          <div class="q"><p class="prompt">The Swap Squad sets <code>CRW-29</code>'s Team to Swap Squad. Predict: what changes on board 60?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Board filters are live. The item is already in the active sprint, so there's nothing to wait for.">Nothing yet. It shows up when the next sprint starts.</button>
+            <button class="opt" type="button" data-hint="It's in the active sprint, so the board view shows it, not just the backlog.">It appears in the Backlog view, but never on the board.</button>
+            <button class="opt" type="button" data-right>It shows in Development, and its 2 points count.</button>
+          </div><div class="why">The Team clause was the only gate it failed. Once Team is set, the filter selects it at once: it shows in its mapped column and its points count in the board's reports.</div></div>
+        </div>
+
         <div class="callout warn"><strong>The query that finds nothing, quietly</strong><p>Try <code>project = CRW AND Team = "Swap Squad"</code>. It's valid JQL, it runs without an error, and it returns <b>nothing</b>. In JQL the Team field needs the team's <b>id</b>, not its name. When this training site was built, board filters written with the name showed empty boards and empty Sprint Reports until they were fixed.</p></div>
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/issues/?jql=project = CRW AND Team = "Swap Squad"</span></div>
@@ -180,6 +249,15 @@
         </figure>
         <pre data-jql data-label="Swap Squad work, by team id (38)">project = CRW AND Team = 7ab46d0b-f5d5-4c27-9d3b-648ed1c6c67e</pre>
         <div class="callout tip"><strong>The easy way to get the id</strong><p>Use the <b>basic</b> filter: pick Team → Swap Squad from the dropdown, then switch to JQL. Jira writes the id for you.</p></div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>The Team field takes an id, not a name</b></figcaption>
+          <div class="pic-vs">
+            <div class="bad"><b>Looks right</b><p><code>Team = "Swap Squad"</code></p><ul><li><b>0</b> results, and no error</li><li>Boards built on it look empty, and so do their Sprint Reports</li></ul></div>
+            <div class="good"><b>Is right</b><p><code>Team = 7ab46d0b-…</code></p><ul><li><b>38</b> items for the Swap Squad</li><li>Pick the team in the basic filter, then switch to JQL</li></ul></div>
+          </div>
+          <p class="pic-cap"><b>No error doesn't mean no problem.</b> An empty result where you expected work is the warning sign.</p>
+        </figure>
 
         <h3>X-ray a board filter</h3>
         <p>For each case, read the item's fields, then click the part of the board's filter (or mapping) that drops it.</p>
@@ -211,12 +289,12 @@
           </div><div class="why">A Scrum board's board view shows only the active sprint. Future and unplanned work lives in the Backlog view.</div></div>
           <div class="q"><p class="prompt">You need a JQL clause for the Alerts Squad's work. What's the most reliable way to write the Team part?</p><div class="opts">
             <button class="opt" type="button" data-hint="Valid JQL, but a team name matches nothing, however carefully it's spelled.">Copy the team's name from a work item into <code>Team = "…"</code>.</button>
-            <button class="opt" type="button" data-right>Pick Team → Alerts Squad in the basic filter, then switch to JQL.</button>
+            <button class="opt" type="button" data-right>Choose it in the basic filter, then switch to JQL.</button>
             <button class="opt" type="button" data-hint="Assignee is a person, not a team. Unassigned team work would be missed.">Leave Team out and filter on the team members as assignees.</button>
           </div><div class="why">In JQL the Team field needs the team's id. The basic filter's dropdown writes the id for you.</div></div>
           <div class="q"><p class="prompt"><code>CRW-29</code> (2 points) is in the Swap Squad's active sprint, but its Team field is empty. What happens to board 60's Sprint Report?</p><div class="opts">
             <button class="opt" type="button" data-hint="Reports only count what the board's filter selects. No Team, no board.">It counts the 2 points, because the item is in the sprint.</button>
-            <button class="opt" type="button" data-right>It leaves the 2 points out, just as the board leaves the item out.</button>
+            <button class="opt" type="button" data-right>It leaves the 2 points out, like the board does.</button>
             <button class="opt" type="button" data-hint="Nothing warns you. The item is dropped silently.">It shows the item with a warning that Team is missing.</button>
           </div><div class="why">Board 60 selects items by Team. With Team empty, <code>CRW-29</code> drops out of the board, its Sprint Report and its velocity, without any warning.</div></div>
         </div>
@@ -224,7 +302,8 @@
 
       <article class="lesson" id="l3">
         <h2><span class="lesson-code">M5.3</span> Reading team progress</h2>
-        <p>Three reports answer “how is the team doing?”. All of them count in the board's <b>estimate unit</b>: on the CRW boards that is <b>Story Points</b>, a relative size the team agrees in refinement (not hours).</p>
+        <p>Now you can find the right items. The next question is always “so how is the team doing?”. Reports answer <em>what</em> happened; your job is to say only that, and leave the <em>why</em> to the team.</p>
+        <p>Three reports do the work. All of them count in the board's <b>estimate unit</b>: on the CRW boards that is <b>Story Points</b>, a relative size the team agrees in refinement (not hours).</p>
         <div class="table-wrap"><table class="data">
           <thead><tr><th scope="col">Report</th><th scope="col">Answers</th><th scope="col">Watch out for</th></tr></thead>
           <tbody>
@@ -233,12 +312,42 @@
             <tr><td><b>Velocity</b></td><td>Committed versus completed points, sprint by sprint, with an average.</td><td>An average of history, not a promise for the next sprint.</td></tr>
           </tbody>
         </table></div>
+
+        <div class="quick-check solo" data-id="m5-l3-a">
+          <div class="q"><p class="prompt">On the training site, the burndown for closed sprint <code>SWP-2026.q4.3</code> drops like a cliff. What do you conclude?</p><div class="opts">
+            <button class="opt" type="button" data-right>Nothing about the team: those sprints were replayed in minutes.</button>
+            <button class="opt" type="button" data-hint="On a real site that shape might mean late finishing. Here, closed sprints were replayed in minutes.">The team finished almost everything on the very last day.</button>
+            <button class="opt" type="button" data-hint="Only the burndown shape is affected. The Sprint Report tables and Velocity are fully valid.">The data is broken, so its Sprint Report can't be trusted either.</button>
+          </div><div class="why">Closed sprints on this site were replayed quickly, which squashes their burndowns. Read the Sprint Report tables and Velocity instead; they're accurate.</div></div>
+        </div>
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…/CRW/boards/60/reports/sprint-retrospective?sprint=49</span></div>
           <img src="assets/img/crw-sprint-report-q4-2.jpg" alt="Sprint Report for SWP-2026.q4.2: completed work items including CRW-21 marked with an asterisk, and the note Issue added to sprint after start time" loading="lazy"></div>
           <figcaption>Sprint Report for <code>SWP-2026.q4.2</code>. Completed: <code>CRW-16</code> (5), <code>CRW-17</code> (5), <code>CRW-18</code> (3), <code>CRW-20</code> (2) and <code>CRW-21 *</code> (3). The asterisk means “added to sprint after start time”. Not completed: <code>CRW-19</code> (3).</figcaption>
         </figure>
         <p>The team <b>committed 18</b> points (the work in the sprint when it started) and <b>completed 18</b>. Perfect sprint? Not quite. <code>CRW-19</code> (3 points) didn't finish, and Bug <code>CRW-21</code> “Swap list shows cancelled swaps” (3 points) arrived mid-sprint and did. The totals match; the work doesn't. Say what the report shows, and leave the “why” to the team.</p>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Same total, different work</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Committed</small><em>18</em><span>CRW-16, 17, 18, 19, 20 at sprint start</span></div>
+            <div class="pic-op" aria-hidden="true">−</div>
+            <div class="pic-node dim" style="--c:#d6203a"><small>Not completed</small><em>3</em><span>CRW-19, in Development at close</span></div>
+            <div class="pic-op" aria-hidden="true">+</div>
+            <div class="pic-node" style="--c:#e9a400"><small>Added after start</small><em>3</em><span>Bug CRW-21 *, completed</span></div>
+            <div class="pic-op" aria-hidden="true">=</div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Completed</small><em>18</em><span>matches the commitment, not the plan</span></div>
+          </div>
+          <p class="pic-cap">“18 of 18” hides a swap: <b>a 3-point Story slipped and a 3-point Bug took its place.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="m5-l3-b">
+          <div class="q"><p class="prompt">The <code>SWP-2026.q4.3</code> report: 21 committed, 16 completed, <code>CRW-22</code> (5 points) not completed, in eQE Testing at close. What can you honestly say?</p><div class="opts">
+            <button class="opt" type="button" data-hint="A status at close isn't a verdict. Nothing in the report says it failed.">CRW-22 failed quality review, so the team sent it back.</button>
+            <button class="opt" type="button" data-right>CRW-22 was still in quality review when the sprint closed.</button>
+            <button class="opt" type="button" data-hint="That's a judgment for the team's retrospective, not a fact in the report.">The team overcommitted by 5 points and should plan less next time.</button>
+          </div><div class="why">The report records where <code>CRW-22</code> was at close: eQE Testing, the quality-review queue. Why it was there, and what to do about it, are questions for the team.</div></div>
+        </div>
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…/CRW/boards/60/reports/velocity</span></div>
           <img src="assets/img/crw-velocity-swp.jpg" alt="Velocity chart for the Swap Squad: commitment and completed bars of 21 and 21, 18 and 18, 21 and 16, with Average 18.33" loading="lazy"></div>
@@ -257,13 +366,13 @@
         <div class="quick-check" data-id="m5-l3">
           <div class="q"><p class="prompt">Your manager asks: “How many points does the Swap Squad usually finish in a sprint?” Which report answers that best?</p><div class="opts">
             <button class="opt" type="button" data-hint="One Sprint Report covers one sprint. “Usually” needs several sprints side by side.">The Sprint Report for the last closed sprint, with its totals.</button>
-            <button class="opt" type="button" data-right>The Velocity chart, which shows several sprints and an average.</button>
+            <button class="opt" type="button" data-right>The Velocity chart: several sprints and an average.</button>
             <button class="opt" type="button" data-hint="A burndown tracks remaining work day by day inside one sprint.">The burndown chart, which tracks the current sprint day by day.</button>
           </div><div class="why">Velocity puts several sprints side by side and shows the average completed (18.33 for the Swap Squad). Just remember it describes the past.</div></div>
           <div class="q"><p class="prompt">Today you open the <code>SWP-2026.q4.2</code> Sprint Report. It shows <code>CRW-19</code> in Development, but you know it's Done now. Why?</p><div class="opts">
             <button class="opt" type="button" data-hint="The report isn't wrong. It records a moment in time.">Someone moved <code>CRW-19</code> back to Development after the sprint.</button>
             <button class="opt" type="button" data-hint="It did finish, in the next sprint. The report only covers this one.">The report means <code>CRW-19</code> was never finished, in any sprint.</button>
-            <button class="opt" type="button" data-right>The Sprint Report shows each status as it was at sprint close.</button>
+            <button class="opt" type="button" data-right>The report shows each status as it was at sprint close.</button>
           </div><div class="why"><code>CRW-19</code> was still in Development when <code>SWP-2026.q4.2</code> closed. It finished in the next sprint, but this report freezes the picture at close.</div></div>
         </div>
       </article>
@@ -286,9 +395,21 @@
         <div class="mission-body">
           <div class="brief"><b>Brief</b> Your seat started with 16 items, but your board and backlog show fewer. Find your open work and save the view, track down the missing seat item, and read a real Sprint Report without guessing causes. <b>Only change items in your own seat. CRW is read-only:</b> you diagnose <code>CRW-29</code> but don't fix it.</div>
           <ol class="steps">
-            <li><b>Find your assigned items and save the view.</b> Open Jira's work item search: in the sidebar, <b>Filters → View all work items</b>. In <b>Basic</b> mode set Space = Crew Practice Lab, Assignee = Current user, and exclude Done. You should see the Story you created in Module 3. Switch to <b>JQL</b> to compare with the query below. Click <b>Save filter</b>, name it <code>L{SEAT} · My open lab work</code>, star it, and copy the address with <code>filter=</code> in it.
+            <li><b>Find your assigned items and save the view.</b>
+              <ol>
+                <li>Open Jira's work item search: in the sidebar, <b>Filters → View all work items</b>.</li>
+                <li>In <b>Basic</b> mode set Space = Crew Practice Lab, Assignee = Current user, and exclude Done. You should see the Story you created in Module 3. (Empty list? You probably didn't assign that Story to yourself: assign it, then run the search again.)</li>
+                <li>Switch to <b>JQL</b> and compare with the query below.</li>
+                <li>Click <b>Save filter</b>, name it <code>L{SEAT} · My open lab work</code>, star it, and copy the address with <code>filter=</code> in it.</li>
+              </ol>
               <pre data-jql data-label="My open lab work">project = CRP AND assignee = currentUser() AND statusCategory != Done ORDER BY updated DESC</pre></li>
-            <li><b>Locate the seeded item missing from your board.</b> Every seat item's summary starts with <code>L{SEAT}</code>. Run the query below; it finds items with your prefix but without your exact label. Open the result and inspect its <b>Team</b>, <b>Sprint</b>, <b>Status</b> and <b>Labels</b>. Compare with your board's filter (<code>project = CRP AND labels = lab-{SEAT}</code>) and name the clause that drops it. Then fix it: in Labels, remove the wrong label and add <code>lab-{SEAT}</code>. Refresh <a data-seat-board="/backlog">your backlog ↗</a> and find it.
+            <li><b>Locate the seeded item missing from your board.</b> Every seat item's summary starts with <code>L{SEAT}</code>.
+              <ol>
+                <li>Run the query below. It finds items with your prefix but without your exact label.</li>
+                <li>Open the result and inspect its <b>Team</b>, <b>Sprint</b>, <b>Status</b> and <b>Labels</b>.</li>
+                <li>Compare with your board's filter (<code>project = CRP AND labels = lab-{SEAT}</code>) and name the clause that drops it.</li>
+                <li>Fix it: in Labels, remove the wrong label and add <code>lab-{SEAT}</code>. Refresh <a data-seat-board="/backlog">your backlog ↗</a> and find it.</li>
+              </ol>
               <pre data-jql data-label="Prefix without the label">project = CRP AND summary ~ "L{SEAT}" AND labels != lab-{SEAT}</pre>
               Now do the same diagnosis, read-only, for <a data-jira="/browse/CRW-29">CRW-29 ↗</a> against <a data-jira="/jira/software/c/projects/CRW/boards/60">board 60 ↗</a>. Write down what you would ask the Swap Squad to change.</li>
             <li><b>Read the Sprint Report and describe progress without guessing.</b> Open the <a data-jira="/jira/software/c/projects/CRW/boards/60/reports/sprint-retrospective?sprint=49">SWP-2026.q4.2 Sprint Report ↗</a>. Sort each claim below: is it supported by the report, contradicted by it, or something the report can't tell you? Then write two or three sentences on completed and remaining work in the learner output, using only what the report shows.
@@ -305,6 +426,11 @@
           </ol>
 
           <pre data-jql data-label="Check your work: everything in your seat with your label">project = CRP AND labels = lab-{SEAT} ORDER BY key ASC</pre>
+          <p><b>Done looks like:</b> a starred filter whose link is in your learner output; the missing seat item back in your backlog; one line on what <code>CRW-29</code> is missing; the six claims sorted; and two or three sentences on progress that state no causes.</p>
+
+          <details class="hint"><summary>Hint 1 · Where to look</summary><p>Your board shows only what its filter selects: <code>project = CRP AND labels = lab-{SEAT}</code>. A seat item that doesn't match that exactly won't appear, however right its status and sprint are. Run the “Prefix without the label” query in step 2.</p></details>
+          <details class="hint"><summary>Hint 2 · What to compare</summary><p>Open the one result and read its <b>Labels</b> field character by character against <code>lab-{SEAT}</code>. For <code>CRW-29</code>, do the same with board 60's filter: which field does the filter use that <code>CRW-29</code> leaves empty?</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p><span data-seat-key="14"></span> “L{SEAT} · Allow partial-trip swaps” is labelled <code>lab-{SEAT}-swaps</code>, so <code>labels = lab-{SEAT}</code> drops it. Replace the label and it reappears. <code>CRW-29</code> has no Team, and board 60 selects by Team. The Debrief below has the full write-up and the claim answers.</p></details>
 
           <details class="reveal"><summary>Debrief: what a strong answer looks like</summary><div>
             <p><b>Search link:</b> a saved, starred filter called <code>L{SEAT} · My open lab work</code>, shared as its <code>/issues/?filter=…</code> address, showing at least your Module 3 Story.</p>
@@ -333,37 +459,39 @@
       <section class="quiz" id="check" data-id="m5" data-pass="75" data-miles="200" style="padding:24px">
         <h2 style="margin-top:0">Checkpoint</h2>
         <div class="q"><p class="prompt">1. <code>project = CRW AND Team = "Swap Squad"</code> runs without an error but returns nothing. Why?</p><div class="opts">
-          <button class="opt" type="button" data-right>In JQL the Team field needs the team's id; the name matches nothing.</button>
+          <button class="opt" type="button" data-right>JQL's Team field matches the team's id, not its name.</button>
           <button class="opt" type="button">The Swap Squad has no work items in the CRW space yet.</button>
           <button class="opt" type="button">You don't have permission to browse the Swap Squad's work.</button>
           <button class="opt" type="button">Team names need single quotes; double quotes match nothing.</button></div>
           <div class="why">With the id, the same question returns 38 items. Build Team clauses from the basic filter's dropdown to get the id.</div></div>
         <div class="q"><p class="prompt">2. CRW-29 is in the active sprint SWP-2026.q4.4 but isn't on board 60. What's the cause?</p><div class="opts">
-          <button class="opt" type="button" data-right>Its Team field is empty, and board 60's filter selects by Team.</button>
+          <button class="opt" type="button" data-right>Its Team is empty; board 60 filters on Team.</button>
           <button class="opt" type="button">Its status, Development, isn't mapped to a column.</button>
           <button class="opt" type="button">Its label doesn't match the label that board 60 filters on.</button>
           <button class="opt" type="button">Sprint boards hide items with 2 points or fewer.</button></div>
           <div class="why">Status and sprint are fine; the Team is missing. The same gap removes its points from the board's reports.</div></div>
         <div class="q"><p class="prompt">3. The SWP-2026.q4.2 Sprint Report shows 18 points committed and 18 completed. What can you honestly say?</p><div class="opts">
-          <button class="opt" type="button" data-right>18 points done, but not the planned work: CRW-19 slipped, CRW-21 was added.</button>
+          <button class="opt" type="button" data-right>18 points done, but CRW-19 slipped and CRW-21 was added.</button>
           <button class="opt" type="button">The team delivered exactly what it planned: 18 committed, 18 completed.</button>
           <button class="opt" type="button">The team was slowed down by the CRW-21 Bug, which is why CRW-19 slipped.</button>
           <button class="opt" type="button">The team can be relied on to complete 18 points in every future sprint.</button></div>
           <div class="why">State what the report shows. The cause of CRW-19's slip isn't in the report.</div></div>
         <div class="q"><p class="prompt">4. You want a search you can rerun every Monday and send to your team lead. What do you do?</p><div class="opts">
-          <button class="opt" type="button" data-right>Save it as a filter, star it, and share the filter's link.</button>
+          <button class="opt" type="button" data-right>Save it as a filter and share its link.</button>
           <button class="opt" type="button">Take a screenshot of the results each Monday.</button>
           <button class="opt" type="button">Bookmark the board and read its columns each Monday.</button>
           <button class="opt" type="button">Ask Rovo the same question each week.</button></div>
           <div class="why">A saved filter's link always shows live results, with <code>currentUser()</code> adapting to whoever opens it.</div></div>
         <div class="q"><p class="prompt">5. What unit does the Swap Squad's Velocity chart count?</p><div class="opts">
-          <button class="opt" type="button" data-right>Story Points, the board's estimation statistic.</button>
+          <button class="opt" type="button" data-right>Story Points, the board's estimate unit.</button>
           <button class="opt" type="button">Hours the team logged during each sprint.</button>
           <button class="opt" type="button">The number of work items moved to Done.</button>
           <button class="opt" type="button">The working days each sprint lasted.</button></div>
           <div class="why">The CRW boards estimate in Story Points. Velocity 18.33 means about 18 points per sprint, not hours.</div></div>
         <div class="quiz-score"><span class="msg"></span><span><b>0 / 5</b> <button class="btn btn-sm btn-ghost retry" type="button">Retry</button></span></div>
       </section>
+
+      <a class="next-up" href="m6.html"><small>Next up · Module 6</small><b>Use Rovo Search and Chat</b><span>You can find and count the work yourself. Next, ask Rovo the same kind of question, and check its answer against the records you now know how to find.</span></a>
 
       <nav class="module-nav" aria-label="Module navigation">
         <a class="prev" href="m4.html"><small>Previous</small><b>M4 · Follow work through the boards</b></a>
@@ -375,9 +503,9 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/config.js?v=1"></script>
-<script src="assets/js/site.js?v=2"></script>
-<script src="assets/js/widgets.js?v=2"></script>
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/widgets.js?v=3"></script>
 <script>
 (function () {
   "use strict";
